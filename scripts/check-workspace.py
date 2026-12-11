@@ -37,7 +37,7 @@ PIN = re.compile(
 )
 DOC_TAG = re.compile(r"rusty-conduit-engine.*?\b(v\d+\.\d+\.\d+)\b")
 DOC_REV = re.compile(r"\b[0-9a-f]{7,40}\b")
-USES = re.compile(r"uses:\s*jpbaking/rusty-conduit-engine/\.github/workflows/([\w.-]+)@(\S+)")
+USES = re.compile(r"uses:\s*rusty-conduit/rusty-conduit-engine/\.github/workflows/([\w.-]+)@(\S+)")
 SHA = re.compile(r"^[0-9a-f]{40}$")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 SCHEME = re.compile(r"^[a-z]+:")

@@ -34,7 +34,7 @@ services:
   # Auto Switch: rules pick direct, block, egress, or tunnel for each connection.
   switch:
     <<: *hardened
-    image: ghcr.io/jpbaking/rusty-conduit-switch:2
+    image: ghcr.io/rusty-conduit/rusty-conduit-switch:2
     deploy:
       replicas: 2
     command: ["--config", "/etc/rusty-conduit-switch/config.toml", "--watch-config", "--log-level", "DEBUG"]
@@ -46,7 +46,7 @@ services:
   # (a VPN sidecar, another NIC or VLAN) so "egress" means something.
   egress:
     <<: *hardened
-    image: ghcr.io/jpbaking/rusty-conduit:2
+    image: ghcr.io/rusty-conduit/rusty-conduit:2
     deploy:
       replicas: 2
     networks: [edge]
@@ -55,7 +55,7 @@ services:
   # Do not add reverse ports (-R) here: replicas would fight over the same remote port.
   tunnel:
     <<: *hardened
-    image: ghcr.io/jpbaking/rusty-conduit-ssh:2
+    image: ghcr.io/rusty-conduit/rusty-conduit-ssh:2
     deploy:
       replicas: 2
     command: ["lab", "-F", "/keys/config"]

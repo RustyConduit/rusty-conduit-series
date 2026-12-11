@@ -38,7 +38,7 @@ services:
         aliases: [internal-web]
 
   tunnel:
-    image: ghcr.io/jpbaking/rusty-conduit-ssh:2
+    image: ghcr.io/rusty-conduit/rusty-conduit-ssh:2
     restart: unless-stopped
     depends_on:
       sshd:

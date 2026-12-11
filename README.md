@@ -25,11 +25,11 @@
 
 | You want to… | Use | Get it |
 | :--- | :--- | :--- |
-| Run a local HTTP/SOCKS proxy, with logging, allow/block lists, or HTTPS inspection | [**rusty-conduit**](https://github.com/jpbaking/rusty-conduit) | [Releases](https://github.com/jpbaking/rusty-conduit/releases) · `ghcr.io/jpbaking/rusty-conduit:2` |
-| Send everything through an SSH server (bastion, homelab, cloud VM), or let that server egress through you | [**rusty-conduit-ssh**](https://github.com/jpbaking/rusty-conduit-ssh) | [Releases](https://github.com/jpbaking/rusty-conduit-ssh/releases) · `ghcr.io/jpbaking/rusty-conduit-ssh:2` |
-| Route each connection by rules to different upstream proxies, with failover and hot reload | [**rusty-conduit-switch**](https://github.com/jpbaking/rusty-conduit-switch) | [Releases](https://github.com/jpbaking/rusty-conduit-switch/releases) · `ghcr.io/jpbaking/rusty-conduit-switch:2` |
-| Do all of the above from a tray app, with saved Proxies and SSH Tunnels | [**Rusty Conduit GUI**](https://github.com/jpbaking/rusty-conduit-gui) | [Releases](https://github.com/jpbaking/rusty-conduit-gui/releases): `.dmg`, `.msi`/`.exe`, `.deb`, `.rpm`, `.AppImage` |
-| Embed the engine in your own Rust program | [**rusty-conduit-engine**](https://github.com/jpbaking/rusty-conduit-engine) | Git dependency pinned to a release tag |
+| Run a local HTTP/SOCKS proxy, with logging, allow/block lists, or HTTPS inspection | [**rusty-conduit**](https://github.com/rusty-conduit/rusty-conduit) | [Releases](https://github.com/rusty-conduit/rusty-conduit/releases) · `ghcr.io/rusty-conduit/rusty-conduit:2` |
+| Send everything through an SSH server (bastion, homelab, cloud VM), or let that server egress through you | [**rusty-conduit-ssh**](https://github.com/rusty-conduit/rusty-conduit-ssh) | [Releases](https://github.com/rusty-conduit/rusty-conduit-ssh/releases) · `ghcr.io/rusty-conduit/rusty-conduit-ssh:2` |
+| Route each connection by rules to different upstream proxies, with failover and hot reload | [**rusty-conduit-switch**](https://github.com/rusty-conduit/rusty-conduit-switch) | [Releases](https://github.com/rusty-conduit/rusty-conduit-switch/releases) · `ghcr.io/rusty-conduit/rusty-conduit-switch:2` |
+| Do all of the above from a tray app, with saved Proxies and SSH Tunnels | [**Rusty Conduit GUI**](https://github.com/rusty-conduit/rusty-conduit-gui) | [Releases](https://github.com/rusty-conduit/rusty-conduit-gui/releases): `.dmg`, `.msi`/`.exe`, `.deb`, `.rpm`, `.AppImage` |
+| Embed the engine in your own Rust program | [**rusty-conduit-engine**](https://github.com/rusty-conduit/rusty-conduit-engine) | Git dependency pinned to a release tag |
 
 All five are BSD-3-Clause and share one engine, so a fix lands in every tool at once.
 
@@ -47,14 +47,14 @@ All five are BSD-3-Clause and share one engine, so a fix lands in every tool at 
 With Docker:
 
 ```sh
-docker run --rm -p 127.0.0.1:3128:3128 -p 127.0.0.1:1080:1080 ghcr.io/jpbaking/rusty-conduit:2
+docker run --rm -p 127.0.0.1:3128:3128 -p 127.0.0.1:1080:1080 ghcr.io/rusty-conduit/rusty-conduit:2
 
 # in another terminal
 curl -x http://127.0.0.1:3128 https://example.com/
 curl --socks5-hostname 127.0.0.1:1080 https://example.com/
 ```
 
-Through SSH, with a [prebuilt binary](https://github.com/jpbaking/rusty-conduit-ssh/releases) and your normal `~/.ssh/config`:
+Through SSH, with a [prebuilt binary](https://github.com/rusty-conduit/rusty-conduit-ssh/releases) and your normal `~/.ssh/config`:
 
 ```sh
 rusty-conduit-ssh my-bastion
@@ -64,7 +64,7 @@ curl --socks5-hostname 127.0.0.1:1080 http://grafana.homelab.internal/   # resol
 Or run a complete, self-contained lab with one command: an SSH server, a private network, rule-based routing, and HAProxy balancing scaled pools:
 
 ```sh
-git clone https://github.com/jpbaking/rusty-conduit-series.git
+git clone https://github.com/rusty-conduit/rusty-conduit-series.git
 cd rusty-conduit-series/examples/homelab-stack
 docker compose up -d --build
 curl -x http://127.0.0.1:3128 http://internal-web/     # reachable only through the SSH tunnel

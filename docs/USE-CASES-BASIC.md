@@ -6,7 +6,7 @@ Short recipes for the most common jobs, each with the tool to use and the comman
 
 > For development, testing, and homelabs. The proxies have no inbound authentication: keep them on `127.0.0.1` (the default) or a private network you control.
 
-**Install** any CLI from its Releases page ([rusty-conduit](https://github.com/jpbaking/rusty-conduit/releases), [rusty-conduit-ssh](https://github.com/jpbaking/rusty-conduit-ssh/releases), [rusty-conduit-switch](https://github.com/jpbaking/rusty-conduit-switch/releases)) for Linux, macOS, or Windows on `amd64` or `arm64`. Or use the container images in [Docker: basics](DOCKER-BASIC.md), or build from a clone with `cargo install --path .`.
+**Install** any CLI from its Releases page ([rusty-conduit](https://github.com/rusty-conduit/rusty-conduit/releases), [rusty-conduit-ssh](https://github.com/rusty-conduit/rusty-conduit-ssh/releases), [rusty-conduit-switch](https://github.com/rusty-conduit/rusty-conduit-switch/releases)) for Linux, macOS, or Windows on `amd64` or `arm64`. Or use the container images in [Docker: basics](DOCKER-BASIC.md), or build from a clone with `cargo install --path .`.
 
 ---
 
@@ -36,7 +36,7 @@ curl https://example.com/
 - **One port for everything:** `rusty-conduit --http-port 8888 --socks-port 8888`. The first byte of each connection picks the protocol.
 - **`curl` and SOCKS:** use `--socks5-hostname` or `socks5h://`. Plain `--socks5` resolves names locally before the proxy sees them.
 
-More: [rusty-conduit Basic User Guide](https://github.com/jpbaking/rusty-conduit/blob/main/docs/USER-GUIDE-BASIC.md).
+More: [rusty-conduit Basic User Guide](https://github.com/rusty-conduit/rusty-conduit/blob/main/docs/USER-GUIDE-BASIC.md).
 
 ## 2. See what your tools are calling
 
@@ -83,7 +83,7 @@ curl --socks5-hostname 127.0.0.1:1080 http://nas.home.internal:5000/
 curl -x http://127.0.0.1:3128 https://grafana.home.internal/
 ```
 
-If the link drops, `ssh` restarts with backoff while the listeners stay open. More: [rusty-conduit-ssh Basic User Guide](https://github.com/jpbaking/rusty-conduit-ssh/blob/main/docs/USER-GUIDE-BASIC.md).
+If the link drops, `ssh` restarts with backoff while the listeners stay open. More: [rusty-conduit-ssh Basic User Guide](https://github.com/rusty-conduit/rusty-conduit-ssh/blob/main/docs/USER-GUIDE-BASIC.md).
 
 ## 5. Send some sites through another proxy, and the rest direct
 
@@ -128,7 +128,7 @@ rusty-conduit-switch test-route --config config.toml nas.home.internal:5000   # 
 rusty-conduit-switch --config config.toml --watch-config                       # edits apply without a restart
 ```
 
-Rules run top to bottom and the first match wins. Within one rule, every field must match, which is why `cidr` and `host_wildcard` sit in separate rules above. More: [rusty-conduit-switch Basic User Guide](https://github.com/jpbaking/rusty-conduit-switch/blob/main/docs/USER-GUIDE-BASIC.md).
+Rules run top to bottom and the first match wins. Within one rule, every field must match, which is why `cidr` and `host_wildcard` sit in separate rules above. More: [rusty-conduit-switch Basic User Guide](https://github.com/rusty-conduit/rusty-conduit-switch/blob/main/docs/USER-GUIDE-BASIC.md).
 
 ## 6. Bring your browser-extension rules
 
@@ -145,7 +145,7 @@ The output is commented TOML. Browser-only items such as PAC scripts are skipped
 
 ## 7. Do it all from a tray icon
 
-**Tool:** [Rusty Conduit GUI](https://github.com/jpbaking/rusty-conduit-gui)
+**Tool:** [Rusty Conduit GUI](https://github.com/rusty-conduit/rusty-conduit-gui)
 
 The desktop app saves **Proxies** (local listeners) and **Tunnels** (SSH connections, including multi-hop jump chains and port forwards) and runs, autostarts, and reconnects them for you. A Proxy's traffic can go direct, through an upstream proxy or a Tunnel, or wherever **Auto Switch** rules send it, and its Route Tester shows which rule a host would match. Secrets stay in an encrypted vault, and the app never reads or writes `~/.ssh`. It imports and exports the CLIs' `config.toml` files, so a setup can move between the app and a server.
 

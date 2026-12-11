@@ -10,9 +10,9 @@ Full references, one per product:
 
 | Product | Reference |
 | :--- | :--- |
-| `rusty-conduit` | [Advanced User Guide](https://github.com/jpbaking/rusty-conduit/blob/main/docs/USER-GUIDE-ADVANCED.md) · [MITM CA Guide](https://github.com/jpbaking/rusty-conduit/blob/main/docs/MITM-CA-GUIDE.md) · [Sizing](https://github.com/jpbaking/rusty-conduit/blob/main/docs/PERFORMANCE-AND-SIZING.md) |
-| `rusty-conduit-ssh` | [Advanced User Guide](https://github.com/jpbaking/rusty-conduit-ssh/blob/main/docs/USER-GUIDE-ADVANCED.md) · [MITM CA Guide](https://github.com/jpbaking/rusty-conduit-ssh/blob/main/docs/MITM-CA-GUIDE.md) · [Sizing](https://github.com/jpbaking/rusty-conduit-ssh/blob/main/docs/PERFORMANCE-AND-SIZING.md) |
-| `rusty-conduit-switch` | [Advanced User Guide](https://github.com/jpbaking/rusty-conduit-switch/blob/main/docs/USER-GUIDE-ADVANCED.md) · [MITM CA Guide](https://github.com/jpbaking/rusty-conduit-switch/blob/main/docs/MITM-CA-GUIDE.md) · [Sizing](https://github.com/jpbaking/rusty-conduit-switch/blob/main/docs/PERFORMANCE-AND-SIZING.md) |
+| `rusty-conduit` | [Advanced User Guide](https://github.com/rusty-conduit/rusty-conduit/blob/main/docs/USER-GUIDE-ADVANCED.md) · [MITM CA Guide](https://github.com/rusty-conduit/rusty-conduit/blob/main/docs/MITM-CA-GUIDE.md) · [Sizing](https://github.com/rusty-conduit/rusty-conduit/blob/main/docs/PERFORMANCE-AND-SIZING.md) |
+| `rusty-conduit-ssh` | [Advanced User Guide](https://github.com/rusty-conduit/rusty-conduit-ssh/blob/main/docs/USER-GUIDE-ADVANCED.md) · [MITM CA Guide](https://github.com/rusty-conduit/rusty-conduit-ssh/blob/main/docs/MITM-CA-GUIDE.md) · [Sizing](https://github.com/rusty-conduit/rusty-conduit-ssh/blob/main/docs/PERFORMANCE-AND-SIZING.md) |
+| `rusty-conduit-switch` | [Advanced User Guide](https://github.com/rusty-conduit/rusty-conduit-switch/blob/main/docs/USER-GUIDE-ADVANCED.md) · [MITM CA Guide](https://github.com/rusty-conduit/rusty-conduit-switch/blob/main/docs/MITM-CA-GUIDE.md) · [Sizing](https://github.com/rusty-conduit/rusty-conduit-switch/blob/main/docs/PERFORMANCE-AND-SIZING.md) |
 
 ---
 
@@ -79,7 +79,7 @@ rusty-conduit-switch test-route --config config.toml --inbound socks api.saas.ex
 
 **Tool:** any of the three CLIs
 
-MITM is **off by default** and no tool ever creates a CA for you. Create a dedicated one (the [MITM CA Guide](https://github.com/jpbaking/rusty-conduit/blob/main/docs/MITM-CA-GUIDE.md) has the `openssl` commands, and [Docker: advanced](DOCKER-ADVANCED.md#3-https-inspection-in-containers) has a version that runs in a container), then:
+MITM is **off by default** and no tool ever creates a CA for you. Create a dedicated one (the [MITM CA Guide](https://github.com/rusty-conduit/rusty-conduit/blob/main/docs/MITM-CA-GUIDE.md) has the `openssl` commands, and [Docker: advanced](DOCKER-ADVANCED.md#3-https-inspection-in-containers) has a version that runs in a container), then:
 
 ```sh
 rusty-conduit --mitm-ca-cert ca.pem --mitm-ca-key ca.key --log-level DEBUG

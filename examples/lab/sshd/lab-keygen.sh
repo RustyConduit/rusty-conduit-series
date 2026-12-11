@@ -1,7 +1,7 @@
 #!/bin/sh
 # Create the lab's SSH keys in /keys once, and the client files rusty-conduit-ssh mounts.
 # Re-running keeps existing keys. Client files belong to UID 10001, the image user of
-# ghcr.io/jpbaking/rusty-conduit-ssh, so this works on any Docker host without chown.
+# ghcr.io/rusty-conduit/rusty-conduit-ssh, so this works on any Docker host without chown.
 set -eu
 d=/keys
 host=${LAB_SSH_HOST:-sshd}
