@@ -10,7 +10,7 @@ Everything the desktop app does, headless in Docker Compose: SSH tunnels, rule-b
 
 ## 1. Every GUI feature as Compose
 
-The [desktop app](https://github.com/rusty-conduit/rusty-conduit-gui) embeds the same engine as the CLIs, so each of its features has a container equivalent:
+The [desktop app](https://github.com/RustyConduit/rusty-conduit-gui) embeds the same engine as the CLIs, so each of its features has a container equivalent:
 
 | In the GUI | In Compose | Example |
 | :--- | :--- | :--- |
@@ -30,7 +30,7 @@ The [desktop app](https://github.com/rusty-conduit/rusty-conduit-gui) embeds the
 | **MITM** with your CA, insecure lab hosts | CA as secrets; `*_MITM_CA_CERT`, `*_MITM_CA_KEY`, `--mitm-insecure-host` | [`homelab-stack/compose.mitm.yaml`](../examples/homelab-stack/compose.mitm.yaml) |
 | Global **allow / block** filter, block web over SOCKS | `--allow`, `--block`, `--socks-block-web` | [`egress-sandbox`](../examples/egress-sandbox/compose.yaml) |
 | Tray **override** (force one profile for a while) | Change `default` (or a rule) and save: every replica hot-reloads. Or run a second switch service on another port with its own config | — |
-| AirSwitch / ZeroOmega **import** | `docker run --rm -v "$PWD/conf:/work" ghcr.io/rusty-conduit/rusty-conduit-switch:2 import-airswitch /work/OmegaOptions.bak > conf/config.toml` | — |
+| AirSwitch / ZeroOmega **import** | `docker run --rm -v "$PWD/conf:/work" ghcr.io/rustyconduit/rusty-conduit-switch:2 import-airswitch /work/OmegaOptions.bak > conf/config.toml` | — |
 | Import / export CLI `config.toml` | The exported files mount straight into the containers | — |
 | Logs window | `docker compose logs -f <service>`, `--log-format json` | all |
 
@@ -78,7 +78,7 @@ chmod 600 ssh/*
 ```yaml
 services:
   tunnel:
-    image: ghcr.io/rusty-conduit/rusty-conduit-ssh:2
+    image: ghcr.io/rustyconduit/rusty-conduit-ssh:2
     restart: unless-stopped
     user: "1000:1000"            # Linux: your id -u:id -g, so ssh can read your files
     command: ["my-bastion", "-F", "/ssh/config"]
@@ -91,7 +91,7 @@ services:
 
 - **Use absolute paths** in the `config`, plus `BatchMode yes`: nobody can answer a prompt in a container.
 - **A server on the Docker host** is `host.docker.internal` (on Linux, add `extra_hosts: ["host.docker.internal:host-gateway"]`).
-- **`ssh-agent` instead of a key file** and other variations are in the [rusty-conduit-ssh Docker Guide](https://github.com/rusty-conduit/rusty-conduit-ssh/blob/main/docs/DOCKER-GUIDE.md).
+- **`ssh-agent` instead of a key file** and other variations are in the [rusty-conduit-ssh Docker Guide](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/DOCKER-GUIDE.md).
 - **Health:** listeners open only after the first successful login, so a TCP health check turns healthy once SSH works. Later drops keep the listeners open while `ssh` reconnects; alert on `SSH tunnel down` in the logs.
 - **Reverse proxy and remote forwards:** the server decides the final bind address. Use `GatewayPorts clientspecified` in its `sshd_config` (the lab does), and keep the `--reverse-block` list.
 
@@ -138,7 +138,7 @@ docker compose logs switch | grep mitm=true          # full URLs and status code
 - **Linux hosts:** Compose secrets are bind mounts, so `ca.key` must be readable by UID `10001`: `sudo chown 10001 secrets/ca.key`, or set `user:` on the service.
 - **Every replica shares the CA,** so clients trust the whole pool as one proxy.
 - `secrets/` is gitignored in this repo. Never bake a CA key into an image.
-- For self-signed lab origins, add `RUSTY_CONDUIT_SWITCH_MITM_INSECURE_HOST: "*.lab.internal,10.20.0.0/16"`. For PKCS#12 or an encrypted key, see the product's [MITM CA Guide](https://github.com/rusty-conduit/rusty-conduit-switch/blob/main/docs/MITM-CA-GUIDE.md).
+- For self-signed lab origins, add `RUSTY_CONDUIT_SWITCH_MITM_INSECURE_HOST: "*.lab.internal,10.20.0.0/16"`. For PKCS#12 or an encrypted key, see the product's [MITM CA Guide](https://github.com/RustyConduit/rusty-conduit-switch/blob/main/docs/MITM-CA-GUIDE.md).
 
 ## 4. Scale out with HAProxy and Docker DNS
 
@@ -210,7 +210,7 @@ Put an agent, a CI job, or an untrusted build on an `internal: true` network wit
 ```yaml
 services:
   egress-proxy:
-    image: ghcr.io/rusty-conduit/rusty-conduit:2
+    image: ghcr.io/rustyconduit/rusty-conduit:2
     command: ["--allow", "github.com,*.github.com,*.githubusercontent.com,pypi.org,files.pythonhosted.org,registry.npmjs.org",
               "--log-level", "DEBUG", "--log-format", "json"]
     networks: [sandbox, internet]

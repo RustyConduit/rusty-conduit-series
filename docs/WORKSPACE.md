@@ -26,7 +26,7 @@ workspace files too; see [Changing the docs and examples](#changing-the-docs-and
 New machine or fresh clone:
 
 ```sh
-git clone https://github.com/rusty-conduit/rusty-conduit-series.git
+git clone https://github.com/RustyConduit/rusty-conduit-series.git
 cd rusty-conduit-series
 RCS_REMOTE_PREFIX=https://github.com/ scripts/bootstrap.sh   # or just scripts/bootstrap.sh with GitHub SSH keys
 ```

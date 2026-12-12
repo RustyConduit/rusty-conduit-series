@@ -70,7 +70,7 @@ body{{position:relative;background:#0b0f17;
 <div class="logo">{logo}</div>
 <div class="top"><p class="eyebrow">{eyebrow}</p><p class="name">{name}</p></div>
 <p class="tag">{tag}</p>
-<div class="foot"><span>github.com/rusty-conduit/{name}</span><span class="site">rusty-conduit.lazyway.io</span></div>
+<div class="foot"><span>github.com/RustyConduit/{name}</span><span class="site">rustyconduit.lazyway.io</span></div>
 </body></html>"""
 
 

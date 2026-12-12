@@ -21,7 +21,7 @@ services:
 
   # Any of the three CLIs works here; every replica must be configured the same.
   proxy:
-    image: ghcr.io/rusty-conduit/rusty-conduit:2
+    image: ghcr.io/rustyconduit/rusty-conduit:2
     restart: unless-stopped
     deploy:
       replicas: 3

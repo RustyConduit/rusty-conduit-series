@@ -1,4 +1,4 @@
-// Capture the website's Rusty Conduit GUI screenshots into site/img/gui/.
+// Capture the website's RustyConduit screenshots into site/img/gui/.
 //
 // The shots come from the GUI's browser dev mode, which serves the real Manage
 // Window with the demo data in rusty-conduit-gui/src-tauri/ui/src/lib/mock.ts

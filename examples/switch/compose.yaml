@@ -10,7 +10,7 @@ name: rcs-switch
 
 services:
   switch:
-    image: ghcr.io/rusty-conduit/rusty-conduit-switch:2
+    image: ghcr.io/rustyconduit/rusty-conduit-switch:2
     restart: unless-stopped
     command:
       - --config
@@ -35,9 +35,9 @@ services:
 
   # Stand-ins for real upstream proxies, so the example runs on its own.
   office-proxy:
-    image: ghcr.io/rusty-conduit/rusty-conduit:2
+    image: ghcr.io/rustyconduit/rusty-conduit:2
     command: ["--log-level", "DEBUG"]
 
   backup-proxy:
-    image: ghcr.io/rusty-conduit/rusty-conduit:2
+    image: ghcr.io/rustyconduit/rusty-conduit:2
     command: ["--log-level", "DEBUG"]

@@ -1,8 +1,8 @@
 # Repositories cloned into this workspace by scripts/bootstrap.sh.
 # Columns (tab-separated): folder, GitHub owner/name, branch.
 # Order matters: the engine comes first because every other repo depends on it.
-rusty-conduit-engine	rusty-conduit/rusty-conduit-engine	main
-rusty-conduit	rusty-conduit/rusty-conduit	main
-rusty-conduit-ssh	rusty-conduit/rusty-conduit-ssh	main
-rusty-conduit-switch	rusty-conduit/rusty-conduit-switch	main
-rusty-conduit-gui	rusty-conduit/rusty-conduit-gui	main
+rusty-conduit-engine	RustyConduit/rusty-conduit-engine	main
+rusty-conduit	RustyConduit/rusty-conduit	main
+rusty-conduit-ssh	RustyConduit/rusty-conduit-ssh	main
+rusty-conduit-switch	RustyConduit/rusty-conduit-switch	main
+rusty-conduit-gui	RustyConduit/rusty-conduit-gui	main

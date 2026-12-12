@@ -6,7 +6,7 @@ Run the three CLIs as containers with `docker run` and Docker Compose: the image
 
 > For development, testing, and homelabs. There is no inbound authentication: **publish ports on `127.0.0.1`** unless a firewall guards them.
 
-Each product has a full Docker guide with every option: [rusty-conduit](https://github.com/rusty-conduit/rusty-conduit/blob/main/docs/DOCKER-GUIDE.md), [rusty-conduit-ssh](https://github.com/rusty-conduit/rusty-conduit-ssh/blob/main/docs/DOCKER-GUIDE.md), and [rusty-conduit-switch](https://github.com/rusty-conduit/rusty-conduit-switch/blob/main/docs/DOCKER-GUIDE.md).
+Each product has a full Docker guide with every option: [rusty-conduit](https://github.com/RustyConduit/rusty-conduit/blob/main/docs/DOCKER-GUIDE.md), [rusty-conduit-ssh](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/DOCKER-GUIDE.md), and [rusty-conduit-switch](https://github.com/RustyConduit/rusty-conduit-switch/blob/main/docs/DOCKER-GUIDE.md).
 
 ---
 
@@ -14,9 +14,9 @@ Each product has a full Docker guide with every option: [rusty-conduit](https://
 
 | Image | Runs | Extra packages |
 | :--- | :--- | :--- |
-| `ghcr.io/rusty-conduit/rusty-conduit` | the direct proxy | `ca-certificates` |
-| `ghcr.io/rusty-conduit/rusty-conduit-ssh` | the SSH-tunnel proxy | `ca-certificates`, `openssh-client` |
-| `ghcr.io/rusty-conduit/rusty-conduit-switch` | the rule-based switch | `ca-certificates` |
+| `ghcr.io/rustyconduit/rusty-conduit` | the direct proxy | `ca-certificates` |
+| `ghcr.io/rustyconduit/rusty-conduit-ssh` | the SSH-tunnel proxy | `ca-certificates`, `openssh-client` |
+| `ghcr.io/rustyconduit/rusty-conduit-switch` | the rule-based switch | `ca-certificates` |
 
 All three share the same layout:
 
@@ -34,19 +34,19 @@ The `SECURITY NOTICE: binding to non-loopback address 0.0.0.0` at startup is exp
 
 ```sh
 # Direct proxy
-docker run --rm -p 127.0.0.1:3128:3128 -p 127.0.0.1:1080:1080 ghcr.io/rusty-conduit/rusty-conduit:2
+docker run --rm -p 127.0.0.1:3128:3128 -p 127.0.0.1:1080:1080 ghcr.io/rustyconduit/rusty-conduit:2
 
 # Same, on one port for both protocols
-docker run --rm -p 127.0.0.1:8888:8888 ghcr.io/rusty-conduit/rusty-conduit:2 --http-port 8888 --socks-port 8888
+docker run --rm -p 127.0.0.1:8888:8888 ghcr.io/rustyconduit/rusty-conduit:2 --http-port 8888 --socks-port 8888
 
 # Switch with a config directory and hot reload
 docker run --rm -p 127.0.0.1:3128:3128 -p 127.0.0.1:1080:1080 \
-  -v "$PWD/conf:/etc/rusty-conduit-switch:ro" ghcr.io/rusty-conduit/rusty-conduit-switch:2 \
+  -v "$PWD/conf:/etc/rusty-conduit-switch:ro" ghcr.io/rustyconduit/rusty-conduit-switch:2 \
   --config /etc/rusty-conduit-switch/config.toml --watch-config
 
 # SSH tunnel: give the container a key, known_hosts, and an ssh config (see Docker: advanced)
 docker run --rm -p 127.0.0.1:3128:3128 -p 127.0.0.1:1080:1080 \
-  -v "$PWD/ssh:/ssh:ro" ghcr.io/rusty-conduit/rusty-conduit-ssh:2 my-bastion -F /ssh/config
+  -v "$PWD/ssh:/ssh:ro" ghcr.io/rustyconduit/rusty-conduit-ssh:2 my-bastion -F /ssh/config
 ```
 
 Flags work as on the host, and so do environment variables: `-e RUSTY_CONDUIT_LOG_LEVEL=DEBUG`, `-e RUSTY_CONDUIT_SSH_…`, `-e RUSTY_CONDUIT_SWITCH_…`.
@@ -58,7 +58,7 @@ Project: [`examples/direct`](../examples/direct/compose.yaml)
 ```yaml
 services:
   proxy:
-    image: ghcr.io/rusty-conduit/rusty-conduit:2
+    image: ghcr.io/rustyconduit/rusty-conduit:2
     restart: unless-stopped
     command: ["--log-level", "DEBUG", "--block", "*.doubleclick.net,169.254.169.254"]
     ports:
@@ -103,7 +103,7 @@ docker compose logs -f proxy           # one access record per connection
 Mount a **directory** read-only and point `--config` at the file inside it, then check it with the same mounts before starting:
 
 ```sh
-docker run --rm -v "$PWD/conf:/etc/rusty-conduit:ro" ghcr.io/rusty-conduit/rusty-conduit:2 \
+docker run --rm -v "$PWD/conf:/etc/rusty-conduit:ro" ghcr.io/rustyconduit/rusty-conduit:2 \
   validate --config /etc/rusty-conduit/rusty-conduit.toml
 ```
 
