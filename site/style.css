@@ -318,6 +318,9 @@ h1, h2, h3 {
   border-bottom: 1px solid #1f2a3e;
 }
 .terminal-bar span { width: 10px; height: 10px; border-radius: 50%; background: #2c3a54; }
+.terminal-bar span:nth-child(1) { background: #f87171; opacity: 0.85; }
+.terminal-bar span:nth-child(2) { background: #fbbf24; opacity: 0.85; }
+.terminal-bar span:nth-child(3) { background: #4ade80; opacity: 0.85; }
 .terminal-bar p {
   margin: 0 0 0 8px; font-family: var(--font-mono); font-size: 12.5px; color: #8c9bb3;
 }
@@ -467,6 +470,9 @@ h1, h2, h3 {
   background: var(--bg-2); border-bottom: 1px solid var(--line);
 }
 .window-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line-strong); }
+.window-bar i:nth-child(1) { background: #f87171; opacity: 0.85; }
+.window-bar i:nth-child(2) { background: #fbbf24; opacity: 0.85; }
+.window-bar i:nth-child(3) { background: #4ade80; opacity: 0.85; }
 .window-bar span {
   flex: 1; text-align: center; margin-right: 42px;
   font-family: var(--font-mono); font-size: 12px; color: var(--muted);
