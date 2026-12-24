@@ -1,6 +1,6 @@
 # Lab SSH server for the rusty-conduit-series examples. Dev and testing only.
 # It stands in for a real bastion or homelab host, so the SSH examples run on their own.
-FROM alpine:3.22
+FROM alpine:3.25
 
 RUN apk add --no-cache openssh-server openssh-keygen curl \
     && adduser -D -s /bin/sh lab \
