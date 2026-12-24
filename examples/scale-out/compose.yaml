@@ -9,7 +9,7 @@ name: rcs-scale-out
 
 services:
   haproxy:
-    image: haproxy:3.2
+    image: haproxy:3.4
     restart: unless-stopped
     ports:
       - "127.0.0.1:${RCS_PORT_3128:-3128}:3128"   # HTTP/HTTPS, balanced
