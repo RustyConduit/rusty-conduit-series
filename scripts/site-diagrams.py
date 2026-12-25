@@ -228,6 +228,24 @@ svg("uc-failover.svg", 640, 300, "Failover chain",
     "A switch rule targets the chain vpn, ssh, direct. The vpn connect fails, so the ssh profile is tried and serves "
     "the connection; direct is not tried. The next profile is used only when the connect or handshake fails.", p)
 
+# ---------------------------------------------------------------- pair: airswitch
+p = [zone(20, 30, 330, 270, "YOUR COMPUTER"),
+     box(45, 75, 120, 56, "Browser"), arrow("M165,103H197"),
+     box(200, 70, 125, 66, "AirSwitch", ["picks per site"], "hap"),
+     box(45, 205, 280, 60, "Mail, chat, CLIs, agents", ["any app with a proxy setting"]),
+     arrow("M325,115C375,115 370,150 407,150"), arrow("M325,235C375,235 370,190 407,190"),
+     arrow("M262,70V48H880V79", "mute"), T(560, 40, "sites you keep direct", "s"),
+     box(410, 125, 190, 90, "RustyConduit", ["127.0.0.1:3128", "your blocklists"], "prod", scls="mono"),
+     arrow("M600,150C650,150 650,110 697,110"), box(700, 82, 120, 56, "direct"),
+     arrow("M820,110H852"), globe(880, 110, 24),
+     arrow("M600,170H697", "ssh"), box(700, 148, 235, 44, "SSH or another proxy"),
+     arrow("M600,195C650,195 650,250 697,250", "bad"),
+     box(700, 222, 235, 56, "ads and trackers", ["403, never connected"], "bad", scls="bad-t")]
+svg("pair-airswitch.svg", 960, 330, "AirSwitch and RustyConduit together",
+    "In the browser, the AirSwitch extension picks the proxy per site: it sends sites to RustyConduit on 127.0.0.1 port "
+    "3128, or direct for the sites you keep direct. Other apps connect to RustyConduit without AirSwitch. RustyConduit "
+    "refuses hosts on your blocklists with a 403 and sends the rest direct, over SSH, or to another proxy.", p)
+
 # ---------------------------------------------------------------- use case: mitm
 p = [T(320, 30, "OFF BY DEFAULT · NO CA IS EVER CREATED FOR YOU", "zl"),
      box(20, 100, 120, 70, "Client", ["trusts ca.pem"]),

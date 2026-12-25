@@ -22,6 +22,7 @@ Owns everything under `examples/`: one folder per Compose project, `lab/sshd/` (
 
 ## Feature Map
 - **Direct proxy** — `rusty-conduit` with a blocklist and a container client. Start: `direct/compose.yaml`.
+- **Blocklists** — `rusty-conduit` with subscribed lists, and a container that downloads them daily. Start: `blocklists/compose.yaml`. Files: `blocklists/update-blocklists.sh` (also the cron script in `docs/BLOCKLISTS.md`).
 - **Rule-based switching** — rules, failover, `test-route`, hot reload against stand-in upstreams. Start: `switch/compose.yaml`. Files: `switch/conf/config.toml`.
 - **Egress sandbox** — an internal-only network whose only route out is an allowlisting proxy. Start: `egress-sandbox/compose.yaml`.
 - **SSH tunnel lab** — `rusty-conduit-ssh` into a private network, `-L` forward, reverse proxy. Start: `ssh-tunnel/compose.yaml`. Files: `lab/sshd/`.

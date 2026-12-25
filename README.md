@@ -1,23 +1,55 @@
 # rusty-conduit-series
 
-**Small, fast HTTP/HTTPS and SOCKS proxies in single Rust binaries, plus a desktop app that runs them all.** Route traffic directly, through SSH, or through other proxies by rules. Run them on your laptop or in Docker, and scale them out behind HAProxy when one instance isn't enough.
+**A small, fast proxy that blocks ads and trackers.** Point your browser or any other app at it and pick your blocklists. Send the rest direct, over SSH, or through another proxy. Use the desktop app, or run a single Rust binary on your laptop or in Docker, and scale it out behind HAProxy when one instance isn't enough.
 
 > [!IMPORTANT]
 > **For development, testing, labs, and homelabs.** These tools are well tested and built
 > with care, but nothing here is promised to be production-ready, and the proxies have **no
 > inbound authentication**. Keep them on loopback or a private network you control.
 
-[Website](https://rustyconduit.lazyway.io/) · [Choose a tool](#pick-your-tool) · [Try it in 60 seconds](#try-it-in-60-seconds) · [Use cases](docs/USE-CASES-BASIC.md) · [Docker](docs/DOCKER-BASIC.md) · [Scale out](docs/DOCKER-ADVANCED.md) · [For agents](#for-ai-agents)
+[Website](https://rustyconduit.lazyway.io/) · [Blocklists](docs/BLOCKLISTS.md) · [Choose a tool](#pick-your-tool) · [Try it in 60 seconds](#try-it-in-60-seconds) · [Use cases](docs/USE-CASES-BASIC.md) · [Docker](docs/DOCKER-BASIC.md) · [Scale out](docs/DOCKER-ADVANCED.md) · [For agents](#for-ai-agents)
 
 ---
 
+## Block ads, trackers, and malware sites
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="site/img/gui/gui-blocklists-light.webp">
+  <img src="site/img/gui/gui-blocklists-dark.webp" alt="The Filter tab of the desktop app, with HaGeZi's Pro list and the Threat Intelligence Feeds list picked">
+</picture>
+
+- **Lists you can check.** 17 lists from [HaGeZi](https://github.com/hagezi/dns-blocklists), [Steven Black](https://github.com/StevenBlack/hosts), and [AdGuard DNS](https://github.com/AdguardTeam/AdGuardSDNSFilter), downloaded straight from their public GitHub repositories. The desktop app checks for updates daily.
+- **Every app, not only your browser.** Anything that uses the proxy is covered. Listed hosts are refused before any connection is made.
+- **Unblock in one click.** In the app, **Recently blocked** shows which list blocked what, and **Allow** adds an exception.
+- **Big lists, small footprint.** Twelve lists merge into one table of 2 million names without duplicates, in 25 MB of memory. A lookup takes about 0.1 microseconds.
+
+On a server, the command-line tools read list files and pick up changes by themselves:
+
+```sh
+mkdir -p lists
+curl -fsSL -o lists/pro.txt https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt
+rusty-conduit --block-list lists/pro.txt
+```
+
+It blocks whole hosts, so ads that come from the site you are visiting still show. In a browser, it works well next to a content blocker such as uBlock Origin. The [blocklists guide](docs/BLOCKLISTS.md) has all lists, scheduled updates with cron or Docker, and exceptions.
+
+## In your browser, pair it with AirSwitch
+
+[AirSwitch](https://airswitch.lazyway.io/) is our browser extension that switches proxies in one click, or per site by rules. AirSwitch decides which sites use RustyConduit; RustyConduit blocks and routes them. AirSwitch never phones home, and RustyConduit imports its backups, so your rules can work outside the browser too.
+
+## See and control what your code calls
+
+- **Access logs.** Each connection your tools, SDKs, and agents make is logged with its target, status, bytes, and duration, as logfmt or JSON.
+- **HTTPS inspection with your own CA.** See full URLs and status codes for HTTPS. It is off by default, and no tool ever creates a CA for you. [Guide](docs/USE-CASES-ADVANCED.md#3-inspect-https-with-your-own-ca).
+- **Egress sandbox for agents and CI.** Give an agent or an untrusted build exactly the destinations it needs, and log everything it tries. [Guide](docs/DOCKER-ADVANCED.md#5-an-egress-sandbox-network).
+
 ## Why people use it
 
+- **Blocks ads and trackers for every app.** Pick from 17 blocklists on GitHub, or bring your own file.
 - **One binary, every client protocol.** HTTP forwarding, HTTPS `CONNECT`, SOCKS4, SOCKS4a, and SOCKS5, on separate ports or **multiplexed on one port**. Browsers, `curl`, package managers, SDKs, and agents all just work.
 - **SSH as an egress.** Point your tools at a local proxy and everything, DNS included, leaves through your bastion or homelab box. It auto-reconnects, and it can also share *your* connection with the remote host (`ssh -R`).
 - **Rules, not toggles.** Send `*.corp.example` to the office proxy, the homelab subnet over SSH, ads to `block`, and the rest direct. Failover chains (`["vpn", "ssh", "direct"]`), time-of-day rules, and hot reload with no dropped connections. You can import AirSwitch, ZeroOmega, and SwitchyOmega backups.
-- **See what your tools are doing.** Per-connection access logs (logfmt or JSON) name the rule, profile, and upstream each connection used. Opt-in HTTPS inspection with **your own CA**: none is ever auto-generated.
-- **Light on resources.** About 7–8 MB of RAM idle and 26–27 KB per open tunnel, as measured on Linux with the container images' defaults. Nothing is cached, neither responses nor DNS, and long silent connections stay open.
+- **Light on resources.** The command-line tools use about 7–8 MB of RAM idle without blocklists, and 26–27 KB per open tunnel, as measured on Linux with the container images' defaults. Nothing is cached, neither responses nor DNS, and long silent connections stay open.
 - **Pure-Rust TLS.** `rustls` + `ring`, with no OpenSSL. Prebuilt for Linux, macOS, and Windows on `amd64` and `arm64`, plus multi-arch container images.
 - **Point and click if you prefer.** The desktop app builds the same setups from a tray icon and a window, with an encrypted secret vault and no dependence on `~/.ssh`.
 
@@ -25,13 +57,13 @@
 
 | You want to… | Use | Get it |
 | :--- | :--- | :--- |
-| Run a local HTTP/SOCKS proxy, with logging, allow/block lists, or HTTPS inspection | [**rusty-conduit**](https://github.com/RustyConduit/rusty-conduit) | [Releases](https://github.com/RustyConduit/rusty-conduit/releases) · `ghcr.io/rustyconduit/rusty-conduit:2` |
+| Run a local HTTP/SOCKS proxy, with blocklists, allow and block rules, logging, or HTTPS inspection | [**rusty-conduit**](https://github.com/RustyConduit/rusty-conduit) | [Releases](https://github.com/RustyConduit/rusty-conduit/releases) · `ghcr.io/rustyconduit/rusty-conduit:2` |
 | Send everything through an SSH server (bastion, homelab, cloud VM), or let that server egress through you | [**rusty-conduit-ssh**](https://github.com/RustyConduit/rusty-conduit-ssh) | [Releases](https://github.com/RustyConduit/rusty-conduit-ssh/releases) · `ghcr.io/rustyconduit/rusty-conduit-ssh:2` |
 | Route each connection by rules to different upstream proxies, with failover and hot reload | [**rusty-conduit-switch**](https://github.com/RustyConduit/rusty-conduit-switch) | [Releases](https://github.com/RustyConduit/rusty-conduit-switch/releases) · `ghcr.io/rustyconduit/rusty-conduit-switch:2` |
-| Do all of the above from a tray app, with saved Proxies and SSH Tunnels | [**RustyConduit**](https://github.com/RustyConduit/rusty-conduit-gui) | [Releases](https://github.com/RustyConduit/rusty-conduit-gui/releases): `.dmg`, `.msi`/`.exe`, `.deb`, `.rpm`, `.AppImage` |
+| Do all of the above from a tray app that also downloads and updates your blocklists, with saved Proxies and SSH Tunnels | [**RustyConduit**](https://github.com/RustyConduit/rusty-conduit-gui) | [Releases](https://github.com/RustyConduit/rusty-conduit-gui/releases): `.dmg`, `.msi`/`.exe`, `.deb`, `.rpm`, `.AppImage` |
 | Embed the engine in your own Rust program | [**rusty-conduit-engine**](https://github.com/RustyConduit/rusty-conduit-engine) | Git dependency pinned to a release tag |
 
-All five are BSD-3-Clause and share one engine, so a fix lands in every tool at once.
+All five are BSD-3-Clause and share one engine, so blocklists, routing, and fixes work the same in every tool.
 
 ```text
                        ┌──────────────────────┐
@@ -75,11 +107,12 @@ open http://127.0.0.1:8404/                            # HAProxy stats: one row 
 
 | Guide | What's inside |
 | :--- | :--- |
+| [**Blocklists**](docs/BLOCKLISTS.md) | Which lists to pick, how to use them in the app and the command-line tools, scheduled updates with cron or Docker, and exceptions |
 | [**Basic use cases**](docs/USE-CASES-BASIC.md) | A proxy for your tools, watching traffic, blocking destinations, reaching a homelab over SSH, routing some sites elsewhere, importing browser-extension rules |
 | [**Advanced use cases**](docs/USE-CASES-ADVANCED.md) | Failover chains, split and time-based rules, HTTPS inspection, lab origins with self-signed certs, reverse proxies, jump hosts, egress sandboxes for agents and CI |
 | [**Docker: basics**](docs/DOCKER-BASIC.md) | Images, `docker run`, Compose, a proxy for other containers, config, hot reload, logs, and hardening |
 | [**Docker: advanced**](docs/DOCKER-ADVANCED.md) | Every GUI feature as Compose, SSH tunnels in containers, MITM with secrets, **HAProxy scale-out with Docker DNS discovery**, and the full homelab stack |
-| [**Examples**](examples/) | Six runnable Compose projects, and a smoke test that checks each one |
+| [**Examples**](examples/) | Seven runnable Compose projects, and a smoke test that checks each one |
 | [**Contributing and the agent workspace**](docs/WORKSPACE.md) | How this repo clones the five product repos and how to work across them with coding agents |
 
 Every product repo also has its own complete reference: every flag, environment variable, and TOML key, plus sizing figures and a MITM CA guide. The guides here link to the right page in each.

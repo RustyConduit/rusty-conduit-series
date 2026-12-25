@@ -291,7 +291,7 @@ h1, h2, h3 {
   white-space: nowrap;
 }
 .spec-tools {
-  display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto;
+  display: flex; flex-wrap: wrap; gap: 6px;
 }
 .spec-pill {
   font-family: var(--font-mono); font-size: 11.5px; white-space: nowrap;
@@ -333,6 +333,7 @@ h1, h2, h3 {
 .t-str { color: #93c5fd; }
 .t-dim { color: #7c8ba1; }
 .t-ok { color: #4ade80; font-weight: 600; }
+.t-bad { color: #f87171; font-weight: 600; }
 
 .route-track {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
@@ -508,6 +509,15 @@ h1, h2, h3 {
 .gui-more .get { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 0; }
 .fine { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; }
 
+/* Blocklists and the AirSwitch pair */
+.block-points { margin-top: 28px; }
+.block-server { margin-top: 18px; }
+.block-server h3 { margin-bottom: 8px; }
+.block-server .fine { margin: 14px 0 0; }
+.block-limits { margin-top: 18px; max-width: 82ch; font-size: 15px; }
+.block-limits strong { color: var(--text); }
+.pair-get { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 24px 0 0; color: var(--muted); font-size: 15px; }
+
 /* Use cases */
 .cases {
   display: grid;
@@ -631,9 +641,11 @@ h1, h2, h3 {
 .footer-links a { color: var(--muted); }
 .footer-links a:hover { color: var(--text); }
 
+@media (max-width: 1080px) {
+  .header-nav a:not(.header-github) { display: none; }
+}
 @media (max-width: 920px) {
   .hero-inner { grid-template-columns: 1fr; gap: 28px; }
-  .header-nav a:not(.header-github) { display: none; }
 }
 @media (max-width: 780px) {
   .two { grid-template-columns: 1fr; }

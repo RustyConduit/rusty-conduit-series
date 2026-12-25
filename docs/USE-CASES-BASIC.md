@@ -2,7 +2,7 @@
 
 Short recipes for the most common jobs, each with the tool to use and the commands to run. For every flag and key, follow the links to each product's own guide.
 
-- Back to [README](../README.md) · [Advanced use cases](USE-CASES-ADVANCED.md) · [Docker: basics](DOCKER-BASIC.md)
+- Back to [README](../README.md) · [Blocklists](BLOCKLISTS.md) · [Advanced use cases](USE-CASES-ADVANCED.md) · [Docker: basics](DOCKER-BASIC.md)
 
 > For development, testing, and homelabs. The proxies have no inbound authentication: keep them on `127.0.0.1` (the default) or a private network you control.
 
@@ -64,6 +64,18 @@ rusty-conduit --allow "github.com,*.github.com,*.githubusercontent.com,pypi.org,
 ```
 
 Entries are IPs, CIDRs, exact host names, or `*.domain` wildcards. In these filters `*.domain` matches subdomains only, so list the bare domain too if you need it (unlike switch routing rules, where `*.example.com` also matches `example.com`). Both host names and their resolved IPs are checked before connecting. With `--block` and `--allow` together, `--allow` carves out exceptions to the blocklist.
+
+### Block ads, trackers, and malware with ready-made lists
+
+Public blocklists hold hundreds of thousands of hosts. In the desktop app, pick them on a Proxy's **Filter** tab. The CLIs read them from files:
+
+```sh
+mkdir -p lists
+curl -fsSL -o lists/pro.txt https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt
+rusty-conduit --block-list lists/pro.txt
+```
+
+With `--block-list`, too, `--allow` holds exceptions and is no longer an allowlist. The [blocklists guide](BLOCKLISTS.md) has all lists, scheduled updates, and Docker.
 
 ## 4. Reach your homelab or a private network over SSH
 
@@ -147,7 +159,7 @@ The output is commented TOML. Browser-only items such as PAC scripts are skipped
 
 **Tool:** [RustyConduit](https://github.com/RustyConduit/rusty-conduit-gui)
 
-The desktop app saves **Proxies** (local listeners) and **Tunnels** (SSH connections, including multi-hop jump chains and port forwards) and runs, autostarts, and reconnects them for you. A Proxy's traffic can go direct, through an upstream proxy or a Tunnel, or wherever **Auto Switch** rules send it, and its Route Tester shows which rule a host would match. Secrets stay in an encrypted vault, and the app never reads or writes `~/.ssh`. It imports and exports the CLIs' `config.toml` files, so a setup can move between the app and a server.
+The desktop app saves **Proxies** (local listeners) and **Tunnels** (SSH connections, including multi-hop jump chains and port forwards) and runs, autostarts, and reconnects them for you. A Proxy's traffic can go direct, through an upstream proxy or a Tunnel, or wherever **Auto Switch** rules send it, and its Route Tester shows which rule a host would match. It downloads [blocklists](BLOCKLISTS.md) and keeps them up to date. Secrets stay in an encrypted vault, and the app never reads or writes `~/.ssh`. It imports and exports the CLIs' `config.toml` files, so a setup can move between the app and a server.
 
 Every one of those setups can also run headless in Docker: see [Docker: advanced](DOCKER-ADVANCED.md#1-every-gui-feature-as-compose).
 

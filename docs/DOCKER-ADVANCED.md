@@ -28,6 +28,7 @@ The [desktop app](https://github.com/RustyConduit/rusty-conduit-gui) embeds the 
 | **Host-key pinning** | A checked `known_hosts` file, mounted read-only | [`ssh-tunnel`](../examples/ssh-tunnel/compose.yaml) |
 | **Encrypted vault** | Compose secrets at `/run/secrets/…`, or environment variables | [section 3](#3-https-inspection-in-containers) |
 | **MITM** with your CA, insecure lab hosts | CA as secrets; `*_MITM_CA_CERT`, `*_MITM_CA_KEY`, `--mitm-insecure-host` | [`homelab-stack/compose.mitm.yaml`](../examples/homelab-stack/compose.mitm.yaml) |
+| **Blocklists** with daily updates | `--block-list` with a mounted folder, and a small updater service | [`blocklists`](../examples/blocklists/compose.yaml) |
 | Global **allow / block** filter, block web over SOCKS | `--allow`, `--block`, `--socks-block-web` | [`egress-sandbox`](../examples/egress-sandbox/compose.yaml) |
 | Tray **override** (force one profile for a while) | Change `default` (or a rule) and save: every replica hot-reloads. Or run a second switch service on another port with its own config | — |
 | AirSwitch / ZeroOmega **import** | `docker run --rm -v "$PWD/conf:/work" ghcr.io/rustyconduit/rusty-conduit-switch:2 import-airswitch /work/OmegaOptions.bak > conf/config.toml` | — |

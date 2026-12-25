@@ -13,7 +13,7 @@ const { chromium } = require("playwright-core");
 const fs = require("fs");
 const path = require("path");
 
-const URL = process.env.GUI_URL || "http://127.0.0.1:5173/";
+const URL = process.env.GUI_URL || "http://localhost:5173/";
 const OUT = process.argv[2] || path.join(__dirname, "..", "site", "img", "gui");
 
 (async () => {
@@ -72,6 +72,19 @@ const OUT = process.argv[2] || path.join(__dirname, "..", "site", "img", "gui");
     // Vault: SSH keys and MITM CAs.
     await page.getByText("Vault", { exact: true }).first().click();
     await save(page, `gui-vault-${scheme}`);
+
+    // Filter tab of a running Proxy: the blocklist picker, then the blocked sites.
+    await page.getByRole("button", { name: /^Direct/ }).first().click();
+    await page.getByRole("button", { name: "Start", exact: true }).click();
+    await page.getByText("Filter", { exact: true }).first().click();
+    await page.getByRole("button", { name: "Update now" }).click();
+    await page.getByText("Downloading…").first().waitFor({ state: "detached" });
+    await page.mouse.move(0, 0);
+    await page.locator("main").first().evaluate((el) => el.scrollIntoView({ block: "start" }));
+    await page.getByText("HaGeZi Multi").evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await save(page, `gui-blocklists-${scheme}`);
+    await page.getByRole("button", { name: "Update now" }).evaluate((el) => el.scrollIntoView({ block: "start" }));
+    await save(page, `gui-blocked-${scheme}`);
     await page.close();
   }
   await browser.close();

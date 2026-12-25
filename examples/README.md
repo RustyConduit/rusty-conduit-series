@@ -5,6 +5,7 @@ Runnable Docker Compose projects for the rusty-conduit family. Each one runs on 
 | Example | Shows | Guide |
 | :--- | :--- | :--- |
 | [`direct/`](direct/compose.yaml) | `rusty-conduit` for your host and for other containers, with a blocklist and access logs | [Docker: basics §3](../docs/DOCKER-BASIC.md#3-a-proxy-for-your-host-and-your-other-containers) |
+| [`blocklists/`](blocklists/compose.yaml) | `rusty-conduit` blocking ads, trackers, and malware sites, with a container that updates the lists daily | [Blocklists §4](../docs/BLOCKLISTS.md#4-keep-the-files-fresh) |
 | [`switch/`](switch/) | `rusty-conduit-switch` rules, failover chains, `test-route`, and hot reload | [Docker: basics §5](../docs/DOCKER-BASIC.md#5-rule-based-routing-with-hot-reload) |
 | [`egress-sandbox/`](egress-sandbox/compose.yaml) | A client on a network with no route out except an allowlisting proxy | [Docker: advanced §5](../docs/DOCKER-ADVANCED.md#5-an-egress-sandbox-network) |
 | [`ssh-tunnel/`](ssh-tunnel/compose.yaml) | `rusty-conduit-ssh` into a private network, an `ssh -L` port forward, the reverse proxy, and reconnects | [Docker: advanced §2](../docs/DOCKER-ADVANCED.md#2-ssh-tunnels-in-containers) |

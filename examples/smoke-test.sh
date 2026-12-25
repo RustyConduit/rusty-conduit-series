@@ -2,7 +2,7 @@
 # Bring each example up, check what its docs promise, and tear it down again.
 #
 # Usage: examples/smoke-test.sh [EXAMPLE...]
-#   EXAMPLE  direct, switch, egress-sandbox, ssh-tunnel, scale-out, homelab-stack
+#   EXAMPLE  direct, blocklists, switch, egress-sandbox, ssh-tunnel, scale-out, homelab-stack
 #            (default: all)
 #
 # Needs Docker with Compose v2, curl, and internet access (requests go to example.com).
@@ -17,7 +17,7 @@ p8404=${RCS_PORT_8404:-8404}
 export RCS_PORT_3128=$p3128 RCS_PORT_1080=$p1080 RCS_PORT_8080=$p8080 RCS_PORT_8404=$p8404
 
 here=$(cd "$(dirname "$0")" && pwd)
-all=(direct switch egress-sandbox ssh-tunnel scale-out homelab-stack)
+all=(direct blocklists switch egress-sandbox ssh-tunnel scale-out homelab-stack)
 [ "$#" -gt 0 ] && examples=("$@") || examples=("${all[@]}")
 failures=0
 current=""
@@ -80,6 +80,15 @@ for ex in "${examples[@]}"; do
       expect "SOCKS5 proxy" 200 code --socks5-hostname 127.0.0.1:$p1080 https://example.com/
       expect "blocklist" 403 code -x http://127.0.0.1:$p3128 http://ad.doubleclick.net/
       contains "container client" "200 via proxy" dc run --rm app
+      ;;
+
+    blocklists)
+      dc up -d --wait >/dev/null 2>&1
+      expect "listed host" 403 code -x http://127.0.0.1:$p3128 http://ad.doubleclick.net/
+      expect "listed host over SOCKS5" 000 code --socks5-hostname 127.0.0.1:$p1080 http://ad.doubleclick.net/
+      expect "unlisted host" 200 code -x http://127.0.0.1:$p3128 https://example.com/
+      contains "updater" "updated pro" dc logs updater
+      contains "lists loaded" "blocklist pro.txt:" sh -c 'docker compose logs proxy 2>&1'
       ;;
 
     switch)
