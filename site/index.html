@@ -502,6 +502,14 @@ open http://127.0.0.1:8404/                            # HAProxy stats: one row 
         });
       });
     });
+    // The app screenshots pick their light version by the system setting. Once a theme is chosen
+    // here, they follow that instead.
+    var lightShots = document.querySelectorAll('picture > source[media="(prefers-color-scheme: light)"]');
+    function matchShots(theme) {
+      lightShots.forEach(function (source) { source.media = theme === 'light' ? 'all' : 'not all'; });
+    }
+    var chosenTheme = document.documentElement.getAttribute('data-theme');
+    if (chosenTheme) matchShots(chosenTheme);
     var themeBtn = document.getElementById('theme-toggle');
     if (themeBtn) {
       themeBtn.addEventListener('click', function () {
@@ -511,6 +519,7 @@ open http://127.0.0.1:8404/                            # HAProxy stats: one row 
         var effectiveLight = cur ? cur === 'light' : sysLight;
         var next = effectiveLight ? 'dark' : 'light';
         root.setAttribute('data-theme', next);
+        matchShots(next);
         try { localStorage.setItem('rc-theme', next); } catch (e) {}
       });
     }
