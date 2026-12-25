@@ -1,13 +1,13 @@
 /* RustyConduit — preserved cobalt/slate identity with SMS-Gateway-inspired layout & typography. */
 :root {
-  --bg: #0b0f17;
-  --bg-2: #111827;
-  --card: #151d2c;
+  --bg: #070a11;
+  --bg-2: #0c121d;
+  --card: #182234;
   --card-raised: #1a2436;
-  --line: #243049;
-  --line-strong: #334466;
+  --line: #3d4d70;
+  --line-strong: #566a94;
   --text: #e5e9f0;
-  --muted: #9aa5b8;
+  --muted: #a5b0c3;
   --accent: #3b82f6;
   --accent-2: #60a5fa;
   --accent-soft: #93c5fd;
@@ -31,12 +31,12 @@
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg: #ffffff;
-    --bg-2: #f5f7fb;
+    --bg: #f7f9fc;
+    --bg-2: #edf1f8;
     --card: #ffffff;
     --card-raised: #f8fafd;
-    --line: #dde3ee;
-    --line-strong: #c2cde0;
+    --line: #c9d3e4;
+    --line-strong: #a3b3cd;
     --text: #111827;
     --muted: #4b5568;
     --accent: #2563eb;
@@ -54,12 +54,12 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #ffffff;
-  --bg-2: #f5f7fb;
+  --bg: #f7f9fc;
+  --bg-2: #edf1f8;
   --card: #ffffff;
   --card-raised: #f8fafd;
-  --line: #dde3ee;
-  --line-strong: #c2cde0;
+  --line: #c9d3e4;
+  --line-strong: #a3b3cd;
   --text: #111827;
   --muted: #4b5568;
   --accent: #2563eb;
@@ -86,7 +86,7 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
-  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--line-strong) 42%, transparent) 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--line-strong) 24%, transparent) 1px, transparent 0);
   background-size: 32px 32px;
   color: var(--text);
   font-family: var(--font-sans);
