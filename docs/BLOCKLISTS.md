@@ -1,6 +1,6 @@
 # Blocklists
 
-Block ads, trackers, malware, and other unwanted sites for every app that uses the proxy. You pick public blocklists; RustyConduit refuses each host on them, and its subdomains, before any connection is made.
+Block ads, trackers, malware, and other unwanted sites for every app that uses the proxy. You pick public blocklists; RustyConduit refuses the hosts on them before any connection is made.
 
 - Back to [README](../README.md) · [Basic use cases](USE-CASES-BASIC.md) · [Docker: basics](DOCKER-BASIC.md)
 
@@ -32,7 +32,7 @@ rusty-conduit --block-list lists/pro.txt
 In another terminal:
 
 ```sh
-curl -I -x http://127.0.0.1:3128 http://ad.doubleclick.net/     # HTTP/1.1 403 Forbidden
+curl -I -x http://127.0.0.1:3128 http://google-analytics.com/     # HTTP/1.1 403 Forbidden
 ```
 
 Use several files by repeating the flag, separating them with commas, or in `config.toml`:
@@ -42,14 +42,14 @@ block_lists = ["/etc/lists/pro.txt", "/etc/lists/tif.txt"]
 allow = ["example.com", "*.example.com"]     # exceptions
 ```
 
-- **Formats:** plain domain lists, hosts files, and AdGuard DNS filter lists. Lines the tool cannot use are skipped and counted in the log.
+- **Formats:** plain domain lists, hosts files, and AdGuard DNS filter lists. A name in a domain list or an AdGuard rule also blocks its subdomains; a hosts file, such as Steven Black's, blocks only the exact names it lists. Lines the tool cannot use are skipped and counted in the log.
 - **Updates:** the tools look at the files every 60 seconds and load the ones that changed. No restart, and open connections stay open. `rusty-conduit-switch` also looks at once when it gets `SIGHUP`.
 - **Missing or broken files** are logged and never stop the proxy. A list that was loaded before keeps its last good entries. `validate` reports such files as errors.
 - **`rusty-conduit-ssh`** applies the lists to its forward proxy, not to the reverse proxy.
 - **`rusty-conduit-switch`** checks the lists before its routing rules. `test-route` shows which list blocks a host.
 
 > [!WARNING]
-> `--allow` changes its meaning next to a blocklist. On its own, it is an allowlist: only those destinations work. Together with `--block-list` or `--block`, its entries are only exceptions, and every other destination is allowed.
+> `--allow` changes its meaning next to a blocklist. On its own, it is an allowlist: only those destinations work. Together with `--block-list` or `--block`, its entries are only exceptions, and every other destination is allowed. Only host names work as exceptions to a list, not IP addresses or CIDRs.
 
 ## 3. Which lists
 
@@ -72,7 +72,7 @@ These are the lists the desktop app offers, all on GitHub. Start with **Pro** al
 | [HaGeZi Anti Piracy](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/anti.piracy-onlydomains.txt) | Piracy sites | `anti.piracy` |
 | [HaGeZi Gambling](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/gambling-onlydomains.txt) | Gambling sites; large | `gambling` |
 | [HaGeZi Social Networks](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/social-onlydomains.txt) | Facebook, Reddit, X, and others | `social` |
-| [Steven Black hosts](https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts) | Ads and malware | `stevenblack` |
+| [Steven Black hosts](https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts) | Ads and malware; exact names only | `stevenblack` |
 | [AdGuard DNS filter](https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/gh-pages/Filters/filter.txt) | Ads and trackers | `adguard` |
 
 The five Multi lists, Light to Ultimate, build on each other: one is enough.
@@ -107,7 +107,7 @@ Once a day is enough. The proxy picks up the new files by itself.
 git clone https://github.com/RustyConduit/rusty-conduit-series.git
 cd rusty-conduit-series/examples/blocklists
 docker compose up -d --wait
-curl -I -x http://127.0.0.1:3128 http://ad.doubleclick.net/     # 403
+curl -I -x http://127.0.0.1:3128 http://google-analytics.com/     # 403
 ```
 
 In your own setup, mount the **folder** with the lists, not single files. An update replaces the files, and a container that has a single file mounted keeps seeing the old one.

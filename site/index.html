@@ -105,9 +105,9 @@
         <div class="terminal" role="figure" aria-label="Running rusty-conduit with a blocklist: a tracker is refused and another site loads">
           <div class="terminal-bar"><span></span><span></span><span></span><p>block-ads.sh</p></div>
           <pre><code><span class="t-prompt">$</span> rusty-conduit --block-list lists/pro.txt
-<span class="t-dim">blocklist pro.txt: 240950 names blocked, 0 lines skipped</span>
+<span class="t-dim">blocklist pro.txt: 240864 names blocked, 0 lines skipped</span>
 
-<span class="t-prompt">$</span> curl -I -x 127.0.0.1:3128 <span class="t-str">http://ad.doubleclick.net/</span>
+<span class="t-prompt">$</span> curl -I -x 127.0.0.1:3128 <span class="t-str">http://google-analytics.com/</span>
 <span class="t-dim">HTTP/1.1</span> <span class="t-bad">403 Forbidden</span>  <span class="t-dim"># refused before any connection is made</span>
 
 <span class="t-prompt">$</span> curl -I -x 127.0.0.1:3128 <span class="t-str">http://example.com/</span>

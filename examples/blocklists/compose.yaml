@@ -2,8 +2,8 @@
 # downloads the lists from GitHub every day. Dev and testing only.
 #
 #   docker compose up -d --wait
-#   curl -I -x http://127.0.0.1:3128 http://ad.doubleclick.net/     # 403, never contacted
-#   curl -I -x http://127.0.0.1:3128 https://example.com/           # 200
+#   curl -I -x http://127.0.0.1:3128 http://google-analytics.com/    # 403, never contacted
+#   curl -I -x http://127.0.0.1:3128 https://example.com/            # 200
 #   docker compose logs updater
 #
 # Pick other lists in both places marked "lists". The names are in docs/BLOCKLISTS.md.

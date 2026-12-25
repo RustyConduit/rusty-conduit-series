@@ -84,8 +84,8 @@ for ex in "${examples[@]}"; do
 
     blocklists)
       dc up -d --wait >/dev/null 2>&1
-      expect "listed host" 403 code -x http://127.0.0.1:$p3128 http://ad.doubleclick.net/
-      expect "listed host over SOCKS5" 000 code --socks5-hostname 127.0.0.1:$p1080 http://ad.doubleclick.net/
+      expect "listed host" 403 code -x http://127.0.0.1:$p3128 http://google-analytics.com/
+      expect "listed host over SOCKS5" 000 code --socks5-hostname 127.0.0.1:$p1080 http://google-analytics.com/
       expect "unlisted host" 200 code -x http://127.0.0.1:$p3128 https://example.com/
       contains "updater" "updated pro" dc logs updater
       contains "lists loaded" "blocklist pro.txt:" sh -c 'docker compose logs proxy 2>&1'
