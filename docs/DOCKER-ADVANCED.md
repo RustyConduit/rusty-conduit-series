@@ -19,7 +19,7 @@ The [desktop app](https://github.com/RustyConduit/rusty-conduit-gui) embeds the 
 | Proxy → **Tunnel** | A `rusty-conduit-ssh` service; or a switch profile `type = "socks5"` pointing at it | [`ssh-tunnel`](../examples/ssh-tunnel/compose.yaml), [`homelab-stack`](../examples/homelab-stack/) |
 | **Auto Switch** rules and failover chains | `[[routing.rules]]` and list targets in the switch config | [`switch`](../examples/switch/conf/config.toml) |
 | **Route Tester** | `docker compose run --rm --no-deps switch test-route --config … <host:port>` | [`switch`](../examples/switch/compose.yaml) |
-| Hot reload on save; **External TOML** mode | A mounted config directory plus `--watch-config`, or `docker compose kill -s HUP` | [`switch`](../examples/switch/compose.yaml) |
+| **External TOML** mode: edits to the linked file apply live | A mounted config directory plus `--watch-config`, or `docker compose kill -s HUP` | [`switch`](../examples/switch/compose.yaml) |
 | Several Proxies running at once | Several services on different host ports | — |
 | **Start All**, autostart, reconnect | `restart: unless-stopped`; `rusty-conduit-ssh` restarts `ssh` with backoff | all |
 | Tunnel **jump chain** | `ProxyJump` in the mounted `ssh/config`, or `-J host1,host2` | [section 2](#2-ssh-tunnels-in-containers) |

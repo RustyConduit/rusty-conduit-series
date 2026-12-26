@@ -47,9 +47,8 @@ const OUT = process.argv[2] || path.join(__dirname, "..", "site", "img", "gui");
     page.on("pageerror", (e) => console.error("page error:", e.message));
     await page.goto(URL, { waitUntil: "networkidle" });
 
-    // Auto Switch routing table with a Route Tester result.
-    await page.getByPlaceholder("Host, host:port, or URL").fill("wiki.corp.example:443");
-    await page.getByRole("button", { name: "Test route" }).last().click();
+    // Auto Switch routing table, with the recently routed sites below it.
+    await page.getByText("www.shop.example").waitFor();
     await save(page, `gui-routing-${scheme}`);
 
     // New Proxy wizard, Auto Switch picked.

@@ -190,8 +190,8 @@ rusty-conduit --block-list lists/pro.txt</code></pre></div>
         </div>
 
         <figure class="gui-panel" role="tabpanel" id="gpanel-routing" aria-labelledby="gtab-routing">
-          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-routing-light.webp"><img src="img/gui/gui-routing-dark.webp" width="1200" height="760" alt="The Work proxy's Auto Switch routing table: an intranet rule with a failover chain, a staging rule routed through an SSH tunnel, and a direct default. The Route Tester below shows that wiki.corp.example:443 matched the intranet rule."></picture></div>
-          <figcaption><strong>Auto Switch rules.</strong> Drag-ordered rules where the first match wins, failover chains, and a Route Tester that checks unsaved rules without dialing anything. Saving a change on a running Proxy applies it without dropping connections.</figcaption>
+          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-routing-light.webp"><img src="img/gui/gui-routing-dark.webp" width="1200" height="760" alt="The Work proxy's Auto Switch routing table: an intranet rule with a failover chain, a staging rule routed through an SSH tunnel, and a direct default. Below it, the Recently routed list shows the sites the proxy handled, the rule and route each one took, and an Add rule button for each."></picture></div>
+          <figcaption><strong>Auto Switch rules.</strong> Drag-ordered rules where the first match wins, failover chains, and a Route Tester that checks unsaved rules without dialing anything. <strong>Recently routed</strong> lists the sites a Proxy handled and where each one went, and <strong>Add rule</strong> turns any of them into a rule.</figcaption>
         </figure>
         <figure class="gui-panel" role="tabpanel" id="gpanel-wizard" aria-labelledby="gtab-wizard">
           <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-wizard-light.webp"><img src="img/gui/gui-wizard-dark.webp" width="1200" height="760" loading="lazy" alt="The New Proxy dialog asking how the proxy should reach the internet: Direct, Through a tunnel, Auto Switch, or Auto Switch from an imported backup, each naming the CLI it matches."></picture></div>
@@ -425,7 +425,7 @@ rusty-conduit --block-list lists/pro.txt</code></pre></div>
           <li class="feature">
             <span class="tile">RULES</span>
             <h3>Rules, not toggles</h3>
-            <p>Send <code>*.corp.example</code> to the office proxy, the homelab subnet over SSH, ads to <code>block</code>, and the rest direct. Failover chains, time-of-day rules, and hot reload with no dropped connections. Imports AirSwitch, ZeroOmega, and SwitchyOmega backups.</p>
+            <p>Send <code>*.corp.example</code> to the office proxy, the homelab subnet over SSH, ads to <code>block</code>, and the rest direct. Failover chains, time-of-day rules, and, in <code>rusty-conduit-switch</code>, hot reload with no dropped connections. The desktop app lists recently routed sites and makes a rule from any of them. Imports AirSwitch, ZeroOmega, and SwitchyOmega backups.</p>
           </li>
           <li class="feature">
             <span class="tile">7 MB</span>
