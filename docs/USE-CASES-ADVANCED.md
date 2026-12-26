@@ -141,6 +141,8 @@ rusty-conduit-ssh -J jump1.example.com,jump2.example.com deploy@inner.example.co
 rusty-conduit-ssh my-bastion -- -L 127.0.0.1:5432:db.internal:5432
 ```
 
+For unattended logins, each jump host that needs a password takes its own file: `--ssh-jump-password-file jump1.example.com=<PATH>`, next to `--ssh-password-file` for the target. See [Password login without a terminal](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/USER-GUIDE-ADVANCED.md#password-login-without-a-terminal).
+
 `ProxyJump` in `~/.ssh/config` works too. The GUI builds the same chain visually, hop by hop, with its own SSH engine and host-key store.
 
 ## 7. An egress sandbox for agents, CI, and untrusted builds

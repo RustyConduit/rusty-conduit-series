@@ -88,6 +88,8 @@ rusty-conduit-ssh my-bastion                 # any ssh destination: an alias, a 
 rusty-conduit-ssh deploy@203.0.113.10 -p 2222 -i ~/.ssh/id_ed25519
 ```
 
+If the server only accepts a password and nobody is there to type it, put the password in a file and add `--ssh-password-file <PATH>`. See [Password login without a terminal](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/USER-GUIDE-ADVANCED.md#password-login-without-a-terminal).
+
 The listeners open once the tunnel is ready. Every connection, and every DNS lookup for a proxied host, goes through the SSH server, so names that only resolve there work:
 
 ```sh

@@ -91,6 +91,7 @@ services:
 ```
 
 - **Use absolute paths** in the `config`, plus `BatchMode yes`: nobody can answer a prompt in a container.
+- **A server that only accepts a password** needs `--ssh-password-file` instead of a key. The [rusty-conduit-ssh Docker Guide](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/DOCKER-GUIDE.md#93-password-login) has a Compose example.
 - **A server on the Docker host** is `host.docker.internal` (on Linux, add `extra_hosts: ["host.docker.internal:host-gateway"]`).
 - **`ssh-agent` instead of a key file** and other variations are in the [rusty-conduit-ssh Docker Guide](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/DOCKER-GUIDE.md).
 - **Health:** listeners open only after the first successful login, so a TCP health check turns healthy once SSH works. Later drops keep the listeners open while `ssh` reconnects; alert on `SSH tunnel down` in the logs.
