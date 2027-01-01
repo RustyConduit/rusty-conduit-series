@@ -53,7 +53,7 @@ services:
       - --reverse-socks-port
       - "8888"
       - --reverse-block
-      - 127.0.0.0/8,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+      - 127.0.0.0/8,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,169.254.0.0/16,fe80::/10,fc00::/7,100.64.0.0/10,0.0.0.0/8,::/128
       # Anything after -- goes to ssh verbatim: here, a plain local port forward (ssh -L).
       - --
       - -L

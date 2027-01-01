@@ -21,8 +21,8 @@ x-hardened: &hardened
 
 services:
   haproxy:
+    <<: *hardened
     image: haproxy:3.4
-    restart: unless-stopped
     ports:
       - "127.0.0.1:${RCS_PORT_3128:-3128}:3128"   # HTTP/HTTPS entry point
       - "127.0.0.1:${RCS_PORT_1080:-1080}:1080"   # SOCKS4/4a/5 entry point

@@ -34,10 +34,14 @@ for name in "$@"; do
       url=$raw/hagezi/dns-blocklists/main/wildcard/$name-onlydomains.txt
       header='^# Syntax: Domains' ;;
   esac
-  tmp=$dir/.$name.new
-  if curl -fsSL --compressed --retry 3 --max-time 120 -o "$tmp" "$url" &&
+  tmp=$(mktemp "$dir/.$name.XXXXXX") || { echo "kept the old copy of $name" >&2; rc=1; continue; }
+  # mktemp makes the file private; chmod +rw gives it the usual umask mode, so a
+  # proxy that runs as another user can read the list.
+  if curl -fsSL --proto =https --proto-redir =https --max-filesize 134217728 \
+    --compressed --retry 3 --max-time 120 -o "$tmp" "$url" &&
     head -n 30 "$tmp" | grep -q "$header" &&
     [ "$(grep -vc '^[#!]' "$tmp")" -ge 50 ] &&
+    chmod +rw "$tmp" &&
     mv "$tmp" "$dir/$name.txt"; then
     echo "updated $name"
   else

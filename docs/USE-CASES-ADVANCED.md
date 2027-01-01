@@ -114,7 +114,7 @@ For a VM or box with no egress of its own, publish an HTTP and SOCKS proxy *on t
 
 ```sh
 rusty-conduit-ssh build-box --reverse-http-port 8888 --reverse-socks-port 8888 \
-  --reverse-block 127.0.0.0/8,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+  --reverse-block 127.0.0.0/8,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,169.254.0.0/16,fe80::/10,fc00::/7,100.64.0.0/10,0.0.0.0/8,::/128
 ```
 
 On the remote machine:
