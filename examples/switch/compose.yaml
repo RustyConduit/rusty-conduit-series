@@ -37,7 +37,13 @@ services:
   office-proxy:
     image: ghcr.io/rustyconduit/rusty-conduit:2
     command: ["--log-level", "DEBUG"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
 
   backup-proxy:
     image: ghcr.io/rustyconduit/rusty-conduit:2
     command: ["--log-level", "DEBUG"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

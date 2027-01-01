@@ -45,6 +45,9 @@ services:
       no_proxy: localhost,127.0.0.1
       NO_PROXY: localhost,127.0.0.1
     networks: [sandbox]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     depends_on:
       egress-proxy:
         condition: service_healthy

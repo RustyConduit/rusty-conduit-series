@@ -43,7 +43,7 @@ while IFS=$'\t' read -r folder slug branch; do
       continue
     fi
     echo "CLONE    $folder  <- $url ($branch)"
-    git clone --quiet --branch "$branch" "$url" "$dir"
+    git clone --quiet --branch "$branch" -- "$url" "$dir"
     continue
   fi
 
