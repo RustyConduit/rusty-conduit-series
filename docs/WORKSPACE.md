@@ -11,7 +11,7 @@ are not tracked here.
 | --- | --- |
 | `rusty-conduit-engine/` | Shared proxy engine library. Every other repo depends on it. |
 | `rusty-conduit/` | Direct HTTP/HTTPS/SOCKS proxy CLI. |
-| `rusty-conduit-ssh/` | Proxy CLI that dials through an `ssh -D` tunnel. |
+| `rusty-conduit-ssh/` | Proxy CLI that dials through an SSH tunnel. |
 | `rusty-conduit-switch/` | Rule-based proxy switcher CLI. |
 | `rusty-conduit-gui/` | Tauri desktop app. |
 

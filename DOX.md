@@ -272,6 +272,6 @@ The children below are nested roots: independent repos cloned by `scripts/bootst
 
 - rusty-conduit-engine/: shared proxy engine library (`rusty_conduit_engine`); every other member depends on it.
 - rusty-conduit/: `rusty-conduit` CLI; a direct HTTP/HTTPS/SOCKS proxy on the engine.
-- rusty-conduit-ssh/: `rusty-conduit-ssh` CLI; a proxy that dials through an `ssh -D` tunnel and serves reverse forwards.
+- rusty-conduit-ssh/: `rusty-conduit-ssh` CLI; a proxy that dials through an SSH tunnel (built-in client or system OpenSSH) and serves reverse forwards.
 - rusty-conduit-switch/: `rusty-conduit-switch` CLI; a rule-based proxy switcher with hot reload and an AirSwitch importer.
 - rusty-conduit-gui/: Tauri desktop app managing Proxies and SSH Tunnels over the engine.

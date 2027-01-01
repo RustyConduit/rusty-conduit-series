@@ -52,5 +52,5 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Aria
 <text x="390" y="232" class="s" text-anchor="middle">via the same ssh chain</text>
 <rect x="500" y="219" width="120" height="44" rx="10" class="node"/>
 <text x="560.0" y="245.5" class="c mono" text-anchor="middle">db.internal</text>
-<text x="320" y="292" class="s" text-anchor="middle">Or ProxyJump in ~/.ssh/config; the GUI builds chains hop by hop</text>
+<text x="320" y="292" class="s" text-anchor="middle">Or ProxyJump with system OpenSSH; the GUI builds chains hop by hop</text>
 </svg>

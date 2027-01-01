@@ -4,7 +4,7 @@ Short recipes for the most common jobs, each with the tool to use and the comman
 
 - Back to [README](../README.md) · [Blocklists](BLOCKLISTS.md) · [Advanced use cases](USE-CASES-ADVANCED.md) · [Docker: basics](DOCKER-BASIC.md)
 
-> For development, testing, and homelabs. The proxies have no inbound authentication: keep them on `127.0.0.1` (the default) or a private network you control.
+> For development, testing, and homelabs. Inbound authentication is off by default (`--auth-user` / `--auth-password-file` enables it): keep listeners on `127.0.0.1` (the default) or a private network you control.
 
 **Install** any CLI from its Releases page ([rusty-conduit](https://github.com/RustyConduit/rusty-conduit/releases), [rusty-conduit-ssh](https://github.com/RustyConduit/rusty-conduit-ssh/releases), [rusty-conduit-switch](https://github.com/RustyConduit/rusty-conduit-switch/releases)) for Linux, macOS, or Windows on `amd64` or `arm64`. Or use the container images in [Docker: basics](DOCKER-BASIC.md), or build from a clone with `cargo install --path .`.
 
@@ -81,11 +81,11 @@ With `--block-list`, too, `--allow` holds exceptions and is no longer an allowli
 
 **Tool:** `rusty-conduit-ssh`
 
-It runs your system `ssh`, so `~/.ssh/config`, `ssh-agent`, `ProxyJump`, FIDO2 keys, and password or 2FA prompts all work as usual:
+It has a built-in SSH client that logs in with a key file, `ssh-agent`, or a password file. The server must already be in your `known_hosts` file; if it is not, connect once with plain `ssh` and compare the fingerprint. To use your system's OpenSSH instead, for `~/.ssh/config` aliases, `ProxyJump`, FIDO2 keys, and password or 2FA prompts, add `--ssh-backend openssh`:
 
 ```sh
-rusty-conduit-ssh my-bastion                 # any ssh destination: an alias, a host, user@host
 rusty-conduit-ssh deploy@203.0.113.10 -p 2222 -i ~/.ssh/id_ed25519
+rusty-conduit-ssh --ssh-backend openssh my-bastion   # an alias from ~/.ssh/config
 ```
 
 If the server only accepts a password and nobody is there to type it, put the password in a file and add `--ssh-password-file <PATH>`. See [Password login without a terminal](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/USER-GUIDE-ADVANCED.md#password-login-without-a-terminal).
@@ -97,7 +97,7 @@ curl --socks5-hostname 127.0.0.1:1080 http://nas.home.internal:5000/
 curl -x http://127.0.0.1:3128 https://grafana.home.internal/
 ```
 
-If the link drops, `ssh` restarts with backoff while the listeners stay open. More: [rusty-conduit-ssh Basic User Guide](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/USER-GUIDE-BASIC.md).
+If the link drops, the tunnel reconnects with backoff while the listeners stay open. More: [rusty-conduit-ssh Basic User Guide](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/USER-GUIDE-BASIC.md).
 
 ## 5. Send some sites through another proxy, and the rest direct
 

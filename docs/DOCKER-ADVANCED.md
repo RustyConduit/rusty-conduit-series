@@ -4,7 +4,7 @@ Everything the desktop app does, headless in Docker Compose: SSH tunnels, rule-b
 
 - Back to [README](../README.md) · [Docker: basics](DOCKER-BASIC.md) · [Advanced use cases](USE-CASES-ADVANCED.md)
 
-> For development, testing, labs, and homelabs. **None of this is a production deployment guide.** There is no inbound authentication, so publish ports on `127.0.0.1` or keep them on private networks.
+> For development, testing, labs, and homelabs. **None of this is a production deployment guide.** Inbound authentication is off by default (`--auth-user` / `--auth-password-file` or `[auth]` enables it), so publish ports on `127.0.0.1` or keep them on private networks.
 
 ---
 
@@ -24,12 +24,13 @@ The [desktop app](https://github.com/RustyConduit/rusty-conduit-gui) embeds the 
 | **Start All**, autostart, reconnect | `restart: unless-stopped`; `rusty-conduit-ssh` restarts `ssh` with backoff | all |
 | Tunnel **jump chain** | `ProxyJump` in the mounted `ssh/config`, or `-J host1,host2` | [section 2](#2-ssh-tunnels-in-containers) |
 | Tunnel **port forwards** (local and remote) | `ssh` arguments after `--`: `-L 0.0.0.0:8080:host:80` (and publish `8080`), `-R 127.0.0.1:9000:host:80` | [`ssh-tunnel`](../examples/ssh-tunnel/compose.yaml) |
-| Tunnel **reverse proxy** | `--reverse-http-port`, `--reverse-socks-port`, `--reverse-block` | [`ssh-tunnel`](../examples/ssh-tunnel/compose.yaml) |
-| **Host-key pinning** | A checked `known_hosts` file, mounted read-only | [`ssh-tunnel`](../examples/ssh-tunnel/compose.yaml) |
+| Tunnel **reverse proxy** | `--reverse-http-port`, `--reverse-socks-port`, `--reverse-block-private`, `--reverse-block-list` | [`ssh-tunnel`](../examples/ssh-tunnel/compose.yaml) |
+| **Host-key pinning** | A checked `known_hosts` file, mounted read-only (`--ssh-known-hosts` with built-in `russh`, or `UserKnownHostsFile` with OpenSSH) | [`ssh-tunnel`](../examples/ssh-tunnel/compose.yaml) |
 | **Encrypted vault** | Compose secrets at `/run/secrets/…`, or environment variables | [section 3](#3-https-inspection-in-containers) |
+| **Client sign-in** (HTTP Basic / SOCKS5) | `--auth-user` + `--auth-password-file /run/secrets/…` (or `[auth]` in TOML) | [Advanced use cases](USE-CASES-ADVANCED.md#7-inbound-client-sign-in-and-blocking-private-networks) |
 | **MITM** with your CA, insecure lab hosts | CA as secrets; `*_MITM_CA_CERT`, `*_MITM_CA_KEY`, `--mitm-insecure-host` | [`homelab-stack/compose.mitm.yaml`](../examples/homelab-stack/compose.mitm.yaml) |
-| **Blocklists** with daily updates | `--block-list` with a mounted folder, and a small updater service | [`blocklists`](../examples/blocklists/compose.yaml) |
-| Global **allow / block** filter, block web over SOCKS | `--allow`, `--block`, `--socks-block-web` | [`egress-sandbox`](../examples/egress-sandbox/compose.yaml) |
+| **Blocklists** with daily updates | `--block-list` with a mounted folder, and a small updater service (`--allow-missing-block-list` if lists arrive after startup) | [`blocklists`](../examples/blocklists/compose.yaml) |
+| Global **allow / block** filter, private-network block, block web over SOCKS | `--allow`, `--block`, `--block-private`, `--socks-block-web` | [`egress-sandbox`](../examples/egress-sandbox/compose.yaml) |
 | Tray **override** (force one profile for a while) | Change `default` (or a rule) and save: every replica hot-reloads. Or run a second switch service on another port with its own config | — |
 | AirSwitch / ZeroOmega **import** | `docker run --rm -v "$PWD/conf:/work" ghcr.io/rustyconduit/rusty-conduit-switch:2 import-airswitch /work/OmegaOptions.bak > conf/config.toml` | — |
 | Import / export CLI `config.toml` | The exported files mount straight into the containers | — |
@@ -90,6 +91,7 @@ services:
     security_opt: ["no-new-privileges:true"]
 ```
 
+- **SSH backend:** `rusty-conduit-ssh` uses its built-in pure-Rust `russh` client by default (pass `deploy@bastion.example.com`, `-i /ssh/id_ed25519`, and `--ssh-known-hosts /ssh/known_hosts` — no local `ssh -D` port). Passing `-F /ssh/config` or `--ssh-backend openssh` selects system OpenSSH (as shown above).
 - **Use absolute paths** in the `config`, plus `BatchMode yes`: nobody can answer a prompt in a container.
 - **A server that only accepts a password** needs `--ssh-password-file` instead of a key. The [rusty-conduit-ssh Docker Guide](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/DOCKER-GUIDE.md#93-password-login) has a Compose example.
 - **A server on the Docker host** is `host.docker.internal` (on Linux, add `extra_hosts: ["host.docker.internal:host-gateway"]`).

@@ -4,7 +4,7 @@ Block ads, trackers, malware, and other unwanted sites for every app that uses t
 
 - Back to [README](../README.md) · [Basic use cases](USE-CASES-BASIC.md) · [Docker: basics](DOCKER-BASIC.md)
 
-> For development, testing, and homelabs. The proxies have no inbound authentication: keep them on `127.0.0.1` (the default) or a private network you control.
+> For development, testing, and homelabs. Inbound authentication is off by default (`--auth-user` / `--auth-password-file` enables it): keep listeners on `127.0.0.1` (the default) or a private network you control.
 
 ---
 
@@ -44,8 +44,8 @@ allow = ["example.com", "*.example.com"]     # exceptions
 
 - **Formats:** plain domain lists, hosts files, and AdGuard DNS filter lists. A name in a domain list or an AdGuard rule also blocks its subdomains; a hosts file, such as Steven Black's, blocks only the exact names it lists. Lines the tool cannot use are skipped and counted in the log.
 - **Updates:** the tools look at the files every 60 seconds and load the ones that changed. No restart, and open connections stay open. `rusty-conduit-switch` also looks at once when it gets `SIGHUP`.
-- **Missing or broken files** are logged and never stop the proxy. A list that was loaded before keeps its last good entries. `validate` reports such files as errors.
-- **`rusty-conduit-ssh`** applies the lists to its forward proxy, not to the reverse proxy.
+- **Missing or broken files** stop startup by default so a mistyped path does not quietly block nothing (pass `--allow-missing-block-list` for cron-first setups where files arrive after startup; `--allow` then stays an allowlist until every list loads). Once running, a list that goes bad keeps its last good entries. `validate` reports bad files as errors.
+- **`rusty-conduit-ssh`** applies `--block-list` to its forward proxy and `--reverse-block-list` to its reverse proxy.
 - **`rusty-conduit-switch`** checks the lists before its routing rules. `test-route` shows which list blocks a host.
 
 > [!WARNING]

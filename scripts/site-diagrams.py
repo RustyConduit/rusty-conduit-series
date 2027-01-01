@@ -132,7 +132,7 @@ for y, name, sub in [(80, "rusty-conduit", "direct"), (185, "rusty-conduit-ssh",
     p.append(arrow(f"M250,{y+30}H327"))
     p.append(box(330, y, 250, 60, name, [sub], "prod", tcls="mono"))
 p += [arrow("M580,110H704"), globe(730, 110), T(762, 115, "Internet", "t", "start")]
-p += [pipe("M592,215H690"), arrow("M582,215H696", "ssh"), T(640, 199, "ssh -D", "c mono"),
+p += [pipe("M592,215H690"), arrow("M582,215H696", "ssh"), T(640, 199, "SSH", "c mono"),
       box(700, 192, 100, 46, "bastion"), arrow("M800,215H826", "ssh"),
       box(830, 192, 118, 46, "private net"), T(889, 256, "names resolve there", "s")]
 for cy, chip, note, kind in [(282, "direct", "→ internet", "acc"), (318, "proxy A", "→ office proxy", "acc"),
@@ -143,7 +143,7 @@ for cy, chip, note, kind in [(282, "direct", "→ internet", "acc"), (318, "prox
 p.append(T(455, 372, "first matching rule wins · hot reload", "s"))
 svg("hero.svg", 960, 410, "How traffic flows through rusty-conduit",
     "Browsers, CLIs, SDKs, agents and containers connect over HTTP, HTTPS or SOCKS to one of three proxies. "
-    "rusty-conduit sends traffic straight to the internet. rusty-conduit-ssh sends it through an ssh -D tunnel to a "
+    "rusty-conduit sends traffic straight to the internet. rusty-conduit-ssh sends it through an SSH tunnel to a "
     "bastion and on into a private network, where names resolve. rusty-conduit-switch picks direct, an upstream "
     "proxy, or block for each connection, by the first matching rule.", p)
 
@@ -170,19 +170,19 @@ svg("flow-direct.svg", 960, 380, "rusty-conduit: a direct proxy",
 p = [zone(20, 30, 380, 320, "YOUR LAPTOP"), zone(580, 30, 360, 320, "PRIVATE NETWORK"),
      T(490, 62, "INTERNET", "zl")]
 p += [box(45, 150, 130, 70, "Your apps", ["browser · curl"]), arrow("M175,185H207"),
-      box(210, 120, 170, 130, "rusty-conduit-ssh", [":3128 HTTP", ":1080 SOCKS", "runs your ssh"],
+      box(210, 120, 170, 130, "rusty-conduit-ssh", [":3128 HTTP", ":1080 SOCKS", "built-in SSH"],
           "prod", tcls="mono")]
 p += [pipe("M392,185H598"), arrow("M382,185H606", "ssh"),
-      T(495, 165, "ssh -D tunnel", "c mono"), T(495, 216, "encrypted · auto-reconnect", "s")]
+      T(495, 165, "SSH tunnel", "c mono"), T(495, 216, "encrypted · auto-reconnect", "s")]
 p.append(box(610, 150, 110, 70, "bastion", ["sshd"]))
 for cy, name in [(92, "nas.home.internal"), (172, "grafana.home.internal"), (252, "db.internal:5432")]:
     p.append(arrow(f"M720,185C738,185 738,{cy} 749,{cy}", "ssh"))
     p.append(box(752, cy - 22, 182, 44, name, tcls="c mono"))
-p += [T(210, 320, "uses ~/.ssh/config, ssh-agent, ProxyJump", "s"),
+p += [T(210, 320, "built-in client, or your system OpenSSH", "s"),
       T(760, 320, "DNS for proxied hosts resolves here", "s")]
 svg("flow-ssh.svg", 960, 380, "rusty-conduit-ssh: a proxy through SSH",
-    "On your laptop, apps connect to rusty-conduit-ssh on port 3128 for HTTP or 1080 for SOCKS. It runs your own ssh "
-    "and opens an encrypted ssh -D tunnel that reconnects on its own to a bastion inside a private network. "
+    "On your laptop, apps connect to rusty-conduit-ssh on port 3128 for HTTP or 1080 for SOCKS. Its built-in "
+    "SSH client, or your system OpenSSH, opens an encrypted tunnel that reconnects on its own to a bastion inside a private network. "
     "From the bastion, traffic reaches hosts such as nas.home.internal, grafana.home.internal and db.internal, "
     "and their names resolve inside the private network.", p)
 
@@ -341,7 +341,7 @@ p = [T(320, 30, "rusty-conduit-ssh -J jump1,jump2 deploy@inner", "c mono"),
      T(300, 186, "ssh hops, each one through the last", "s"),
      box(20, 215, 260, 52, "127.0.0.1:5432", ["-L forward after --"], tcls="t mono", scls="mono"),
      arrow("M280,241H497", "ssh"), T(390, 232, "via the same ssh chain", "s"), box(500, 219, 120, 44, "db.internal", tcls="c mono"),
-     T(320, 292, "Or ProxyJump in ~/.ssh/config; the GUI builds chains hop by hop", "s")]
+     T(320, 292, "Or ProxyJump with system OpenSSH; the GUI builds chains hop by hop", "s")]
 svg("uc-jump.svg", 640, 300, "Jump hosts and port forwards",
     "rusty-conduit-ssh connects through jump1 and jump2 to an inner host, each hop through the last, and serves its "
     "proxy ports from there. An extra -L forward maps 127.0.0.1:5432 on your machine to db.internal.", p)

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-labelledby="title desc">
 <title id="title">rusty-conduit-ssh: a proxy through SSH</title>
-<desc id="desc">On your laptop, apps connect to rusty-conduit-ssh on port 3128 for HTTP or 1080 for SOCKS. It runs your own ssh and opens an encrypted ssh -D tunnel that reconnects on its own to a bastion inside a private network. From the bastion, traffic reaches hosts such as nas.home.internal, grafana.home.internal and db.internal, and their names resolve inside the private network.</desc>
+<desc id="desc">On your laptop, apps connect to rusty-conduit-ssh on port 3128 for HTTP or 1080 for SOCKS. Its built-in SSH client, or your system OpenSSH, opens an encrypted tunnel that reconnects on its own to a bastion inside a private network. From the bastion, traffic reaches hosts such as nas.home.internal, grafana.home.internal and db.internal, and their names resolve inside the private network.</desc>
 <style>
 svg{--text:#e5e9f0;--muted:#9aa5b8;--node:#172033;--line:#3a4864;--zone:#64748b;--acc:#3b82f6;--acc2:#60a5fa;--ssh:#2dd4bf;--bad:#f87171;--ok:#4ade80;--hap:#a78bfa;--onacc:#fff}
 @media (prefers-color-scheme:light){svg{--text:#111827;--muted:#4b5568;--node:#f3f6fb;--line:#b8c3d4;--zone:#94a3b8;--acc:#2563eb;--acc2:#2563eb;--ssh:#0d9488;--bad:#dc2626;--ok:#16a34a;--hap:#7c3aed}}
@@ -43,10 +43,10 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Aria
 <text x="295.0" y="164.0" class="pt mono" text-anchor="middle">rusty-conduit-ssh</text>
 <text x="295.0" y="182.0" class="ps" text-anchor="middle">:3128 HTTP</text>
 <text x="295.0" y="200.0" class="ps" text-anchor="middle">:1080 SOCKS</text>
-<text x="295.0" y="218.0" class="ps" text-anchor="middle">runs your ssh</text>
+<text x="295.0" y="218.0" class="ps" text-anchor="middle">built-in SSH</text>
 <path d="M392,185H598" class="pipe"/>
 <path d="M382,185H606" class="f f-ssh" marker-end="url(#m-ssh)"/>
-<text x="495" y="165" class="c mono" text-anchor="middle">ssh -D tunnel</text>
+<text x="495" y="165" class="c mono" text-anchor="middle">SSH tunnel</text>
 <text x="495" y="216" class="s" text-anchor="middle">encrypted · auto-reconnect</text>
 <rect x="610" y="150" width="110" height="70" rx="10" class="node"/>
 <text x="665.0" y="181.0" class="t" text-anchor="middle">bastion</text>
@@ -60,6 +60,6 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Aria
 <path d="M720,185C738,185 738,252 749,252" class="f f-ssh" marker-end="url(#m-ssh)"/>
 <rect x="752" y="230" width="182" height="44" rx="10" class="node"/>
 <text x="843.0" y="256.5" class="c mono" text-anchor="middle">db.internal:5432</text>
-<text x="210" y="320" class="s" text-anchor="middle">uses ~/.ssh/config, ssh-agent, ProxyJump</text>
+<text x="210" y="320" class="s" text-anchor="middle">built-in client, or your system OpenSSH</text>
 <text x="760" y="320" class="s" text-anchor="middle">DNS for proxied hosts resolves here</text>
 </svg>
