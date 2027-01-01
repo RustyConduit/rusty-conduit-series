@@ -4,7 +4,7 @@ Short recipes for the most common jobs, each with the tool to use and the comman
 
 - Back to [README](../README.md) · [Blocklists](BLOCKLISTS.md) · [Advanced use cases](USE-CASES-ADVANCED.md) · [Docker: basics](DOCKER-BASIC.md)
 
-> For development, testing, and homelabs. The proxies have no inbound authentication: keep them on `127.0.0.1` (the default) or a private network you control.
+> For development, testing, and homelabs. Inbound authentication is off by default (`--auth-user` / `--auth-password-file` enables it): keep listeners on `127.0.0.1` (the default) or a private network you control.
 
 **Install** any CLI from its Releases page ([rusty-conduit](https://github.com/RustyConduit/rusty-conduit/releases), [rusty-conduit-ssh](https://github.com/RustyConduit/rusty-conduit-ssh/releases), [rusty-conduit-switch](https://github.com/RustyConduit/rusty-conduit-switch/releases)) for Linux, macOS, or Windows on `amd64` or `arm64`. Or use the container images in [Docker: basics](DOCKER-BASIC.md), or build from a clone with `cargo install --path .`.
 

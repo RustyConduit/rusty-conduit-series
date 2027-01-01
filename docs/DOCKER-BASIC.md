@@ -4,7 +4,7 @@ Run the three CLIs as containers with `docker run` and Docker Compose: the image
 
 - Back to [README](../README.md) · [Docker: advanced](DOCKER-ADVANCED.md) · [Basic use cases](USE-CASES-BASIC.md)
 
-> For development, testing, and homelabs. There is no inbound authentication: **publish ports on `127.0.0.1`** unless a firewall guards them.
+> For development, testing, and homelabs. Inbound authentication is off by default (`--auth-user` / `--auth-password-file` enables it): **publish ports on `127.0.0.1`** unless a firewall guards them.
 
 Each product has a full Docker guide with every option: [rusty-conduit](https://github.com/RustyConduit/rusty-conduit/blob/main/docs/DOCKER-GUIDE.md), [rusty-conduit-ssh](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/DOCKER-GUIDE.md), and [rusty-conduit-switch](https://github.com/RustyConduit/rusty-conduit-switch/blob/main/docs/DOCKER-GUIDE.md).
 
@@ -172,7 +172,7 @@ The SSH examples avoid the problem by generating their keys inside a Docker volu
 
 | Symptom | Fix |
 | :--- | :--- |
-| Other machines cannot connect | Ports are published on `127.0.0.1`. Publish on a LAN address only behind a firewall: there is no authentication. |
+| Other machines cannot connect | Ports are published on `127.0.0.1`. Publish on a LAN address only behind a firewall (and consider `--auth-user` / `--auth-password-file` and `--block-private`). |
 | `Bind for 127.0.0.1:3128 failed` | Another process or example holds the port. Change the host side only, e.g. `127.0.0.1:8080:3128`. |
 | Config edits are ignored | Mount the config directory, not the file. |
 | An upstream profile at `127.0.0.1` fails | That is the container. Use the service name or `host.docker.internal`. |

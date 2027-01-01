@@ -4,8 +4,9 @@
 
 > [!IMPORTANT]
 > **For development, testing, labs, and homelabs.** These tools are well tested and built
-> with care, but nothing here is promised to be production-ready, and the proxies have **no
-> inbound authentication**. Keep them on loopback or a private network you control.
+> with care, but nothing here is promised to be production-ready. Inbound proxy authentication
+> is **off by default** (opt in with `--auth-user` / `--auth-password-file`, `[auth]`, or the
+> desktop app's Listeners tab). Keep listeners on loopback or a private network you control.
 
 [Website](https://rustyconduit.lazyway.io/) · [Desktop app](#the-desktop-app) · [Blocklists](docs/BLOCKLISTS.md) · [Choose a tool](#pick-your-tool) · [Try it in 60 seconds](#try-it-in-60-seconds) · [Use cases](docs/USE-CASES-BASIC.md) · [Docker](docs/DOCKER-BASIC.md) · [Scale out](docs/DOCKER-ADVANCED.md) · [For agents](#for-ai-agents)
 
@@ -98,10 +99,11 @@ curl -x http://127.0.0.1:3128 https://example.com/
 curl --socks5-hostname 127.0.0.1:1080 https://example.com/
 ```
 
-Through SSH, with a [prebuilt binary](https://github.com/RustyConduit/rusty-conduit-ssh/releases) and your normal `~/.ssh/config`:
+Through SSH, with a [prebuilt binary](https://github.com/RustyConduit/rusty-conduit-ssh/releases) (uses a built-in pure-Rust SSH client by default, or pass `-F` / `--ssh-backend openssh` to use `~/.ssh/config` aliases):
 
 ```sh
-rusty-conduit-ssh my-bastion
+rusty-conduit-ssh deploy@bastion.example.com          # built-in russh (no local ssh -D port)
+# or: rusty-conduit-ssh --ssh-backend openssh my-bastion
 curl --socks5-hostname 127.0.0.1:1080 http://grafana.homelab.internal/   # resolved on the bastion
 ```
 
@@ -135,7 +137,7 @@ If you are an agent helping someone choose or set up a proxy:
 
 1. Pick the tool with the table in [Pick your tool](#pick-your-tool). If the person wants rules, failover, or several upstreams, use `rusty-conduit-switch`; if SSH is involved, use `rusty-conduit-ssh`, or `rusty-conduit-switch` with a `rusty-conduit-ssh` upstream.
 2. Start from the closest recipe in [`docs/`](docs/) or the closest project in [`examples/`](examples/), and adapt it instead of writing config from scratch. Check the result with `validate` (all three CLIs) and `test-route` (switch).
-3. Keep listeners on `127.0.0.1`, or publish container ports as `127.0.0.1:PORT:PORT`. There is no proxy authentication.
+3. Keep listeners on `127.0.0.1`, or publish container ports as `127.0.0.1:PORT:PORT`. Inbound authentication is off by default; enable `--auth-user` / `--auth-password-file` (or `[auth]`) and `--block-private` whenever a proxy must listen on a shared network.
 4. Turn on HTTPS MITM only when the person asks for inspection, with a CA they create. Never generate or install a CA without asking first.
 5. Describe the result as suitable for development and testing, not production.
 
@@ -143,9 +145,9 @@ To change the tools themselves, start your coding agent in a clone of this repo 
 
 ## Security at a glance
 
-- **No inbound authentication** on any listener. Bind to loopback (the default) or a trusted private network.
+- **Inbound authentication is optional (off by default).** Bind to loopback or a trusted private network, and enable `--auth-user` / `--auth-password-file` (HTTP Basic + SOCKS5 RFC 1929; refuses SOCKS4) and `--block-private` when sharing a proxy.
 - **MITM decrypts traffic.** Use it only on systems and traffic you are authorized to inspect, and protect the CA key.
-- **A reverse proxy (`ssh -R`) exposes your network** to users of the SSH server. Keep its default loopback bind, set `GatewayPorts clientspecified` on the server, and add a blocklist.
+- **A reverse proxy (`ssh -R`) exposes your network** to users of the SSH server. Keep its default loopback bind, set `GatewayPorts clientspecified` on the server, and add `--reverse-block-private` / `--reverse-block-list`.
 
 ## License
 
