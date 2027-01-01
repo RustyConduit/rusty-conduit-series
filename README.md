@@ -1,21 +1,33 @@
 # rusty-conduit-series
 
-**A small, fast proxy that blocks ads and trackers.** Point your browser or any other app at it and pick your blocklists. Send the rest direct, over SSH, or through another proxy. Use the desktop app, or run a single Rust binary on your laptop or in Docker, and scale it out behind HAProxy when one instance isn't enough.
+**A visual desktop proxy app and single-binary Rust daemons that map routes, block ads and trackers, and tunnel over SSH.** Point your browser or any other app at RustyConduit, pick your blocklists, and route traffic direct, over SSH jump chains, or through other upstream proxies. Use the desktop tray app, or run the standalone Rust CLIs on your laptop or in Docker — and scale them out behind HAProxy when one instance isn't enough.
 
 > [!IMPORTANT]
 > **For development, testing, labs, and homelabs.** These tools are well tested and built
 > with care, but nothing here is promised to be production-ready, and the proxies have **no
 > inbound authentication**. Keep them on loopback or a private network you control.
 
-[Website](https://rustyconduit.lazyway.io/) · [Blocklists](docs/BLOCKLISTS.md) · [Choose a tool](#pick-your-tool) · [Try it in 60 seconds](#try-it-in-60-seconds) · [Use cases](docs/USE-CASES-BASIC.md) · [Docker](docs/DOCKER-BASIC.md) · [Scale out](docs/DOCKER-ADVANCED.md) · [For agents](#for-ai-agents)
+[Website](https://rustyconduit.lazyway.io/) · [Desktop app](#the-desktop-app) · [Blocklists](docs/BLOCKLISTS.md) · [Choose a tool](#pick-your-tool) · [Try it in 60 seconds](#try-it-in-60-seconds) · [Use cases](docs/USE-CASES-BASIC.md) · [Docker](docs/DOCKER-BASIC.md) · [Scale out](docs/DOCKER-ADVANCED.md) · [For agents](#for-ai-agents)
 
 ---
+
+## The desktop app
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="site/img/gui/gui-topology-light.webp">
+  <img src="site/img/gui/gui-topology-dark.webp" alt="RustyConduit Network Overview showing aggregate throughput, active services, 1.2 million blocked domains, and an interactive Live Traffic Topology connecting local apps to Proxies, upstream servers, SSH Tunnels, DIRECT, and BLOCKED">
+</picture>
+
+- **Live network topology & telemetry.** See every Proxy, upstream server, SSH Tunnel, and blocklist shield in one interactive map, with live throughput sparklines, profile traffic breakdowns, and structured visual access logs.
+- **Auto Switch pipeline & Route Tester.** Drag-order rules where first match wins, inspect inline per-rule live hit bars, chain failovers, and trace unsaved rules through the visual Routing Pipeline before saving.
+- **Visual SSH jump chains & port forwards.** Build `Local → Jump → Target` chains with built-in pure-Rust SSH (`russh`), host-key pin shields, Test Chain latency waterfalls, and clear 3-node `-L` / `-R` port-forward schematics — without touching `~/.ssh`.
+- **Encrypted vault & CLI export.** Store SSH keys, MITM CAs (with expiry countdowns), and passwords in an XChaCha20-Poly1305 vault, and import or export `config.toml` for all three CLI daemons.
 
 ## Block ads, trackers, and malware sites
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="site/img/gui/gui-blocklists-light.webp">
-  <img src="site/img/gui/gui-blocklists-dark.webp" alt="The Filter tab of the desktop app, with HaGeZi's Pro list and the Threat Intelligence Feeds list picked">
+  <img src="site/img/gui/gui-blocklists-dark.webp" alt="The Filter tab of the desktop app, showing 1.2 million blocked domains, cumulative HaGeZi Multi cards with Pro selected, and targeted lists below">
 </picture>
 
 - **Lists you can check.** 17 lists from [HaGeZi](https://github.com/hagezi/dns-blocklists), [Steven Black](https://github.com/StevenBlack/hosts), and [AdGuard DNS](https://github.com/AdguardTeam/AdGuardSDNSFilter), downloaded straight from their public GitHub repositories. The desktop app checks for updates daily.
@@ -57,10 +69,10 @@ It blocks whole hosts, so ads that come from the site you are visiting still sho
 
 | You want to… | Use | Get it |
 | :--- | :--- | :--- |
-| Run a local HTTP/SOCKS proxy, with blocklists, allow and block rules, logging, or HTTPS inspection | [**rusty-conduit**](https://github.com/RustyConduit/rusty-conduit) | [Releases](https://github.com/RustyConduit/rusty-conduit/releases) · `ghcr.io/rustyconduit/rusty-conduit:2` |
-| Send everything through an SSH server (bastion, homelab, cloud VM), or let that server egress through you | [**rusty-conduit-ssh**](https://github.com/RustyConduit/rusty-conduit-ssh) | [Releases](https://github.com/RustyConduit/rusty-conduit-ssh/releases) · `ghcr.io/rustyconduit/rusty-conduit-ssh:2` |
-| Route each connection by rules to different upstream proxies, with failover and hot reload | [**rusty-conduit-switch**](https://github.com/RustyConduit/rusty-conduit-switch) | [Releases](https://github.com/RustyConduit/rusty-conduit-switch/releases) · `ghcr.io/rustyconduit/rusty-conduit-switch:2` |
-| Do all of the above from a tray app that also downloads and updates your blocklists, with saved Proxies and SSH Tunnels | [**RustyConduit**](https://github.com/RustyConduit/rusty-conduit-gui) | [Releases](https://github.com/RustyConduit/rusty-conduit-gui/releases): `.dmg`, `.msi`/`.exe`, `.deb`, `.rpm`, `.AppImage` |
+| Manage Proxies, Auto Switch rules, blocklists, visual SSH jump chains, port forwards, and live topology from a tray app | [**RustyConduit**](https://github.com/RustyConduit/rusty-conduit-gui) | [Releases](https://github.com/RustyConduit/rusty-conduit-gui/releases): `.dmg`, `.msi`/`.exe`, `.deb`, `.rpm`, `.AppImage` |
+| Run a single-binary HTTP/SOCKS daemon with blocklists, allow and block rules, logging, or HTTPS inspection | [**rusty-conduit**](https://github.com/RustyConduit/rusty-conduit) | [Releases](https://github.com/RustyConduit/rusty-conduit/releases) · `ghcr.io/rustyconduit/rusty-conduit:2` |
+| Send everything through an SSH server (bastion, homelab, cloud VM), or let that server egress through you (`ssh -R`) | [**rusty-conduit-ssh**](https://github.com/RustyConduit/rusty-conduit-ssh) | [Releases](https://github.com/RustyConduit/rusty-conduit-ssh/releases) · `ghcr.io/rustyconduit/rusty-conduit-ssh:2` |
+| Route each connection by rules to different upstream proxies, with failover chains and hot reload | [**rusty-conduit-switch**](https://github.com/RustyConduit/rusty-conduit-switch) | [Releases](https://github.com/RustyConduit/rusty-conduit-switch/releases) · `ghcr.io/rustyconduit/rusty-conduit-switch:2` |
 | Embed the engine in your own Rust program | [**rusty-conduit-engine**](https://github.com/RustyConduit/rusty-conduit-engine) | Git dependency pinned to a release tag |
 
 All five are BSD-3-Clause and share one engine, so blocklists, routing, and fixes work the same in every tool.

@@ -4,18 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>try{var t=localStorage.getItem("rc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <title>RustyConduit · A small, fast proxy that blocks ads and trackers</title>
-  <meta name="description" content="A small, fast HTTP/HTTPS and SOCKS proxy that blocks ads, trackers, and malware sites with the blocklists you pick. Send the rest direct, over SSH, or through other proxies by rules. A desktop app and single Rust binaries for dev, testing, and homelabs.">
-  <meta name="theme-color" content="#070a11">
+  <title>RustyConduit · Visual proxy app, ad-blocking shield, SSH tunnels &amp; Rust CLI daemons</title>
+  <meta name="description" content="A fast desktop proxy app and single-binary Rust daemons for dev, testing, and homelabs. Visualize live traffic topology, switch routes by rules, block ads and trackers with 17 GitHub blocklists, and chain multi-hop SSH tunnels without touching ~/.ssh.">
+  <meta name="theme-color" content="#070b12">
   <meta property="og:title" content="RustyConduit">
-  <meta property="og:description" content="A small, fast proxy that blocks ads and trackers, and sends the rest direct, over SSH, or by rules. For dev, testing, and homelabs.">
+  <meta property="og:description" content="A visual desktop proxy app and lightweight Rust daemons: live topology, blocklists, Auto Switch rules, and multi-hop SSH tunnels. For dev, testing, and homelabs.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rustyconduit.lazyway.io/">
   <link rel="canonical" href="https://rustyconduit.lazyway.io/">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,13 +21,13 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top">
-        <img src="logo.svg" alt="" width="32" height="32">
+        <img src="logo.svg" alt="" width="30" height="30">
         <span>RustyConduit</span>
       </a>
       <nav class="header-nav" aria-label="Sections">
-        <a href="#blocklists">Blocklists</a>
         <a href="#desktop-app">Desktop app</a>
-        <a href="#developers">For developers</a>
+        <a href="#blocklists">Blocklists</a>
+        <a href="#cli-daemons">CLI &amp; Daemons</a>
         <a href="#tools">Tools</a>
         <a href="#use-cases">Use cases</a>
         <a href="#try">Try it</a>
@@ -42,204 +39,335 @@
       </nav>
       <div class="header-actions">
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
-        <a class="btn btn-small btn-primary header-download" href="#tools">Download</a>
+        <a class="btn btn-small btn-primary header-download" href="https://github.com/RustyConduit/rusty-conduit-gui/releases">Download</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
+    <!-- ==================== HERO: DESKTOP APP CENTERPIECE ==================== -->
+    <section id="desktop-app" class="hero">
       <div class="wrap">
-        <div class="hero-inner">
-          <div class="hero-copy">
-            <p class="eyebrow">Blocklists · HTTP · HTTPS · SOCKS · SSH · Rules</p>
-            <h1>A small, fast proxy that <span class="accent-glow">blocks ads and trackers</span>.</h1>
-            <p class="lede">Point your browser or any other app at it and pick your blocklists. Send the rest direct, over SSH, or through another proxy. Use the desktop app, or run a single Rust binary on your laptop or in Docker.</p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="https://github.com/RustyConduit/rusty-conduit-gui/releases">Get the desktop app</a>
-              <a class="btn" href="#tools">Pick a command-line tool</a>
-            </div>
-            <ul class="hero-facts">
-              <li>BSD-3-Clause open source</li>
-              <li>17 blocklists, straight from GitHub</li>
-              <li>Pure-Rust TLS, zero OpenSSL</li>
-            </ul>
+        <div class="hero-top">
+          <p class="eyebrow">Desktop App · Blocklists · Auto Switch · SSH Tunnels · Rust Daemons</p>
+          <h1>One proxy app to <span class="accent-glow">map routes, block ads, and tunnel over SSH.</span></h1>
+          <p class="lede">Point your browser or any app at RustyConduit. See live traffic topology, route sites by rules, subscribe to 17 GitHub blocklists, and chain multi-hop SSH tunnels without touching <code>~/.ssh</code> — or export the same setup to headless Rust CLI daemons and Docker.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/RustyConduit/rusty-conduit-gui/releases">Download Desktop App</a>
+            <a class="btn" href="#cli-daemons">Explore CLI &amp; Daemons</a>
+          </div>
+          <ul class="hero-facts">
+            <li>Native tray app (macOS, Windows, Linux)</li>
+            <li>17 GitHub blocklists, updated daily</li>
+            <li>Single-binary Rust CLIs &amp; Docker images</li>
+            <li>BSD-3-Clause · zero OpenSSL</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage-tabs" role="tablist" aria-label="Desktop app views">
+            <button type="button" role="tab" id="gtab-topology" aria-controls="gpanel-topology" aria-selected="true"><span class="stage-dot"></span>Live Topology</button>
+            <button type="button" role="tab" id="gtab-routing" aria-controls="gpanel-routing" aria-selected="false"><span class="stage-dot ok"></span>Auto Switch &amp; Pipeline</button>
+            <button type="button" role="tab" id="gtab-blocklists" aria-controls="gpanel-blocklists" aria-selected="false"><span class="stage-dot bad"></span>Blocklist Shield</button>
+            <button type="button" role="tab" id="gtab-tunnel" aria-controls="gpanel-tunnel" aria-selected="false"><span class="stage-dot ssh"></span>SSH Jump Chains</button>
+            <button type="button" role="tab" id="gtab-ports" aria-controls="gpanel-ports" aria-selected="false"><span class="stage-dot ssh"></span>Port Forwards</button>
+            <button type="button" role="tab" id="gtab-vault" aria-controls="gpanel-vault" aria-selected="false"><span class="stage-dot"></span>Encrypted Vault</button>
           </div>
 
-          <aside class="hero-spec" aria-label="RustyConduit at a glance">
-            <div class="hero-spec-head">
-              <img src="logo.svg" alt="" width="48" height="48">
-              <div>
-                <div class="hero-spec-title">One shared Rust engine</div>
-                <div class="hero-spec-sub">rusty-conduit-engine · rustls + ring</div>
-              </div>
-            </div>
-            <dl class="spec-grid">
-              <div class="spec-item">
-                <dt>Command-line tools, idle</dt>
-                <dd>~7–8 MB RAM</dd>
-              </div>
-              <div class="spec-item">
-                <dt>2 million blocked names</dt>
-                <dd>25 MB RAM</dd>
-              </div>
-              <div class="spec-item">
-                <dt>Client protocols</dt>
-                <dd>HTTP/S · SOCKS5</dd>
-              </div>
-              <div class="spec-item">
-                <dt>Targets</dt>
-                <dd>Linux · macOS · Win</dd>
-              </div>
-            </dl>
-            <div class="spec-tools">
-              <span class="spec-pill">blocklists</span>
-              <span class="spec-pill">direct</span>
-              <span class="spec-pill">ssh -D / -R</span>
-              <span class="spec-pill">rule switch</span>
-              <span class="spec-pill">tray GUI</span>
-            </div>
-          </aside>
+          <figure class="gui-panel" role="tabpanel" id="gpanel-topology" aria-labelledby="gtab-topology">
+            <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit — Network Overview</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-topology-light.webp"><img src="img/gui/gui-topology-dark.webp" width="1240" height="780" alt="Network Overview showing aggregate throughput, active services, 1.2 million blocked domains, and an interactive Live Traffic Topology connecting local apps to Work and Direct proxies, upstreams, Staging bastion SSH tunnel, DIRECT, and BLOCKED."></picture></div>
+            <figcaption><strong>Live traffic topology.</strong> See every Proxy, upstream server, SSH Tunnel, and blocklist shield in one interactive map. Hover any node to trace paths, or click it to open its editor.</figcaption>
+          </figure>
+
+          <figure class="gui-panel" role="tabpanel" id="gpanel-routing" aria-labelledby="gtab-routing" hidden>
+            <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit — Work (Auto Switch)</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-routing-light.webp"><img src="img/gui/gui-routing-dark.webp" width="1240" height="780" loading="lazy" alt="The Work proxy's Auto Switch view: live throughput sparkline, profile traffic bar, Routing Pipeline diagram, drag-ordered routing rules with inline live hit bars, and copyable HTTP and SOCKS listener chips."></picture></div>
+            <figcaption><strong>Auto Switch &amp; live pipeline.</strong> Drag-ordered rules where the first match wins, failover chains, live per-rule hit bars, and a Route Tester that traces unsaved rules across the pipeline without dialing anything.</figcaption>
+          </figure>
+
+          <figure class="gui-panel" role="tabpanel" id="gpanel-blocklists" aria-labelledby="gtab-blocklists" hidden>
+            <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit — Blocklist Shield</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-blocklists-light.webp"><img src="img/gui/gui-blocklists-dark.webp" width="1240" height="780" loading="lazy" alt="The Filter tab showing 1,205,621 blocked domains loaded, a stacked breakdown bar, cumulative stepped HaGeZi Multi cards with Pro selected, and targeted blocklists below."></picture></div>
+            <figcaption><strong>Blocklist shield.</strong> Pick a cumulative HaGeZi Multi tier (from Light to Ultimate) and layer targeted lists on top. Updates daily from GitHub, with one-click <strong>Allow</strong> exceptions on recently blocked sites.</figcaption>
+          </figure>
+
+          <figure class="gui-panel" role="tabpanel" id="gpanel-tunnel" aria-labelledby="gtab-tunnel" hidden>
+            <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit — Staging bastion (SSH Tunnel)</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-tunnel-light.webp"><img src="img/gui/gui-tunnel-dark.webp" width="1240" height="780" loading="lazy" alt="The Staging bastion SSH tunnel Connection tab showing Local to Jump host to Staging bastion with host-key pin shields, live sparkline, Used by proxy chips, and per-hop configuration."></picture></div>
+            <figcaption><strong>Visual SSH jump chains.</strong> Build <code>Local → Jump → Target</code> hop by hop with host-key pin shields and Test Chain latency waterfalls. Built-in pure-Rust SSH needs no <code>ssh</code> binary and never touches <code>~/.ssh</code>.</figcaption>
+          </figure>
+
+          <figure class="gui-panel" role="tabpanel" id="gpanel-ports" aria-labelledby="gtab-ports" hidden>
+            <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit — Port Forwards (-L / -R)</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-ports-light.webp"><img src="img/gui/gui-ports-dark.webp" width="1240" height="780" loading="lazy" alt="The Tunnel Ports tab showing a live Local -L forward with a 3-node schematic: local 127.0.0.1:15432 through an encrypted SSH Conduit to Staging bastion exit, then TCP to db.staging.example:5432."></picture></div>
+            <figcaption><strong>Visual port forwards.</strong> Configure <code>-L</code>, <code>-R</code>, and upstream-only proxy-tagged forwards with clear 3-node schematics showing where the SSH tunnel ends and the outbound protocol begins.</figcaption>
+          </figure>
+
+          <figure class="gui-panel" role="tabpanel" id="gpanel-vault" aria-labelledby="gtab-vault" hidden>
+            <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit — Encrypted Vault</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-vault-light.webp"><img src="img/gui/gui-vault-dark.webp" width="1240" height="780" loading="lazy" alt="The Vault view listing an ed25519 SSH key and a MITM inspection CA with an expiry countdown progress bar, unlocked via OS keyring or master password."></picture></div>
+            <figcaption><strong>Encrypted secret vault.</strong> SSH keys, MITM CAs (with expiry countdowns), and upstream passwords live in <code>vault.bin</code>, encrypted per record with XChaCha20-Poly1305 and unlocked by your OS keyring or master password.</figcaption>
+          </figure>
+
+          <p class="stage-note">Screenshots show built-in demo data · Native Dark &amp; Light themes (toggle <strong>◐</strong> top-right to compare)</p>
         </div>
 
-        <div class="terminal" role="figure" aria-label="Running rusty-conduit with a blocklist: a tracker is refused and another site loads">
-          <div class="terminal-bar"><span></span><span></span><span></span><p>block-ads.sh</p></div>
-          <pre><code><span class="t-prompt">$</span> rusty-conduit --block-list lists/pro.txt
-<span class="t-dim">blocklist pro.txt: 240864 names blocked, 0 lines skipped</span>
-
-<span class="t-prompt">$</span> curl -I -x 127.0.0.1:3128 <span class="t-str">http://google-analytics.com/</span>
-<span class="t-dim">HTTP/1.1</span> <span class="t-bad">403 Forbidden</span>  <span class="t-dim"># refused before any connection is made</span>
-
-<span class="t-prompt">$</span> curl -I -x 127.0.0.1:3128 <span class="t-str">http://example.com/</span>
-<span class="t-dim">HTTP/1.1</span> <span class="t-ok">200 OK</span></code></pre>
-          <ol class="route-track" aria-label="Traffic flow">
-            <li>browser or any app</li>
-            <li class="route-arrow" aria-hidden="true">→</li>
-            <li class="r-accent">RustyConduit</li>
-            <li class="route-arrow" aria-hidden="true">→</li>
-            <li>your blocklists</li>
-            <li class="route-arrow" aria-hidden="true">→</li>
-            <li class="r-ok">direct · SSH · another proxy</li>
-          </ol>
-        </div>
+        <dl class="spec-strip" aria-label="RustyConduit key numbers">
+          <div class="spec-tile">
+            <dt>CLI Daemons Idle</dt>
+            <dd>~7–8 MB RAM</dd>
+            <span class="spec-sub">~27 KB per open tunnel</span>
+          </div>
+          <div class="spec-tile">
+            <dt>Blocklist Table</dt>
+            <dd>2M names · 25 MB</dd>
+            <span class="spec-sub">0.1 µs lookup · shared across proxies</span>
+          </div>
+          <div class="spec-tile">
+            <dt>Pure-Rust Crypto</dt>
+            <dd>rustls + russh</dd>
+            <span class="spec-sub">Zero OpenSSL · zero ~/.ssh</span>
+          </div>
+          <div class="spec-tile">
+            <dt>Every Platform</dt>
+            <dd>macOS · Win · Linux</dd>
+            <span class="spec-sub">Tray app · static CLIs · Docker</span>
+          </div>
+        </dl>
 
         <p class="notice"><strong>For development, testing, labs, and homelabs.</strong> These tools are well tested and built with care, but nothing here is promised to be production-ready, and the proxies have <strong>no inbound authentication</strong>. Keep them on loopback or a private network you control.</p>
-
-        <figure class="hero-fig">
-          <img src="img/hero.svg" width="960" height="410" alt="Browsers, CLIs, SDKs, agents and containers connect to rusty-conduit, which goes straight to the internet; rusty-conduit-ssh, which goes through an ssh -D tunnel to a bastion and a private network; or rusty-conduit-switch, which sends each connection direct, to an upstream proxy, or to block by the first matching rule.">
-        </figure>
       </div>
     </section>
 
+    <!-- ==================== BLOCKLISTS ==================== -->
     <section id="blocklists" class="section band">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Blocklists</p>
-          <h2>Block ads, trackers, and malware sites</h2>
-          <p>Tick the lists you want and RustyConduit refuses every host on them. It works for any app that uses the proxy, not only your browser.</p>
+          <h2>Block ads, trackers, and malware for every app</h2>
+          <p>Pick a HaGeZi Multi tier and any targeted lists you need. RustyConduit refuses listed hosts before a single packet leaves your machine — in browsers, CLIs, desktop apps, and containers.</p>
         </div>
 
         <div class="tabs" role="tablist" aria-label="Blocklist screenshots">
-          <button type="button" role="tab" id="btab-pick" aria-controls="bpanel-pick" aria-selected="true">Pick your lists</button>
-          <button type="button" role="tab" id="btab-blocked" aria-controls="bpanel-blocked" aria-selected="false">See what was blocked</button>
+          <button type="button" role="tab" id="btab-pick" aria-controls="bpanel-pick" aria-selected="true">Shield &amp; list picker</button>
+          <button type="button" role="tab" id="btab-blocked" aria-controls="bpanel-blocked" aria-selected="false">Recently blocked &amp; Allow</button>
         </div>
-        <figure class="gui-panel" role="tabpanel" id="bpanel-pick" aria-labelledby="btab-pick">
-          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-blocklists-light.webp"><img src="img/gui/gui-blocklists-dark.webp" width="1200" height="760" alt="The Filter tab of a running proxy. HaGeZi's Pro list is chosen, with 240,950 names, and the Threat Intelligence Feeds list is ticked, with 871,159 names. Other lists can be ticked below."></picture></div>
+        <figure class="gui-panel left" role="tabpanel" id="bpanel-pick" aria-labelledby="btab-pick">
+          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit — Filter &amp; Blocklists</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-blocklists-light.webp"><img src="img/gui/gui-blocklists-dark.webp" width="1240" height="780" loading="lazy" alt="The Filter tab showing 1,205,621 domains loaded, cumulative HaGeZi Multi cards, and targeted lists."></picture></div>
         </figure>
-        <figure class="gui-panel" role="tabpanel" id="bpanel-blocked" aria-labelledby="btab-blocked">
-          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-blocked-light.webp"><img src="img/gui/gui-blocked-dark.webp" width="1200" height="760" loading="lazy" alt="The Recently blocked list: each blocked site with the lists that blocked it, the time, and an Allow button. Your own rules follow below."></picture></div>
+        <figure class="gui-panel left" role="tabpanel" id="bpanel-blocked" aria-labelledby="btab-blocked" hidden>
+          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit — Recently Blocked</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-blocked-light.webp"><img src="img/gui/gui-blocked-dark.webp" width="1240" height="780" loading="lazy" alt="The Recently blocked list with proportional frequency bars, blocking lists, timestamps, and one-click Allow buttons."></picture></div>
         </figure>
 
         <ul class="features block-points">
           <li class="feature">
             <span class="tile">17 LISTS</span>
-            <h3>Lists you can check</h3>
-            <p><a href="https://github.com/hagezi/dns-blocklists">HaGeZi</a>, <a href="https://github.com/StevenBlack/hosts">Steven Black</a>, and <a href="https://github.com/AdguardTeam/AdGuardSDNSFilter">AdGuard DNS</a>, downloaded straight from their public GitHub repositories. The app checks for updates daily.</p>
+            <h3>Public lists you can audit</h3>
+            <p><a href="https://github.com/hagezi/dns-blocklists">HaGeZi</a>, <a href="https://github.com/StevenBlack/hosts">Steven Black</a>, and <a href="https://github.com/AdguardTeam/AdGuardSDNSFilter">AdGuard DNS</a>, downloaded straight from GitHub and refreshed daily.</p>
           </li>
           <li class="feature">
             <span class="tile">ALLOW</span>
             <h3>Unblock in one click</h3>
-            <p>When a site breaks, <strong>Recently blocked</strong> in the app shows which list blocked what. Press <strong>Allow</strong> to add an exception.</p>
+            <p>When a site breaks, <strong>Recently blocked</strong> shows which list refused it and how often. Click <strong>Allow</strong> to add a host or subdomain exception.</p>
           </li>
           <li class="feature">
             <span class="tile">25 MB</span>
-            <h3>Big lists, small footprint</h3>
-            <p>Twelve lists merge into one table of 2 million names without duplicates, in 25 MB of memory. A lookup takes about 0.1 microseconds, and all your proxies share the table.</p>
+            <h3>Big lists, tiny footprint</h3>
+            <p>Twelve lists merge into one deduplicated table of 2 million names in 25 MB of RAM, shared by every running Proxy at ~0.1 µs per lookup.</p>
           </li>
         </ul>
 
         <div class="step-card block-server">
-          <h3>On a server or in Docker</h3>
-          <p>The command-line tools read list files and pick up changes by themselves. A cron job or a small container keeps the files fresh.</p>
+          <h3>Same blocklists on a server or in Docker</h3>
+          <p>The headless CLIs read local list files and reload automatically when a cron job or sidecar refreshes them — zero dropped connections.</p>
           <div class="code"><button class="copy" type="button">Copy</button><pre><code>mkdir -p lists
 curl -fsSL -o lists/pro.txt https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt
 rusty-conduit --block-list lists/pro.txt</code></pre></div>
-          <p class="fine"><a href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/BLOCKLISTS.md">Blocklists guide: all lists, scheduled updates, and Docker →</a></p>
+          <p class="fine"><a href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/BLOCKLISTS.md">Blocklists guide: all 17 lists, scheduled updates, and Docker →</a></p>
         </div>
 
-        <p class="fine block-limits"><strong>What it can't do:</strong> it blocks whole hosts, so ads that come from the site you are visiting still show. In a browser, it works well next to a content blocker such as uBlock Origin.</p>
+        <p class="fine block-limits"><strong>What it can't do:</strong> it blocks whole hostnames, so first-party ads served from the site you're visiting still show. In a browser, it pairs cleanly with a content blocker like uBlock Origin.</p>
       </div>
     </section>
 
-    <section id="desktop-app" class="section">
+    <!-- ==================== CLI & DAEMONS SHOWCASE ==================== -->
+    <section id="cli-daemons" class="section">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Desktop GUI</p>
-          <h2>The desktop app</h2>
-          <p>RustyConduit builds the same setups from a tray icon and a window: Proxies that go direct, through SSH Tunnels, through upstream proxies, or wherever Auto Switch rules send them. It saves, runs, autostarts, and reconnects them all for you.</p>
+          <p class="eyebrow">Shell, Daemons &amp; Docker</p>
+          <h2>Built for terminals and headless servers too</h2>
+          <p>Every capability in the desktop app is also a standalone, single-binary Rust daemon (~7–8 MB idle) and a multi-arch container image. Run one on your laptop, in systemd, or scaled behind HAProxy.</p>
         </div>
 
-        <figure class="gui-panel" role="tabpanel" id="gpanel-routing" aria-labelledby="gtab-routing">
-          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-routing-light.webp"><img src="img/gui/gui-routing-dark.webp" width="1200" height="760" alt="The Work proxy's Auto Switch routing table: an intranet rule with a failover chain, a staging rule routed through an SSH tunnel, and a direct default. Below it, the Recently routed list shows the sites the proxy handled, the rule and route each one took, and an Add rule button for each."></picture></div>
-          <figcaption><strong>Auto Switch rules.</strong> Drag-ordered rules where the first match wins, failover chains, and a Route Tester that checks unsaved rules without dialing anything. <strong>Recently routed</strong> lists the sites a Proxy handled and where each one went, and <strong>Add rule</strong> turns any of them into a rule.</figcaption>
-        </figure>
-        <figure class="gui-panel" role="tabpanel" id="gpanel-wizard" aria-labelledby="gtab-wizard">
-          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-wizard-light.webp"><img src="img/gui/gui-wizard-dark.webp" width="1200" height="760" loading="lazy" alt="The New Proxy dialog asking how the proxy should reach the internet: Direct, Through a tunnel, Auto Switch, or Auto Switch from an imported backup, each naming the CLI it matches."></picture></div>
-          <figcaption><strong>A proxy in one step.</strong> Pick how it reaches the internet: direct, through a Tunnel, by Auto Switch rules, or from an imported AirSwitch, ZeroOmega, or SwitchyOmega backup or a CLI <code>config.toml</code>.</figcaption>
-        </figure>
-        <figure class="gui-panel" role="tabpanel" id="gpanel-tunnel" aria-labelledby="gtab-tunnel">
-          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-tunnel-light.webp"><img src="img/gui/gui-tunnel-dark.webp" width="1200" height="760" loading="lazy" alt="The Staging bastion tunnel's connection tab, showing the route Local, then a jump host at 198.51.100.5, then the Staging bastion target, with host, port, user, sign-in and host-key settings for the selected hop."></picture></div>
-          <figcaption><strong>Visual jump chains.</strong> Build Local → Jump → Target hop by hop, each with its own port, user, sign-in, and pinned host key. The built-in Rust SSH engine needs no <code>ssh</code> binary and never reads or writes <code>~/.ssh</code>.</figcaption>
-        </figure>
-        <figure class="gui-panel" role="tabpanel" id="gpanel-vault" aria-labelledby="gtab-vault">
-          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>RustyConduit</span></div><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-vault-light.webp"><img src="img/gui/gui-vault-dark.webp" width="1200" height="760" loading="lazy" alt="The Vault view listing a demo ed25519 SSH key and a demo MITM inspection CA, with upload, paste, generate, rename and delete actions."></picture></div>
-          <figcaption><strong>Encrypted vault.</strong> SSH keys, MITM CAs, and upstream passwords are encrypted per record and unlocked by the OS keyring or a master password. Secrets go in but never come back out in plaintext.</figcaption>
-        </figure>
-
-        <div class="gui-thumbs" role="tablist" aria-label="Desktop app screenshots">
-          <button type="button" role="tab" class="gui-thumb" id="gtab-routing" aria-controls="gpanel-routing" aria-selected="true"><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-routing-light.webp"><img src="img/gui/gui-routing-dark.webp" width="1200" height="760" loading="lazy" alt=""></picture><span>Auto Switch rules</span></button>
-          <button type="button" role="tab" class="gui-thumb" id="gtab-wizard" aria-controls="gpanel-wizard" aria-selected="false"><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-wizard-light.webp"><img src="img/gui/gui-wizard-dark.webp" width="1200" height="760" loading="lazy" alt=""></picture><span>New Proxy wizard</span></button>
-          <button type="button" role="tab" class="gui-thumb" id="gtab-tunnel" aria-controls="gpanel-tunnel" aria-selected="false"><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-tunnel-light.webp"><img src="img/gui/gui-tunnel-dark.webp" width="1200" height="760" loading="lazy" alt=""></picture><span>Jump chains</span></button>
-          <button type="button" role="tab" class="gui-thumb" id="gtab-vault" aria-controls="gpanel-vault" aria-selected="false"><picture><source media="(prefers-color-scheme: light)" srcset="img/gui/gui-vault-light.webp"><img src="img/gui/gui-vault-dark.webp" width="1200" height="760" loading="lazy" alt=""></picture><span>Encrypted vault</span></button>
+        <div class="tabs" role="tablist" aria-label="CLI daemon tools">
+          <button type="button" role="tab" id="tab-direct" aria-controls="panel-direct" aria-selected="true">rusty-conduit (Direct)</button>
+          <button type="button" role="tab" id="tab-ssh" aria-controls="panel-ssh" aria-selected="false">rusty-conduit-ssh (SSH Tunnel)</button>
+          <button type="button" role="tab" id="tab-switch" aria-controls="panel-switch" aria-selected="false">rusty-conduit-switch (Rule Router)</button>
         </div>
 
-        <div class="gui-more">
-          <ul>
-            <li><strong>Tray first.</strong> Proxies and Tunnels menus on Windows, macOS, and Linux (XFCE, KDE, GNOME with AppIndicator, Waybar). Closing the window keeps everything running.</li>
-            <li><strong>Autostart and reconnect.</strong> Starts at login in the tray, runs as a single instance, and reconnects after sleep.</li>
-            <li><strong>Moves between app and server.</strong> Imports and exports <code>config.toml</code> for all three CLIs, so a setup can run headless in Docker later.</li>
-            <li><strong>Two SSH engines.</strong> Pure-Rust by default; an opt-in OpenSSH engine, isolated in a worker process, for <code>ProxyCommand</code>, GSSAPI, or hardware keys.</li>
-          </ul>
-          <p class="get">
-            <a class="btn btn-primary" href="https://github.com/RustyConduit/rusty-conduit-gui/releases">Download desktop app</a>
-            <span><code>.dmg</code> <code>.msi</code> <code>.exe</code> <code>.deb</code> <code>.rpm</code> <code>.AppImage</code></span>
-          </p>
-          <p class="fine">Screenshots show the app's built-in demo data.</p>
+        <!-- CLI 1: rusty-conduit -->
+        <div class="daemon-panel" role="tabpanel" id="panel-direct" aria-labelledby="tab-direct">
+          <div class="daemon-left">
+            <span class="tool-kind">CLI Daemon · Direct Proxy</span>
+            <h3>rusty-conduit</h3>
+            <p>A fast local HTTP/HTTPS and SOCKS4/4a/5 proxy with blocklists, allow/block filters, structured access logs (logfmt or JSON), and optional MITM with your own CA.</p>
+            <div class="daemon-pills">
+              <span class="spec-pill">~7 MB idle</span>
+              <span class="spec-pill">single-port mux</span>
+              <span class="spec-pill">live list reload</span>
+            </div>
+            <div class="terminal">
+              <div class="terminal-bar"><span></span><span></span><span></span><p>rusty-conduit</p></div>
+              <pre><code><span class="t-prompt">$</span> rusty-conduit --block-list lists/pro.txt
+<span class="t-dim">blocklist pro.txt: 240864 names blocked</span>
+
+<span class="t-prompt">$</span> curl -I -x 127.0.0.1:3128 <span class="t-str">http://google-analytics.com/</span>
+<span class="t-dim">HTTP/1.1</span> <span class="t-bad">403 Forbidden</span>
+
+<span class="t-prompt">$</span> curl -I -x 127.0.0.1:3128 <span class="t-str">http://example.com/</span>
+<span class="t-dim">HTTP/1.1</span> <span class="t-ok">200 OK</span></code></pre>
+            </div>
+            <div class="daemon-links">
+              <a href="https://github.com/RustyConduit/rusty-conduit/releases">Releases ↗</a>
+              <code>ghcr.io/rustyconduit/rusty-conduit:2</code>
+              <a href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/USE-CASES-BASIC.md#1-a-local-proxy-for-your-browser-and-tools">Recipe →</a>
+            </div>
+          </div>
+          <figure class="daemon-right">
+            <a class="panel-media" href="img/flow-direct.svg"><img src="img/flow-direct.svg" width="960" height="380" loading="lazy" alt="Apps connect to rusty-conduit on 127.0.0.1 port 3128 or 1080, which enforces allow and block lists, logs each connection, and sends allowed traffic straight out."></a>
+            <figcaption><strong>Direct egress.</strong> Enforces filters and blocklists on loopback before dialing, with optional HTTPS inspection and zero response caching.</figcaption>
+          </figure>
+        </div>
+
+        <!-- CLI 2: rusty-conduit-ssh -->
+        <div class="daemon-panel" role="tabpanel" id="panel-ssh" aria-labelledby="tab-ssh" hidden>
+          <div class="daemon-left ssh-accent">
+            <span class="tool-kind" style="color:var(--ssh)">CLI Daemon · SSH Egress &amp; Reverse</span>
+            <h3>rusty-conduit-ssh</h3>
+            <p>Turns any SSH bastion, homelab host, or cloud VM into an auto-reconnecting HTTP &amp; SOCKS proxy — with remote DNS resolution, jump chains, and <code>ssh -R</code> reverse proxies.</p>
+            <div class="daemon-pills">
+              <span class="spec-pill ssh">auto-reconnect</span>
+              <span class="spec-pill ssh">remote DNS</span>
+              <span class="spec-pill ssh">ssh -D &amp; -R</span>
+            </div>
+            <div class="terminal">
+              <div class="terminal-bar"><span></span><span></span><span></span><p>rusty-conduit-ssh</p></div>
+              <pre><code><span class="t-prompt">$</span> rusty-conduit-ssh my-bastion
+<span class="t-dim">tunnel connected · HTTP :3128 · SOCKS :1080</span>
+
+<span class="t-prompt">$</span> curl --socks5-hostname 127.0.0.1:1080 \
+    <span class="t-str">http://grafana.homelab.internal/</span>
+<span class="t-dim"># DNS resolves on the bastion</span>
+<span class="t-dim">HTTP/1.1</span> <span class="t-ok">200 OK</span></code></pre>
+            </div>
+            <div class="daemon-links">
+              <a href="https://github.com/RustyConduit/rusty-conduit-ssh/releases">Releases ↗</a>
+              <code>ghcr.io/rustyconduit/rusty-conduit-ssh:2</code>
+              <a href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/USE-CASES-BASIC.md#4-reach-your-homelab-or-a-private-network-over-ssh">Recipe →</a>
+            </div>
+          </div>
+          <figure class="daemon-right">
+            <a class="panel-media" href="img/flow-ssh.svg"><img src="img/flow-ssh.svg" width="960" height="380" loading="lazy" alt="Apps connect to rusty-conduit-ssh, which maintains an auto-reconnecting ssh -D tunnel to a bastion so private hosts and internal DNS names resolve there."></a>
+            <figcaption><strong>SSH as an egress.</strong> Uses your system <code>ssh</code> (config, agent, <code>ProxyJump</code>, 2FA), or run the desktop app for built-in pure-Rust SSH with zero <code>~/.ssh</code> dependence.</figcaption>
+          </figure>
+        </div>
+
+        <!-- CLI 3: rusty-conduit-switch -->
+        <div class="daemon-panel" role="tabpanel" id="panel-switch" aria-labelledby="tab-switch" hidden>
+          <div class="daemon-left switch-accent">
+            <span class="tool-kind" style="color:var(--composite)">CLI Daemon · Rule Router &amp; Failover</span>
+            <h3>rusty-conduit-switch</h3>
+            <p>Routes every connection top-to-bottom by host, CIDR, port, weekday, or time to direct, block, or upstream proxies — with failover chains, AirSwitch import, and zero-drop hot reload.</p>
+            <div class="daemon-pills">
+              <span class="spec-pill">hot reload</span>
+              <span class="spec-pill">failover chains</span>
+              <span class="spec-pill">test-route CLI</span>
+            </div>
+            <div class="terminal">
+              <div class="terminal-bar"><span></span><span></span><span></span><p>rusty-conduit-switch</p></div>
+              <pre><code><span class="t-prompt">$</span> rusty-conduit-switch --config config.toml --watch-config
+<span class="t-dim">watching config.toml · 4 rules loaded</span>
+
+<span class="t-prompt">$</span> rusty-conduit-switch test-route --config config.toml \
+    <span class="t-str">nas.home.internal</span>
+<span class="t-ok">matched: rule #3 (*.home.internal) → homelab [socks5]</span></code></pre>
+            </div>
+            <div class="daemon-links">
+              <a href="https://github.com/RustyConduit/rusty-conduit-switch/releases">Releases ↗</a>
+              <code>ghcr.io/rustyconduit/rusty-conduit-switch:2</code>
+              <a href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/USE-CASES-BASIC.md#5-send-some-sites-through-another-proxy-and-the-rest-direct">Recipe →</a>
+            </div>
+          </div>
+          <figure class="daemon-right">
+            <a class="panel-media" href="img/flow-switch.svg"><img src="img/flow-switch.svg" width="960" height="400" loading="lazy" alt="Apps connect to rusty-conduit-switch, which watches config.toml and routes office hosts, homelab subnets, blocked ad domains, and default traffic by first matching rule."></a>
+            <figcaption><strong>Hot-reloading rule engine.</strong> Edit <code>config.toml</code> (or export one from the GUI) and new routes apply live without dropping open connections.</figcaption>
+          </figure>
+        </div>
+
+        <div class="bridge-banner">
+          <p><strong>Design visually, deploy headless.</strong> Build and test your Proxies, rules, and tunnels in the desktop app, then export clean <code>config.toml</code> files for <code>rusty-conduit</code>, <code>rusty-conduit-ssh</code>, or <code>rusty-conduit-switch</code> — or import existing CLI configs and AirSwitch <code>.bak</code> files right back in.</p>
+          <a class="btn btn-small" href="#try">See 60-second commands →</a>
+        </div>
+
+        <figure class="hero-fig">
+          <img src="img/hero.svg" width="960" height="410" loading="lazy" alt="Browsers, CLIs, SDKs, agents and containers connect to rusty-conduit, rusty-conduit-ssh, or rusty-conduit-switch over HTTP, HTTPS, or SOCKS.">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== PICK YOUR TOOL ==================== -->
+    <section id="tools" class="section band">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">The Family</p>
+          <h2>Pick your tool</h2>
+          <p>All five are BSD-3-Clause and built on the same Rust engine, so blocklists, routing, and protocols behave identically on your desktop and in your containers.</p>
+        </div>
+        <div class="tools">
+          <article class="tool featured">
+            <span class="tool-kind">Desktop · Native Tray App</span>
+            <h3><a href="https://github.com/RustyConduit/rusty-conduit-gui">RustyConduit Desktop App</a></h3>
+            <p>Visual network topology, live throughput sparklines, Auto Switch rules with inline hit bars, 17 auto-updating GitHub blocklists, visual multi-hop SSH jump chains, 3-node port forward schematics, structured access logs, and an XChaCha20-Poly1305 encrypted vault — with zero dependence on <code>~/.ssh</code>. Runs in the system tray on macOS, Windows, and Linux.</p>
+            <p class="get">
+              <a class="btn btn-small btn-primary" href="https://github.com/RustyConduit/rusty-conduit-gui/releases">Download Releases ↗</a>
+              <span><code>.dmg</code> <code>.msi</code> <code>.exe</code> <code>.deb</code> <code>.rpm</code> <code>.AppImage</code></span>
+            </p>
+          </article>
+          <article class="tool">
+            <span class="tool-kind">CLI · Direct Proxy</span>
+            <h3><a href="https://github.com/RustyConduit/rusty-conduit">rusty-conduit</a></h3>
+            <p>Single-binary HTTP/HTTPS and SOCKS proxy with blocklists, allow/block rules, structured logs, and optional HTTPS inspection.</p>
+            <p class="get"><a href="https://github.com/RustyConduit/rusty-conduit/releases">Releases ↗</a> <code>ghcr.io/rustyconduit/rusty-conduit:2</code></p>
+          </article>
+          <article class="tool ssh-card">
+            <span class="tool-kind">CLI · SSH Tunnel</span>
+            <h3><a href="https://github.com/RustyConduit/rusty-conduit-ssh">rusty-conduit-ssh</a></h3>
+            <p>Send everything (DNS included) through an SSH bastion, homelab, or cloud VM — or give a remote box egress through you via <code>ssh -R</code>.</p>
+            <p class="get"><a href="https://github.com/RustyConduit/rusty-conduit-ssh/releases">Releases ↗</a> <code>ghcr.io/rustyconduit/rusty-conduit-ssh:2</code></p>
+          </article>
+          <article class="tool switch-card">
+            <span class="tool-kind">CLI · Rule Router</span>
+            <h3><a href="https://github.com/RustyConduit/rusty-conduit-switch">rusty-conduit-switch</a></h3>
+            <p>Route each connection by rules to different upstream proxies, with failover chains, AirSwitch backup import, and live hot reload.</p>
+            <p class="get"><a href="https://github.com/RustyConduit/rusty-conduit-switch/releases">Releases ↗</a> <code>ghcr.io/rustyconduit/rusty-conduit-switch:2</code></p>
+          </article>
+          <article class="tool">
+            <span class="tool-kind">Library · Rust Crate</span>
+            <h3><a href="https://github.com/RustyConduit/rusty-conduit-engine">rusty-conduit-engine</a></h3>
+            <p>Embed the pure-Rust HTTP/HTTPS, SOCKS, blocklist, routing, and MITM engine directly in your own Rust program.</p>
+            <p class="get">Git dependency pinned to a <a href="https://github.com/RustyConduit/rusty-conduit-engine/releases">release tag ↗</a></p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="airswitch" class="section band">
+    <!-- ==================== AIRSWITCH + DEVELOPERS ==================== -->
+    <section id="airswitch" class="section">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Better together</p>
+          <p class="eyebrow">Better Together</p>
           <h2>In your browser, pair it with AirSwitch</h2>
-          <p><a href="https://airswitch.lazyway.io/">AirSwitch</a> is our browser extension that switches proxies in one click, or per site by rules. AirSwitch decides which sites use RustyConduit; RustyConduit blocks and routes them. AirSwitch never phones home, and RustyConduit imports its backups, so your rules can work outside the browser too.</p>
+          <p><a href="https://airswitch.lazyway.io/">AirSwitch</a> is our browser extension that switches proxies in one click or per site by rules. AirSwitch decides which sites go to RustyConduit; RustyConduit blocks trackers and routes the rest. Import AirSwitch backups directly into RustyConduit so your rules apply outside the browser too.</p>
         </div>
         <figure class="hero-fig">
-          <a href="img/pair-airswitch.svg"><img src="img/pair-airswitch.svg" width="960" height="330" loading="lazy" alt="In the browser, AirSwitch sends sites to RustyConduit on 127.0.0.1 port 3128, or direct for the sites you exclude. Other apps connect to RustyConduit without AirSwitch. RustyConduit refuses hosts on your blocklists with a 403, and sends the rest direct, over SSH, or to another proxy."></a>
+          <a href="img/pair-airswitch.svg"><img src="img/pair-airswitch.svg" width="960" height="330" loading="lazy" alt="AirSwitch sends chosen browser sites to RustyConduit on 127.0.0.1:3128 while other apps connect directly to RustyConduit, which enforces blocklists and routes the rest."></a>
         </figure>
-        <p class="get pair-get">
+        <p class="pair-get">
           <a class="btn btn-primary" href="https://airswitch.lazyway.io/">Get AirSwitch</a>
           <a class="btn" href="https://airswitch.lazyway.io/quickstart.html">Quickstart</a>
           <span>For Chromium browsers and Firefox</span>
@@ -247,27 +375,27 @@ rusty-conduit --block-list lists/pro.txt</code></pre></div>
       </div>
     </section>
 
-    <section id="developers" class="section">
+    <section id="developers" class="section band">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">For developers</p>
+          <p class="eyebrow">For Developers &amp; Agents</p>
           <h2>See and control what your code calls</h2>
-          <p>The same proxy shows you every connection your tools, SDKs, and agents make. Each one is logged with its target, status, bytes, and duration, as logfmt or JSON.</p>
+          <p>Every connection made by your tools, SDKs, and coding agents is logged with its protocol, status, rule, profile, bytes, and latency — visible live in the desktop app's structured log drawer or emitted as logfmt/JSON from the CLIs.</p>
         </div>
         <div class="cases">
           <article class="case">
-            <a class="case-img" href="img/uc-mitm.svg"><img src="img/uc-mitm.svg" width="640" height="300" loading="lazy" alt="A client that trusts your CA connects over TLS to the proxy, which presents a certificate from your CA, opens its own verified TLS connection to the origin, and logs each request's method, full URL and status."></a>
+            <a class="case-img" href="img/uc-mitm.svg"><img src="img/uc-mitm.svg" width="640" height="300" loading="lazy" alt="A client trusting your CA connects over TLS to RustyConduit, which verifies upstream TLS and logs each request's method, full URL, and status."></a>
             <div class="case-body">
               <h3>Inspect HTTPS with your own CA</h3>
-              <p>See full URLs and status codes for HTTPS. Off by default, and no tool ever creates a CA for you. Upstream certificates are still verified.</p>
+              <p>See full URLs and status codes for HTTPS with per-rule MITM bypass. Off by default, no tool ever creates a CA for you, and upstream certificates remain verified.</p>
               <a class="more" href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/USE-CASES-ADVANCED.md#3-inspect-https-with-your-own-ca">Guide →</a>
             </div>
           </article>
           <article class="case">
-            <a class="case-img" href="img/uc-sandbox.svg"><img src="img/uc-sandbox.svg" width="640" height="300" loading="lazy" alt="An agent or CI job on an internal network with no gateway can only reach the internet through a rusty-conduit proxy with an allow list: github.com and pypi.org are allowed, example.com gets a 403, and every attempt is logged."></a>
+            <a class="case-img" href="img/uc-sandbox.svg"><img src="img/uc-sandbox.svg" width="640" height="300" loading="lazy" alt="An agent or CI job on an internal network can only reach allowed destinations through rusty-conduit while everything else gets 403 and is logged."></a>
             <div class="case-body">
               <h3>Egress sandbox for agents and CI</h3>
-              <p>Give an agent or an untrusted build exactly the destinations it needs, on a network whose only way out is the proxy, and log everything it tries.</p>
+              <p>Give an AI agent or untrusted build job only the destinations it needs on an internal Docker network whose sole exit is the proxy, with full audit logging.</p>
               <a class="more" href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/DOCKER-ADVANCED.md#5-an-egress-sandbox-network">Guide →</a>
             </div>
           </article>
@@ -275,120 +403,52 @@ rusty-conduit --block-list lists/pro.txt</code></pre></div>
       </div>
     </section>
 
-    <section id="flows" class="section band">
+    <!-- ==================== USE CASES ==================== -->
+    <section id="use-cases" class="section">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Architecture</p>
-          <h2>How it works</h2>
-          <p>Three ways out, one engine. Pick a flow to see where your traffic goes.</p>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Traffic flows">
-          <button type="button" role="tab" id="tab-direct" aria-controls="panel-direct" aria-selected="true">Direct</button>
-          <button type="button" role="tab" id="tab-ssh" aria-controls="panel-ssh" aria-selected="false">Through SSH</button>
-          <button type="button" role="tab" id="tab-switch" aria-controls="panel-switch" aria-selected="false">By rules</button>
-        </div>
-        <figure class="panel" role="tabpanel" id="panel-direct" aria-labelledby="tab-direct">
-          <a class="panel-media" href="img/flow-direct.svg"><img src="img/flow-direct.svg" width="960" height="380" loading="lazy" alt="Apps connect to rusty-conduit on 127.0.0.1 port 3128 for HTTP or 1080 for SOCKS. It checks allow and block lists, logs each connection, and can inspect HTTPS when you turn it on. Allowed traffic goes out; a blocked host gets a 403 and is never contacted."></a>
-          <figcaption><strong><code>rusty-conduit</code></strong> listens on loopback, checks every connection against your allow and block lists, logs it, and sends it straight out. Blocked hosts get a <code>403</code> or a SOCKS rejection before any connection is made. <a href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/USE-CASES-BASIC.md#1-a-local-proxy-for-your-browser-and-tools">Recipe →</a></figcaption>
-        </figure>
-        <figure class="panel" role="tabpanel" id="panel-ssh" aria-labelledby="tab-ssh">
-          <a class="panel-media" href="img/flow-ssh.svg"><img src="img/flow-ssh.svg" width="960" height="380" loading="lazy" alt="On your laptop, apps connect to rusty-conduit-ssh, which runs your own ssh and opens an encrypted, auto-reconnecting ssh -D tunnel to a bastion. From there traffic reaches hosts such as nas.home.internal, grafana.home.internal and db.internal, whose names resolve inside the private network."></a>
-          <figcaption><strong><code>rusty-conduit-ssh</code></strong> runs your system <code>ssh</code>, so your config, agent, <code>ProxyJump</code>, and 2FA prompts just work. Every connection and every DNS lookup for a proxied host goes through the bastion, so names that resolve only there work too. <a href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/USE-CASES-BASIC.md#4-reach-your-homelab-or-a-private-network-over-ssh">Recipe →</a></figcaption>
-        </figure>
-        <figure class="panel" role="tabpanel" id="panel-switch" aria-labelledby="tab-switch">
-          <a class="panel-media" href="img/flow-switch.svg"><img src="img/flow-switch.svg" width="960" height="400" loading="lazy" alt="Apps connect to rusty-conduit-switch, which reads config.toml and reloads it live. Rules run top to bottom and the first match wins: office hosts go to the office proxy, the homelab subnet and names go to a SOCKS5 upstream such as rusty-conduit-ssh, an ad network is blocked, and everything else goes direct."></a>
-          <figcaption><strong><code>rusty-conduit-switch</code></strong> matches each connection against your rules, top to bottom, and sends it direct, to an upstream proxy, or to <code>block</code>. Edit <code>config.toml</code> and the change applies without dropping connections. <a href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/USE-CASES-BASIC.md#5-send-some-sites-through-another-proxy-and-the-rest-direct">Recipe →</a></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="tools" class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">The family</p>
-          <h2>Pick your tool</h2>
-          <p>All five are BSD-3-Clause and share one engine, so blocklists, routing, and fixes work the same in every tool.</p>
-        </div>
-        <div class="tools">
-          <article class="tool">
-            <span class="tool-kind">CLI · Direct proxy</span>
-            <h3><a href="https://github.com/RustyConduit/rusty-conduit">rusty-conduit</a></h3>
-            <p>Run a local HTTP/SOCKS proxy, with blocklists, allow and block rules, logging, or HTTPS inspection.</p>
-            <p class="get"><a href="https://github.com/RustyConduit/rusty-conduit/releases">Releases ↗</a> <code>ghcr.io/rustyconduit/rusty-conduit:2</code></p>
-          </article>
-          <article class="tool">
-            <span class="tool-kind">CLI · SSH tunnel</span>
-            <h3><a href="https://github.com/RustyConduit/rusty-conduit-ssh">rusty-conduit-ssh</a></h3>
-            <p>Send everything through an SSH server (bastion, homelab, cloud VM), or let that server egress through you.</p>
-            <p class="get"><a href="https://github.com/RustyConduit/rusty-conduit-ssh/releases">Releases ↗</a> <code>ghcr.io/rustyconduit/rusty-conduit-ssh:2</code></p>
-          </article>
-          <article class="tool">
-            <span class="tool-kind">CLI · Rule router</span>
-            <h3><a href="https://github.com/RustyConduit/rusty-conduit-switch">rusty-conduit-switch</a></h3>
-            <p>Route each connection by rules to different upstream proxies, with failover and hot reload.</p>
-            <p class="get"><a href="https://github.com/RustyConduit/rusty-conduit-switch/releases">Releases ↗</a> <code>ghcr.io/rustyconduit/rusty-conduit-switch:2</code></p>
-          </article>
-          <article class="tool">
-            <span class="tool-kind">Desktop · Tray app</span>
-            <h3><a href="https://github.com/RustyConduit/rusty-conduit-gui">RustyConduit</a></h3>
-            <p>Do all of the above from a tray app that also downloads and updates your blocklists, with saved Proxies and SSH Tunnels, an encrypted secret vault, and no dependence on <code>~/.ssh</code>. <a href="#desktop-app">See it →</a></p>
-            <p class="get"><a href="https://github.com/RustyConduit/rusty-conduit-gui/releases">Releases ↗</a> <code>.dmg</code> <code>.msi</code> <code>.deb</code> <code>.rpm</code> <code>.AppImage</code></p>
-          </article>
-          <article class="tool">
-            <span class="tool-kind">Library · Rust crate</span>
-            <h3><a href="https://github.com/RustyConduit/rusty-conduit-engine">rusty-conduit-engine</a></h3>
-            <p>Embed the engine in your own Rust program.</p>
-            <p class="get">Git dependency pinned to a <a href="https://github.com/RustyConduit/rusty-conduit-engine/releases">release tag ↗</a></p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="use-cases" class="section band">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Recipes</p>
+          <p class="eyebrow">Recipes &amp; Scale-Out</p>
           <h2>Use cases</h2>
-          <p>Recipes that combine the pieces. Each one has a guide, and most have a runnable Compose project.</p>
+          <p>Combine the desktop app, CLI daemons, and Docker Compose to handle everything from local dev routing to HAProxy-balanced homelab pools.</p>
         </div>
         <div class="cases">
           <article class="case">
-            <a class="case-img" href="img/uc-failover.svg"><img src="img/uc-failover.svg" width="640" height="300" loading="lazy" alt="A switch rule targets the chain vpn, ssh, direct. The vpn connect fails, so ssh serves the connection and direct is not tried."></a>
+            <a class="case-img" href="img/uc-failover.svg"><img src="img/uc-failover.svg" width="640" height="300" loading="lazy" alt="A switch rule targets vpn, ssh, direct in order; vpn fails so ssh serves the connection."></a>
             <div class="case-body">
               <h3>Failover chains</h3>
-              <p>Any rule target can be an ordered list. The next profile is tried only when the connect or handshake fails, never once bytes have flowed.</p>
+              <p>Any rule target can be an ordered list. The next upstream is tried only when connect or handshake fails — never mid-stream.</p>
               <a class="more" href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/USE-CASES-ADVANCED.md#1-failover-chains">Guide →</a>
             </div>
           </article>
           <article class="case">
-            <a class="case-img" href="img/uc-reverse.svg"><img src="img/uc-reverse.svg" width="640" height="320" loading="lazy" alt="On a build box with no egress, an app uses a proxy on 127.0.0.1:8888 that ssh -R carries back to rusty-conduit-ssh on your laptop, which sends the traffic to the internet with private ranges blocked."></a>
+            <a class="case-img" href="img/uc-reverse.svg"><img src="img/uc-reverse.svg" width="640" height="320" loading="lazy" alt="A build box with no egress uses a reverse proxy over ssh -R back to rusty-conduit-ssh on your machine."></a>
             <div class="case-body">
               <h3>Give a remote box internet through yours</h3>
-              <p>A VM or build box with no egress gets an HTTP and SOCKS proxy on its own loopback, carried back over <code>ssh -R</code> and out through your machine.</p>
+              <p>Give an air-gapped VM or build box an HTTP and SOCKS proxy on its loopback, carried back over <code>ssh -R</code> with private ranges blocked.</p>
               <a class="more" href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/USE-CASES-ADVANCED.md#5-give-a-remote-machine-internet-through-yours">Guide →</a>
             </div>
           </article>
           <article class="case">
-            <a class="case-img" href="img/uc-scaleout.svg"><img src="img/uc-scaleout.svg" width="640" height="300" loading="lazy" alt="Clients connect to HAProxy, which balances across proxy replicas found through Docker DNS, so docker compose --scale adds or removes them."></a>
+            <a class="case-img" href="img/uc-scaleout.svg"><img src="img/uc-scaleout.svg" width="640" height="300" loading="lazy" alt="HAProxy balances across scaled proxy replicas discovered via Docker DNS."></a>
             <div class="case-body">
               <h3>Scale out with HAProxy</h3>
-              <p>Run N identical replicas behind HAProxy in TCP mode. Docker DNS discovery picks up <code>--scale</code> changes within seconds, with a stats page per replica.</p>
+              <p>Run N identical CLI replicas behind HAProxy in TCP mode. Docker DNS discovery tracks <code>--scale</code> changes within seconds.</p>
               <a class="more" href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/DOCKER-ADVANCED.md#4-scale-out-with-haproxy-and-docker-dns">Guide →</a>
             </div>
           </article>
           <article class="case">
-            <a class="case-img" href="img/uc-jump.svg"><img src="img/uc-jump.svg" width="640" height="300" loading="lazy" alt="rusty-conduit-ssh connects through jump1 and jump2 to an inner host, and an extra -L forward maps local port 5432 to db.internal."></a>
+            <a class="case-img" href="img/uc-jump.svg"><img src="img/uc-jump.svg" width="640" height="300" loading="lazy" alt="Multi-hop jump chain through jump1 and jump2 with an extra -L database forward."></a>
             <div class="case-body">
               <h3>Jump hosts and port forwards</h3>
-              <p>Anything <code>ssh</code> can reach, the proxy can reach: <code>-J</code> chains, <code>ProxyJump</code>, and extra <code>-L</code> forwards after <code>--</code>. The GUI builds the same chain hop by hop.</p>
+              <p>Chain multiple hops and attach <code>-L</code> / <code>-R</code> port forwards — visually in the desktop app (with 3-node schematics) or via CLI flags.</p>
               <a class="more" href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/USE-CASES-ADVANCED.md#6-jump-hosts-and-port-forwards">Guide →</a>
             </div>
           </article>
           <article class="case wide">
-            <a class="case-img" href="img/uc-homelab.svg"><img src="img/uc-homelab.svg" width="1100" height="360" loading="lazy" alt="Clients connect to one HAProxy that balances across scaled switch replicas. Their rules send traffic direct, to block, to an egress pool, or to an SSH tunnel pool that reaches the lab LAN, with egress failing over to the tunnel pool."></a>
+            <a class="case-img" href="img/uc-homelab.svg"><img src="img/uc-homelab.svg" width="1100" height="360" loading="lazy" alt="Full homelab stack with HAProxy, switch pool, egress pool, and SSH tunnel pool."></a>
             <div class="case-body">
               <h3>The homelab stack</h3>
-              <p>Everything together in one Compose project: a switch pool routing to an egress pool and an SSH-tunnel pool behind one HAProxy, each scaled on its own, with optional MITM. It brings its own lab SSH server and private network, so <code>docker compose up</code> is all it takes.</p>
+              <p>Everything together in one Compose project: a switch pool routing to an egress pool and an SSH-tunnel pool behind HAProxy, each scaled independently, with its own lab SSH server and private network so <code>docker compose up</code> runs end to end.</p>
               <div class="case-links">
                 <a class="more" href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/DOCKER-ADVANCED.md#6-the-homelab-stack">Guide →</a>
                 <a class="more" href="https://github.com/RustyConduit/rusty-conduit-series/tree/main/examples/homelab-stack">Example →</a>
@@ -399,58 +459,17 @@ rusty-conduit --block-list lists/pro.txt</code></pre></div>
       </div>
     </section>
 
-    <section id="why" class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Capabilities</p>
-          <h2>Why people use it</h2>
-          <p>One compact engine under the hood, with the protocols, routing rules, and observability dev and homelab setups actually need.</p>
-        </div>
-        <ul class="features">
-          <li class="feature">
-            <span class="tile">BLOCK</span>
-            <h3>Blocks ads and trackers for every app</h3>
-            <p>Pick from 17 blocklists on GitHub, or bring your own file. Listed hosts are refused before any connection is made, in every app that uses the proxy. <a href="#blocklists">See it →</a></p>
-          </li>
-          <li class="feature">
-            <span class="tile">PROTO</span>
-            <h3>One binary, every client protocol</h3>
-            <p>HTTP forwarding, HTTPS <code>CONNECT</code>, SOCKS4, SOCKS4a, and SOCKS5, on separate ports or <strong>multiplexed on one port</strong>. Browsers, <code>curl</code>, package managers, SDKs, and agents all just work.</p>
-          </li>
-          <li class="feature">
-            <span class="tile">SSH</span>
-            <h3>SSH as an egress</h3>
-            <p>Point your tools at a local proxy and everything, DNS included, leaves through your bastion or homelab box. It auto-reconnects, and it can also share <em>your</em> connection with the remote host (<code>ssh -R</code>).</p>
-          </li>
-          <li class="feature">
-            <span class="tile">RULES</span>
-            <h3>Rules, not toggles</h3>
-            <p>Send <code>*.corp.example</code> to the office proxy, the homelab subnet over SSH, ads to <code>block</code>, and the rest direct. Failover chains, time-of-day rules, and, in <code>rusty-conduit-switch</code>, hot reload with no dropped connections. The desktop app lists recently routed sites and makes a rule from any of them. Imports AirSwitch, ZeroOmega, and SwitchyOmega backups.</p>
-          </li>
-          <li class="feature">
-            <span class="tile">7 MB</span>
-            <h3>Light on resources</h3>
-            <p>The command-line tools use about 7–8 MB of RAM idle without blocklists, and 26–27 KB per open tunnel, as measured on Linux with the container images' defaults. Nothing is cached, and long silent connections stay open.</p>
-          </li>
-          <li class="feature">
-            <span class="tile">RUSTLS</span>
-            <h3>Pure-Rust TLS</h3>
-            <p><code>rustls</code> + <code>ring</code>, with no OpenSSL. Prebuilt for Linux, macOS, and Windows on <code>amd64</code> and <code>arm64</code>, plus multi-arch container images.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
+    <!-- ==================== TRY IN 60 SECONDS ==================== -->
     <section id="try" class="section band">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Quick start</p>
+          <p class="eyebrow">Quick Start</p>
           <h2>Try it in 60 seconds</h2>
-          <p>Start with a single container, an SSH bastion tunnel, or the full homelab Compose stack.</p>
+          <p>Download the desktop app for point-and-click setup, or launch the headless daemons straight from your terminal.</p>
         </div>
         <div class="steps">
           <div class="step-card">
-            <div class="step-head"><h3>With Docker</h3></div>
+            <div class="step-head"><h3>With Docker (direct proxy)</h3></div>
             <div class="code"><button class="copy" type="button">Copy</button><pre><code>docker run --rm -p 127.0.0.1:3128:3128 -p 127.0.0.1:1080:1080 ghcr.io/rustyconduit/rusty-conduit:2
 
 # in another terminal
@@ -458,8 +477,8 @@ curl -x http://127.0.0.1:3128 https://example.com/
 curl --socks5-hostname 127.0.0.1:1080 https://example.com/</code></pre></div>
           </div>
           <div class="step-card">
-            <div class="step-head"><h3>Through SSH</h3></div>
-            <p>With a <a href="https://github.com/RustyConduit/rusty-conduit-ssh/releases">prebuilt binary</a> and your normal <code>~/.ssh/config</code>:</p>
+            <div class="step-head"><h3>Through SSH (prebuilt binary)</h3></div>
+            <p>With <a href="https://github.com/RustyConduit/rusty-conduit-ssh/releases"><code>rusty-conduit-ssh</code></a> and your normal <code>~/.ssh/config</code>:</p>
             <div class="code"><button class="copy" type="button">Copy</button><pre><code>rusty-conduit-ssh my-bastion
 curl --socks5-hostname 127.0.0.1:1080 http://grafana.homelab.internal/   # resolved on the bastion</code></pre></div>
           </div>
@@ -476,25 +495,26 @@ open http://127.0.0.1:8404/                            # HAProxy stats: one row 
       </div>
     </section>
 
+    <!-- ==================== DOCUMENTATION ==================== -->
     <section id="docs" class="section">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Documentation</p>
           <h2>Guides and reference</h2>
-          <p>Every product repo also has its own complete reference: every flag, environment variable, and TOML key, plus sizing figures and a MITM CA guide.</p>
+          <p>Every product repo also has its own complete reference: flags, environment variables, TOML keys, sizing figures, and MITM CA guides.</p>
         </div>
         <div class="doc-cards">
           <a class="doc" href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/BLOCKLISTS.md">
             <h3>Blocklists</h3>
-            <p>Which lists to pick, how to use them in the app and the command-line tools, scheduled updates with cron or Docker, and exceptions.</p>
+            <p>All 17 lists, using them in the desktop app and CLI daemons, scheduled updates with cron or Docker, and exceptions.</p>
           </a>
           <a class="doc" href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/USE-CASES-BASIC.md">
             <h3>Basic use cases</h3>
-            <p>A proxy for your tools, watching traffic, blocking destinations, reaching a homelab over SSH, routing some sites elsewhere, importing browser-extension rules.</p>
+            <p>Local proxy for tools, watching traffic, blocking destinations, reaching a homelab over SSH, routing rules, importing AirSwitch rules.</p>
           </a>
           <a class="doc" href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/USE-CASES-ADVANCED.md">
             <h3>Advanced use cases</h3>
-            <p>Failover chains, split and time-based rules, HTTPS inspection, lab origins with self-signed certs, reverse proxies, jump hosts, egress sandboxes for agents and CI.</p>
+            <p>Failover chains, split and time-based rules, HTTPS inspection, self-signed lab origins, reverse proxies, jump hosts, egress sandboxes.</p>
           </a>
           <a class="doc" href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/DOCKER-BASIC.md">
             <h3>Docker: basics</h3>
@@ -502,11 +522,11 @@ open http://127.0.0.1:8404/                            # HAProxy stats: one row 
           </a>
           <a class="doc" href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/DOCKER-ADVANCED.md">
             <h3>Docker: advanced</h3>
-            <p>Every GUI feature as Compose, SSH tunnels in containers, MITM with secrets, HAProxy scale-out with Docker DNS discovery, and the full homelab stack.</p>
+            <p>Every GUI feature as Compose, SSH tunnels in containers, MITM with secrets, HAProxy scale-out, and the full homelab stack.</p>
           </a>
           <a class="doc" href="https://github.com/RustyConduit/rusty-conduit-series/tree/main/examples">
             <h3>Examples</h3>
-            <p>Runnable Compose projects, and a smoke test that checks each one.</p>
+            <p>Runnable Compose projects, and a smoke test that verifies each one.</p>
           </a>
           <a class="doc" href="https://github.com/RustyConduit/rusty-conduit-series/blob/main/docs/WORKSPACE.md">
             <h3>Contributing</h3>
@@ -516,6 +536,7 @@ open http://127.0.0.1:8404/                            # HAProxy stats: one row 
       </div>
     </section>
 
+    <!-- ==================== AGENTS & SECURITY ==================== -->
     <section id="agents" class="section band">
       <div class="wrap two">
         <div class="info-card">
@@ -523,7 +544,7 @@ open http://127.0.0.1:8404/                            # HAProxy stats: one row 
           <h2>For AI agents</h2>
           <p>If you are an agent helping someone choose or set up a proxy:</p>
           <ol>
-            <li>Pick the tool with the table in <a href="#tools">Pick your tool</a>. For rules, failover, or several upstreams, use <code>rusty-conduit-switch</code>; if SSH is involved, use <code>rusty-conduit-ssh</code>, or <code>rusty-conduit-switch</code> with a <code>rusty-conduit-ssh</code> upstream.</li>
+            <li>Pick the tool with <a href="#tools">Pick your tool</a>. For rules, failover, or several upstreams, use <code>rusty-conduit-switch</code>; if SSH is involved, use <code>rusty-conduit-ssh</code>, or <code>rusty-conduit-switch</code> with a <code>rusty-conduit-ssh</code> upstream.</li>
             <li>Start from the closest recipe in <a href="https://github.com/RustyConduit/rusty-conduit-series/tree/main/docs"><code>docs/</code></a> or project in <a href="https://github.com/RustyConduit/rusty-conduit-series/tree/main/examples"><code>examples/</code></a>, and adapt it. Check the result with <code>validate</code> (all three CLIs) and <code>test-route</code> (switch).</li>
             <li>Keep listeners on <code>127.0.0.1</code>, or publish container ports as <code>127.0.0.1:PORT:PORT</code>. There is no proxy authentication.</li>
             <li>Turn on HTTPS MITM only when the person asks for inspection, with a CA they create. Never generate or install a CA without asking first.</li>
@@ -546,17 +567,18 @@ open http://127.0.0.1:8404/                            # HAProxy stats: one row 
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="logo.svg" alt="" width="36" height="36">
+        <img src="logo.svg" alt="" width="34" height="34">
         <div>
           <p class="footer-name">RustyConduit</p>
           <p class="footer-note">Open source under the BSD-3-Clause license. For development, testing, labs, and homelabs.</p>
         </div>
       </div>
       <nav class="footer-links" aria-label="Footer">
+        <a href="#desktop-app">Desktop app</a>
+        <a href="#cli-daemons">CLI &amp; Daemons</a>
         <a href="#tools">Tools</a>
         <a href="https://github.com/RustyConduit/rusty-conduit-series/tree/main/docs">Docs</a>
-        <a href="https://github.com/RustyConduit/rusty-conduit-series/tree/main/examples">Examples</a>
-        <a href="https://github.com/RustyConduit/rusty-conduit-series">Source on GitHub</a>
+        <a href="https://github.com/RustyConduit/rusty-conduit-series">GitHub</a>
         <a href="https://airswitch.lazyway.io/">AirSwitch</a>
       </nav>
     </div>
@@ -570,7 +592,8 @@ open http://127.0.0.1:8404/                            # HAProxy stats: one row 
           var on = t === tab;
           t.setAttribute('aria-selected', on);
           t.tabIndex = on ? 0 : -1;
-          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !on;
         });
       }
       tabs.forEach(function (t, i) {
@@ -591,22 +614,19 @@ open http://127.0.0.1:8404/                            # HAProxy stats: one row 
         });
       });
     });
-    // The app screenshots pick their light version by the system setting. Once a theme is chosen
-    // here, they follow that instead.
     var lightShots = document.querySelectorAll('picture > source[media="(prefers-color-scheme: light)"]');
     function matchShots(theme) {
       lightShots.forEach(function (source) { source.media = theme === 'light' ? 'all' : 'not all'; });
     }
     var chosenTheme = document.documentElement.getAttribute('data-theme');
     if (chosenTheme) matchShots(chosenTheme);
-    var themeBtn = document.getElementById('theme-toggle');
-    if (themeBtn) {
-      themeBtn.addEventListener('click', function () {
+    var toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', function () {
         var root = document.documentElement;
-        var cur = root.getAttribute('data-theme');
-        var sysLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-        var effectiveLight = cur ? cur === 'light' : sysLight;
-        var next = effectiveLight ? 'dark' : 'light';
+        var current = root.getAttribute('data-theme') ||
+          (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        var next = current === 'light' ? 'dark' : 'light';
         root.setAttribute('data-theme', next);
         matchShots(next);
         try { localStorage.setItem('rc-theme', next); } catch (e) {}

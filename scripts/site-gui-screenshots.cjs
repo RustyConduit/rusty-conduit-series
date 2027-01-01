@@ -22,7 +22,7 @@ const OUT = process.argv[2] || path.join(__dirname, "..", "site", "img", "gui");
   const converter = await browser.newPage();
 
   async function save(page, name) {
-    await page.waitForTimeout(600);
+    await page.waitForTimeout(550);
     const png = await page.screenshot();
     const webp = await converter.evaluate(async (b64) => {
       const img = new Image();
@@ -32,7 +32,7 @@ const OUT = process.argv[2] || path.join(__dirname, "..", "site", "img", "gui");
       c.width = img.width;
       c.height = img.height;
       c.getContext("2d").drawImage(img, 0, 0);
-      return c.toDataURL("image/webp", 0.86).split(",")[1];
+      return c.toDataURL("image/webp", 0.88).split(",")[1];
     }, png.toString("base64"));
     fs.writeFileSync(path.join(OUT, name + ".webp"), Buffer.from(webp, "base64"));
     console.log("wrote", name + ".webp");
@@ -40,50 +40,59 @@ const OUT = process.argv[2] || path.join(__dirname, "..", "site", "img", "gui");
 
   for (const scheme of ["dark", "light"]) {
     const page = await browser.newPage({
-      viewport: { width: 1200, height: 760 },
+      viewport: { width: 1240, height: 780 },
       deviceScaleFactor: 2,
       colorScheme: scheme,
     });
     page.on("pageerror", (e) => console.error("page error:", e.message));
     await page.goto(URL, { waitUntil: "networkidle" });
 
-    // Auto Switch routing table, with the recently routed sites below it.
+    // Wait for Work proxy to load.
     await page.getByText("www.shop.example").waitFor();
+
+    // 1. Auto Switch routing pipeline, inline hit bars, and structured logs preview.
     await save(page, `gui-routing-${scheme}`);
 
-    // New Proxy wizard, Auto Switch picked.
-    await page.getByRole("button", { name: "+ New Proxy" }).click();
+    // 2. Network Overview & Live Traffic Topology.
+    await page.getByRole("button", { name: /Overview & Topology/ }).click();
+    await page.getByText("Live Traffic Topology").waitFor();
+    await save(page, `gui-topology-${scheme}`);
+
+    // 3. New Proxy wizard, Auto Switch picked.
+    await page.getByRole("button", { name: /New Proxy/ }).first().click();
     await page.getByText("Auto Switch", { exact: true }).last().click();
     await save(page, `gui-wizard-${scheme}`);
     await page.getByRole("button", { name: "Cancel" }).click();
 
-    // Tunnel with a jump host added (not saved).
-    await page.getByRole("button", { name: /^Staging bastion/ }).click();
+    // 4. Tunnel with a jump host added (not saved).
+    await page.getByRole("button", { name: /^Staging bastion/ }).first().click();
     await page.getByText("+ Add jump").click();
     const inputs = page.locator("main input:visible");
     await inputs.nth(0).fill("198.51.100.5");
     await inputs.nth(2).fill("demo");
     await inputs.nth(3).fill("Jump host");
-    await page.locator("main").getByText("Staging bastion", { exact: true }).last().click();
+    await page.locator(".route-list").getByText("Staging bastion", { exact: true }).click();
     await save(page, `gui-tunnel-${scheme}`);
     await page.getByRole("button", { name: "Discard" }).click();
 
-    // Vault: SSH keys and MITM CAs.
-    await page.getByText("Vault", { exact: true }).first().click();
+    // 5. Tunnel Port Forwards directional schematics (-L, upstream-only, -R).
+    await page.getByRole("tab", { name: /Ports/ }).click();
+    await page.getByText("Staging Postgres").waitFor();
+    await save(page, `gui-ports-${scheme}`);
+
+    // 6. Vault: SSH keys and MITM CAs with expiry progress bar.
+    await page.getByRole("button", { name: "Vault", exact: true }).click();
     await save(page, `gui-vault-${scheme}`);
 
-    // Filter tab of a running Proxy: the blocklist picker, then the blocked sites.
+    // 7. Filter tab of a running Proxy: Shield summary + HaGeZi Multi cumulative cards, then Recently blocked.
     await page.getByRole("button", { name: /^Direct/ }).first().click();
-    await page.getByRole("button", { name: "Start", exact: true }).click();
-    await page.getByText("Filter", { exact: true }).first().click();
-    await page.getByRole("button", { name: "Update now" }).click();
-    await page.getByText("Downloading…").first().waitFor({ state: "detached" });
-    await page.mouse.move(0, 0);
-    await page.locator("main").first().evaluate((el) => el.scrollIntoView({ block: "start" }));
-    await page.getByText("HaGeZi Multi").evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await page.getByRole("tab", { name: /Filter/ }).click();
+    await page.getByText("HaGeZi Multi").waitFor();
+    await page.locator("main").first().evaluate((el) => { el.scrollTop = 148; });
     await save(page, `gui-blocklists-${scheme}`);
-    await page.getByRole("button", { name: "Update now" }).evaluate((el) => el.scrollIntoView({ block: "start" }));
+    await page.getByText("Recently blocked").evaluate((el) => el.scrollIntoView({ block: "start" }));
     await save(page, `gui-blocked-${scheme}`);
+
     await page.close();
   }
   await browser.close();
