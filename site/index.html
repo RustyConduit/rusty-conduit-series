@@ -243,11 +243,11 @@ rusty-conduit --block-list lists/pro.txt</code></pre></div>
             <div class="daemon-pills">
               <span class="spec-pill ssh">auto-reconnect</span>
               <span class="spec-pill ssh">remote DNS</span>
-              <span class="spec-pill ssh">ssh -D &amp; -R</span>
+              <span class="spec-pill ssh">built-in SSH</span>
             </div>
             <div class="terminal">
               <div class="terminal-bar"><span></span><span></span><span></span><p>rusty-conduit-ssh</p></div>
-              <pre><code><span class="t-prompt">$</span> rusty-conduit-ssh my-bastion
+              <pre><code><span class="t-prompt">$</span> rusty-conduit-ssh deploy@bastion.example.com
 <span class="t-dim">tunnel connected · HTTP :3128 · SOCKS :1080</span>
 
 <span class="t-prompt">$</span> curl --socks5-hostname 127.0.0.1:1080 \
@@ -262,8 +262,8 @@ rusty-conduit --block-list lists/pro.txt</code></pre></div>
             </div>
           </div>
           <figure class="daemon-right">
-            <a class="panel-media" href="img/flow-ssh.svg"><img src="img/flow-ssh.svg" width="960" height="380" loading="lazy" alt="Apps connect to rusty-conduit-ssh, which maintains an auto-reconnecting ssh -D tunnel to a bastion so private hosts and internal DNS names resolve there."></a>
-            <figcaption><strong>SSH as an egress.</strong> Uses your system <code>ssh</code> (config, agent, <code>ProxyJump</code>, 2FA), or run the desktop app for built-in pure-Rust SSH with zero <code>~/.ssh</code> dependence.</figcaption>
+            <a class="panel-media" href="img/flow-ssh.svg"><img src="img/flow-ssh.svg" width="960" height="380" loading="lazy" alt="Apps connect to rusty-conduit-ssh, which maintains an auto-reconnecting SSH tunnel to a bastion so private hosts and internal DNS names resolve there."></a>
+            <figcaption><strong>SSH as an egress.</strong> Built-in pure-Rust SSH client by default, or your system <code>ssh</code> (config, <code>ProxyJump</code>, 2FA) with <code>--ssh-backend openssh</code>.</figcaption>
           </figure>
         </div>
 
@@ -478,8 +478,8 @@ curl --socks5-hostname 127.0.0.1:1080 https://example.com/</code></pre></div>
           </div>
           <div class="step-card">
             <div class="step-head"><h3>Through SSH (prebuilt binary)</h3></div>
-            <p>With <a href="https://github.com/RustyConduit/rusty-conduit-ssh/releases"><code>rusty-conduit-ssh</code></a> and your normal <code>~/.ssh/config</code>:</p>
-            <div class="code"><button class="copy" type="button">Copy</button><pre><code>rusty-conduit-ssh my-bastion
+            <p>With <a href="https://github.com/RustyConduit/rusty-conduit-ssh/releases"><code>rusty-conduit-ssh</code></a>. It uses a built-in pure-Rust SSH client; pass <code>--ssh-backend openssh</code> to use <code>~/.ssh/config</code> aliases:</p>
+            <div class="code"><button class="copy" type="button">Copy</button><pre><code>rusty-conduit-ssh deploy@bastion.example.com
 curl --socks5-hostname 127.0.0.1:1080 http://grafana.homelab.internal/   # resolved on the bastion</code></pre></div>
           </div>
           <div class="step-card">

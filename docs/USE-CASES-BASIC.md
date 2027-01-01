@@ -81,11 +81,11 @@ With `--block-list`, too, `--allow` holds exceptions and is no longer an allowli
 
 **Tool:** `rusty-conduit-ssh`
 
-It runs your system `ssh`, so `~/.ssh/config`, `ssh-agent`, `ProxyJump`, FIDO2 keys, and password or 2FA prompts all work as usual:
+It has a built-in SSH client that logs in with a key file, `ssh-agent`, or a password file. The server must already be in your `known_hosts` file; if it is not, connect once with plain `ssh` and compare the fingerprint. To use your system's OpenSSH instead, for `~/.ssh/config` aliases, `ProxyJump`, FIDO2 keys, and password or 2FA prompts, add `--ssh-backend openssh`:
 
 ```sh
-rusty-conduit-ssh my-bastion                 # any ssh destination: an alias, a host, user@host
 rusty-conduit-ssh deploy@203.0.113.10 -p 2222 -i ~/.ssh/id_ed25519
+rusty-conduit-ssh --ssh-backend openssh my-bastion   # an alias from ~/.ssh/config
 ```
 
 If the server only accepts a password and nobody is there to type it, put the password in a file and add `--ssh-password-file <PATH>`. See [Password login without a terminal](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/USER-GUIDE-ADVANCED.md#password-login-without-a-terminal).
@@ -97,7 +97,7 @@ curl --socks5-hostname 127.0.0.1:1080 http://nas.home.internal:5000/
 curl -x http://127.0.0.1:3128 https://grafana.home.internal/
 ```
 
-If the link drops, `ssh` restarts with backoff while the listeners stay open. More: [rusty-conduit-ssh Basic User Guide](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/USER-GUIDE-BASIC.md).
+If the link drops, the tunnel reconnects with backoff while the listeners stay open. More: [rusty-conduit-ssh Basic User Guide](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/USER-GUIDE-BASIC.md).
 
 ## 5. Send some sites through another proxy, and the rest direct
 

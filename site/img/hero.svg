@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" role="img" aria-labelledby="title desc">
 <title id="title">How traffic flows through rusty-conduit</title>
-<desc id="desc">Browsers, CLIs, SDKs, agents and containers connect over HTTP, HTTPS or SOCKS to one of three proxies. rusty-conduit sends traffic straight to the internet. rusty-conduit-ssh sends it through an ssh -D tunnel to a bastion and on into a private network, where names resolve. rusty-conduit-switch picks direct, an upstream proxy, or block for each connection, by the first matching rule.</desc>
+<desc id="desc">Browsers, CLIs, SDKs, agents and containers connect over HTTP, HTTPS or SOCKS to one of three proxies. rusty-conduit sends traffic straight to the internet. rusty-conduit-ssh sends it through an SSH tunnel to a bastion and on into a private network, where names resolve. rusty-conduit-switch picks direct, an upstream proxy, or block for each connection, by the first matching rule.</desc>
 <style>
 svg{--text:#e5e9f0;--muted:#9aa5b8;--node:#172033;--line:#3a4864;--zone:#64748b;--acc:#3b82f6;--acc2:#60a5fa;--ssh:#2dd4bf;--bad:#f87171;--ok:#4ade80;--hap:#a78bfa;--onacc:#fff}
 @media (prefers-color-scheme:light){svg{--text:#111827;--muted:#4b5568;--node:#f3f6fb;--line:#b8c3d4;--zone:#94a3b8;--acc:#2563eb;--acc2:#2563eb;--ssh:#0d9488;--bad:#dc2626;--ok:#16a34a;--hap:#7c3aed}}
@@ -63,7 +63,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Aria
 <text x="762" y="115" class="t" text-anchor="start">Internet</text>
 <path d="M592,215H690" class="pipe"/>
 <path d="M582,215H696" class="f f-ssh" marker-end="url(#m-ssh)"/>
-<text x="640" y="199" class="c mono" text-anchor="middle">ssh -D</text>
+<text x="640" y="199" class="c mono" text-anchor="middle">SSH</text>
 <rect x="700" y="192" width="100" height="46" rx="10" class="node"/>
 <text x="750.0" y="219.5" class="t" text-anchor="middle">bastion</text>
 <path d="M800,215H826" class="f f-ssh" marker-end="url(#m-ssh)"/>
