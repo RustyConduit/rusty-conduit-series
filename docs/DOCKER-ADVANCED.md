@@ -21,7 +21,7 @@ The [desktop app](https://github.com/RustyConduit/rusty-conduit-gui) embeds the 
 | **Route Tester** | `docker compose run --rm --no-deps switch test-route --config … <host:port>` | [`switch`](../examples/switch/compose.yaml) |
 | **External TOML** mode: edits to the linked file apply live | A mounted config directory plus `--watch-config`, or `docker compose kill -s HUP` | [`switch`](../examples/switch/compose.yaml) |
 | Several Proxies running at once | Several services on different host ports | — |
-| **Start All**, autostart, reconnect | `restart: unless-stopped`; `rusty-conduit-ssh` restarts `ssh` with backoff | all |
+| **Start All**, autostart, reconnect | `restart: unless-stopped`; `rusty-conduit-ssh` reconnects with backoff | all |
 | Tunnel **jump chain** | `ProxyJump` in the mounted `ssh/config`, or `-J host1,host2` | [section 2](#2-ssh-tunnels-in-containers) |
 | Tunnel **port forwards** (local and remote) | `ssh` arguments after `--`: `-L 0.0.0.0:8080:host:80` (and publish `8080`), `-R 127.0.0.1:9000:host:80` | [`ssh-tunnel`](../examples/ssh-tunnel/compose.yaml) |
 | Tunnel **reverse proxy** | `--reverse-http-port`, `--reverse-socks-port`, `--reverse-block-private`, `--reverse-block-list` | [`ssh-tunnel`](../examples/ssh-tunnel/compose.yaml) |
@@ -96,8 +96,8 @@ services:
 - **A server that only accepts a password** needs `--ssh-password-file` instead of a key. The [rusty-conduit-ssh Docker Guide](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/DOCKER-GUIDE.md#93-password-login) has a Compose example.
 - **A server on the Docker host** is `host.docker.internal` (on Linux, add `extra_hosts: ["host.docker.internal:host-gateway"]`).
 - **`ssh-agent` instead of a key file** and other variations are in the [rusty-conduit-ssh Docker Guide](https://github.com/RustyConduit/rusty-conduit-ssh/blob/main/docs/DOCKER-GUIDE.md).
-- **Health:** listeners open only after the first successful login, so a TCP health check turns healthy once SSH works. Later drops keep the listeners open while `ssh` reconnects; alert on `SSH tunnel down` in the logs.
-- **Reverse proxy and remote forwards:** the server decides the final bind address. Use `GatewayPorts clientspecified` in its `sshd_config` (the lab does), and keep the `--reverse-block` list.
+- **Health:** listeners open only after the first successful login, so a TCP health check turns healthy once SSH works. Later drops keep the listeners open while the tunnel reconnects; alert on `SSH tunnel down` in the logs.
+- **Reverse proxy and remote forwards:** the server decides the final bind address. Use `GatewayPorts clientspecified` in its `sshd_config` (the lab does), and keep `--reverse-block-private`.
 
 ## 3. HTTPS inspection in containers
 
@@ -306,7 +306,7 @@ To adapt it to a real homelab:
 | New replicas never receive traffic | They are past the `server-template` slot count, or `hold valid` is long. Raise the count, keep `hold valid` at a few seconds. |
 | Idle tunnels close after a while | A timeout in front of the proxy. Raise HAProxy's `timeout client` and `timeout server`. |
 | Tunnel replicas restart in a loop | The SSH login fails (check `docker compose logs tunnel`), or several replicas request the same reverse port. |
-| `Host key verification failed.` | `known_hosts` does not match the server. Rescan and compare the fingerprint. |
+| `Host key verification failed.` (OpenSSH), or `the host key of … is not in …` (built-in client) | `known_hosts` does not match the server. Rescan and compare the fingerprint. |
 | `curl: (60) SSL certificate problem` with MITM on | The client does not trust your CA. Pass `--cacert secrets/ca.pem` or add it to the client's trust store. |
 | `FATAL MITM setup failed: ... Permission denied` | UID `10001` cannot read `ca.key` on a Linux host. `sudo chown 10001 secrets/ca.key`, or set `user:`. |
 | Smoke test: `Bind for 127.0.0.1:3128 failed` | Another example or proxy is running. `docker compose down` there first. |
