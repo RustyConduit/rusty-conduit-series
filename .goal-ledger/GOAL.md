@@ -4,7 +4,7 @@
 - Goal ID: 20270102-engine-v1-api
 - Outcome: `rusty-conduit-engine` has a public API that can stay stable through 1.x, and all four apps run on it, ready to publish as `v1.0.0-rc.1`.
 - Done when: every phase passes its checks, all four apps pass their full suites against engine 1.0.0-rc.1, and the release notes and publish plan are ready for the owner.
-- Goal status: awaiting-acceptance
+- Goal status: completed
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
 - Last completed phase: phase-0007
 
@@ -33,10 +33,10 @@
 - [done] phase-0007 — Release candidate readiness
 
 ## Handoff
-- Current position: all 7 phases done; Gate D passed
+- Current position: completed and published as release candidates; the owner's trial has started
 - Next role: planner
-- Next action: the owner approves each publish step, in this order: (1) push the engine branch, pull request, CI; (2) merge and tag engine v1.0.0-rc.1; (3) per app: move the pins, set the next minor version with -rc.1, pull request, CI, merge, tag; (4) push and merge the workspace branch; (5) use the apps for a while; (6) if stable, tag engine v1.0.0 and release the apps without the suffix. Details, notes and trial plan: phase-0007 Context
-- Last verified evidence: engine suite exit 0 (415 / 321 / 336) and app suites exit 0 (131, 324, 207, 830) on the final commits; before the M-57 fix all five also passed from clean clones
+- Next action: none for this goal. After the trial, and only with the owner's OK: engine v1.0.0 from the same API, then the apps without the suffix (phase-0007 Context)
+- Last verified evidence: CI green on Linux, Windows and macOS for all five repositories; 30 release files and 3 images match their checksums and build signatures; engine v0.11.0 and the previous app releases are still Latest, and the :2 and :latest images did not move
 - Blockers: none
 
 ## Review
@@ -57,3 +57,5 @@
 - phase-0006 done: app branches build only with the local patch until the tag exists
 - phase-0007 done: release candidate ready; publishing needs the owner
 - Gate D passed after one finding was fixed; awaiting the owner
+- 2027-01-02: the owner accepted the result and approved publishing. Published as pre-releases: engine v1.0.0-rc.1 (62ba559), rusty-conduit v2.9.0-rc.1 (22ea666), rusty-conduit-ssh v2.10.0-rc.1 (8afe12e), rusty-conduit-switch v2.9.0-rc.1 (dbb75d7). rusty-conduit-gui v1.9.0-rc.1 (9ab2ca6) is a draft for the owner to check
+- the first macOS job of the GUI pull request never got a runner; its rerun passed
