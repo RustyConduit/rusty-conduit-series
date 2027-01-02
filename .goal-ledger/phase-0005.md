@@ -1,6 +1,6 @@
 # phase-0005 — Versioning promise and CI gate
 
-- Status: todo
+- Status: ongoing
 - Owner: planner
 - Depends on: phase-0004
 - Goal: The promise is written down and CI enforces it.
@@ -31,6 +31,7 @@ cd rusty-conduit-engine && cargo fmt --check && cargo clippy --all-targets --loc
 
 ## Log
 - created in the approved plan
+- started
 
 ## Evidence
 - none yet
