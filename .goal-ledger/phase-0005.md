@@ -1,54 +1,46 @@
-# phase-0005 — GUI OpenSSH extra_args tightening and untrusted import / External TOML confirmation (F-16, F-17)
+# phase-0005 — Versioning promise and CI gate
 
 - Status: done
-- Owner: executor
+- Owner: planner
 - Depends on: phase-0004
-- Goal: Close the remaining OpenSSH `extra_args` endpoint/forwarding flags (F-16), neutralize untrusted execution/path fields across plain JSON, encrypted (`secrets: true` and `secrets: false`), and CLI TOML imports with clear user reporting (F-16), and require explicit user confirmation before adopting new or changed `password_file`, `password_env`, or log paths from linked External TOML files (F-17).
-- Done when: All Rust workspace crates, `secret_leak_scan`, `check-pure-rust-crypto.py`, `validate-release-config.py`, Svelte check/test/build, and IPC fixture tests exit 0 on `goal/20270101-gui-medium-plus-security`, committed cleanly.
-- Pattern to follow: `rusty-conduit-gui/crates/conduit-core/src/validate.rs:240` (`DENIED_SHORT_FLAGS`, `DENIED_OPTIONS`), `rusty-conduit-gui/src-tauri/ui/src/lib/validate.ts:132`, `rusty-conduit-gui/src-tauri/src/controller/export.rs:497` (`neutralize_untrusted_paths`), `rusty-conduit-gui/crates/conduit-runtime/src/toml_watcher.rs:212` (`merge_external_toml`).
+- Goal: The promise is written down and CI enforces it.
+- Done when: README has a Versioning section, `rust-version` is declared, CI runs `cargo semver-checks`, and every breaking change has a ledger entry.
+- Pattern to follow: rusty-conduit-engine/.github/workflows/ci.yml (audit job: tool pinned by SHA-256)
 
 ## Context
-- Continues on the same isolated `rusty-conduit-gui` goal branch (`goal/20270101-gui-medium-plus-security`, currently at `139c47f`) created in `phase-0004`. Commit all GUI changes on that branch inside `rusty-conduit-gui` (do NOT touch `rusty-conduit-gui/.goal-ledger/`, do NOT switch branches, and do NOT push, merge, or tag). Commit Goal Ledger begin/done commits in the workspace root (`rusty-conduit-series`).
-- **Critical repo rule:** Do **NOT** run `cargo fmt` in `rusty-conduit-gui` (not rustfmt-formatted; match surrounding style by hand).
-- Locked design decisions:
-  1. **F-16 `extra_args` expanded denylist (keep benign flags like `-v`, `Compression`, `ServerAliveInterval`, `ConnectTimeout` working):**
-     - Add `"p"`, `"l"`, `"L"`, `"R"`, `"D"`, `"g"`, `"X"`, `"Y"`, `"w"` to `DENIED_SHORT_FLAGS` and `"User"`, `"Port"`, `"ForwardX11"`, `"ForwardX11Trusted"`, `"GatewayPorts"`, `"LocalForward"`, `"RemoteForward"`, `"DynamicForward"`, `"Tunnel"`, `"TunnelDevice"`, `"ClearAllForwardings"` to `DENIED_OPTIONS` in BOTH Rust (`crates/conduit-core/src/validate.rs` / `v2_validate.rs`) AND TypeScript (`src-tauri/ui/src/lib/validate.ts`).
-     - Keep `PortForwardsTab.svelte`'s existing legacy forward-flag migration banner working so users with existing saved configs containing `-L`/`-R` can still click to migrate them into structured `port_forwards` and clear `extra_args`, while `validate_tunnel`, `upsert_tunnel`, and `OpenSshSupervisor::start` reject saving or starting any tunnel with the denied flags.
-  2. **F-16 Neutralize untrusted fields across ALL import flows:**
-     - Run `neutralize_untrusted_paths` on **all** config imports in `src-tauri/src/controller/export.rs` — plain JSON AND encrypted bundles (`secrets: true` and `secrets: false`)! Extend it to clear: `openssh.extra_args`, `openssh.ssh_bin` (reset to `"ssh"`), `logging.{http_access_log, socks_log}`, `proxy.source` (`ExternalToml` → `Managed`), and `UpstreamPasswordSource::File(_)` / `UpstreamPasswordSource::Env(_)` on proxy profiles and library profiles (unless matching an existing saved entry with the exact same identity + tuple).
-     - Apply the same neutralization in CLI TOML imports (`src-tauri/src/controller/import_export.rs` / `crates/conduit-core/src/toml_io.rs`): strip `ssh.bin`, `ssh.extra_args`, `logging.http_access_log`, `logging.socks_log`, `password_file`, and `password_env` on commit, and clearly list what was stripped in `TomlImportPreview`/`TomlImportCommitResult` warnings/notes and in `ImportSummary` (e.g. `settings_stripped` count / notices) so the UI shows users what was neutralized.
-  3. **F-17 External TOML confirmation for `password_file`, `password_env`, and log paths:**
-     - When a linked External TOML file is linked or reloads on disk (`crates/conduit-runtime/src/toml_watcher.rs`, `src-tauri/src/controller/import_export.rs`, `src-tauri/src/controller/proxies.rs`), check whether the file introduces or changes any `logging.{http_access_log, socks_log}` or any profile `UpstreamPasswordSource::File(_)` / `UpstreamPasswordSource::Env(_)` compared to what is already approved on `current` (a profile's `File`/`Env` is already approved only if `current.profiles` has a profile with the exact same `(name, kind, host, port, username, password)`; a log path is approved only if `current.logging` already has that exact path).
-     - If any unapproved `password_file`, `password_env`, or log path is present: hold the reload pending explicit user confirmation (do NOT auto-apply those paths/sources!), expose the pending changes (exact proposed paths/env vars) in `ProxyView` / IPC, add explicit approve/dismiss commands (e.g. `approve_external_toml_changes` and `dismiss_external_toml_changes` in `commands.rs`, registered in `commands::tests::every_` and `mock.ts`), and show a clear confirmation banner in `ProxyImportExportTab.svelte` with Approve / Dismiss buttons.
+- Design section 5 holds the text and the table of change kinds. Decision 3: `rust-version` is the current stable, 1.100.
+- Compared with v0.11.0 the check must fail, because this release breaks the API on purpose. It becomes a gate once `v1.0.0-rc.1` exists as the baseline.
 
 ## Scope
-- In: `rusty-conduit-gui/crates/conduit-core/src/{validate,v2_validate,toml_io}.rs`, `rusty-conduit-gui/crates/conduit-openssh/src/**`, `rusty-conduit-gui/crates/conduit-runtime/src/toml_watcher.rs`, `rusty-conduit-gui/crates/conduit-runtime/src/proxy_manager.rs`, `rusty-conduit-gui/src-tauri/src/{commands.rs,lib.rs,controller/**}`, `rusty-conduit-gui/src-tauri/tests/**`, `rusty-conduit-gui/src-tauri/ui/**`, `rusty-conduit-gui/**/DOX.md`, `rusty-conduit-gui/docs/**`
-- Out: `rusty-conduit-engine/**`, `rusty-conduit/**`, `rusty-conduit-ssh/**`, `rusty-conduit-switch/**`, `rusty-conduit-gui/.goal-ledger/**`, `security-assessment-report*`
+- In: rusty-conduit-engine/{README.md,DOX.md,Cargo.toml,Cargo.lock}, rusty-conduit-engine/docs/**, rusty-conduit-engine/scripts/check-semver.sh, rusty-conduit-engine/.github/workflows/{ci.yml,release.yml}
+- Out: cli-ci.yml and cli-release.yml
 
 ## Sub-tasks
-1. [done] Tighten `extra_args` validation in `crates/conduit-core/src/validate.rs`, `v2_validate.rs`, and `src-tauri/ui/src/lib/validate.ts` using the expanded denylist (`-p`, `-l`, `-L`, `-R`, `-D`, `-g`, `-X`, `-Y`, `-w`, `User`, `Port`, `ForwardX11`, `ForwardX11Trusted`, `GatewayPorts`, `LocalForward`, `RemoteForward`, `DynamicForward`, `Tunnel`, `TunnelDevice`, `ClearAllForwardings`) while preserving `PortForwardsTab.svelte`'s legacy migration helper for existing saved configs (F-16) — done when: Rust and TypeScript validator tests reject every newly denied flag/option, benign flags (`-v`, `Compression`, `ServerAliveInterval`, `ConnectTimeout`) still pass, and existing migration tests pass.
-2. [done] Extend `neutralize_untrusted_paths` in `src-tauri/src/controller/export.rs` to clear `openssh.extra_args`, `ssh_bin`, `logging.*`, `ExternalToml`, `password_file`, and `password_env` across **all** config imports (plain JSON and encrypted `secrets: true`/`false` bundles), and neutralize the same fields on CLI SSH/Switch TOML imports in `src-tauri/src/controller/import_export.rs` / `toml_io.rs`, surfacing stripped items clearly in previews and `ImportSummary` (F-16) — done when: controller unit tests verify none of those fields survive unconfirmed across plain JSON, encrypted bundle, or CLI TOML import.
-3. [done] Update `crates/conduit-runtime/src/toml_watcher.rs`, `src-tauri/src/controller/{import_export,proxies}.rs`, `src-tauri/src/commands.rs`, and `ProxyImportExportTab.svelte` so linked External TOML files hold any new or modified `password_file`, `password_env`, or log path pending explicit user approval (with Approve / Dismiss IPC commands and UI banner) instead of auto-applying (F-17) — done when: unit and IPC tests confirm an external TOML adding or changing `password_file`, `password_env`, or a log path is held pending confirmation and only applies after explicit approval.
-4. [done] Update affected `DOX.md` files and `docs/USER-GUIDE.md`, rebuild `src-tauri/ui/dist`, run the full GUI verification suite, and commit all changes cleanly on `goal/20270101-gui-medium-plus-security` (do NOT push, merge, or tag; do NOT run `cargo fmt`) — done when: the `## Verify` block exits 0 and `git -C rusty-conduit-gui status --porcelain` is clean.
+1. [done] Add the README section and declare `rust-version` — done when: the section covers every row of the design table
+2. [done] Add a pinned `cargo semver-checks` job that compares with the latest 1.x tag and passes when there is none — done when: actionlint passes, and the job script works locally for both cases
+3. [done] Write divergence-ledger entries for phases 1 to 4 and update DOX — done when: every break that `cargo semver-checks` reports against v0.11.0 is covered by an entry
+4. [done] Set the version to `1.0.0-rc.1` — done when: `cargo metadata` reports 1.0.0-rc.1
 
 ## Verify
 ```sh
-cd rusty-conduit-gui && cargo clippy --workspace --all-targets --locked -- -D warnings && RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --locked && cargo test --workspace --locked && cargo test -p rusty-conduit-gui --test secret_leak_scan --locked && python3 scripts/check-pure-rust-crypto.py && uv run --with pyyaml python3 scripts/validate-release-config.py && (cd src-tauri/ui && npm run check && npm test && npm run build) && CONDUIT_IPC_FIXTURES_DIR="$PWD/src-tauri/ui/src/lib" cargo test -p rusty-conduit-gui --lib --locked commands::tests::every_ && (cd src-tauri/ui && npm run check)
+cd rusty-conduit-engine && cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings && cargo clippy --all-targets --no-default-features --locked -- -D warnings && cargo clippy --all-targets --all-features --locked -- -D warnings && cargo test --locked && cargo test --no-default-features --locked && cargo test --all-features --locked && RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --all-features --locked && python3 scripts/check-pure-rust-crypto.py
 ```
 
 ## Escalate when
-- Any existing `PortForwardsTab` legacy migration flow or test cannot work with the expanded `extra_args` denylist without a design trade-off → stop, set Status: needs-human — reason: describe the conflict and propose options.
+- `cargo semver-checks` reports a break that no phase planned → fix it or log why it is right.
 
 ## Log
-- (append-only, one line per event)
-- sub-task 1: added the 9 flags and 11 options to both denylists, made OpenSshSupervisor::start check extra_args itself, kept the PortForwardsTab migration (banner text updated) and added tests for it
-- sub-task 2: neutralize_untrusted_paths now runs on plain, encrypted config-only, and encrypted bundles and also covers extra_args, File/Env passwords (proxies and library); import_cli_toml drops and lists the same settings; ImportSummary gained settings_stripped and stripped_notices, shown in BackupSection
-- sub-task 3: merge_external_toml reports unapproved log paths and File/Env sources; the watcher, link, and Reload Now hold the whole file and expose ProxySnapshot.pending_external_toml (so it is in ProxyView, save results, and the polled runtime snapshots); added approve_external_toml_changes / dismiss_external_toml_changes and the approval banner
-- sub-task 4: updated DOX.md in conduit-core, conduit-openssh, conduit-runtime, src-tauri, and src-tauri/ui, plus docs/USER-GUIDE.md and docs/FUTURE-EXPORTER.md; rebuilt ui/dist; committed rusty-conduit-gui a78917f (no push, tag, or cargo fmt)
+- created in the approved plan
+- started
+- sub-task 1: README Versioning section; rust-version = 1.100
+- sub-task 2: semver CI job: cargo-semver-checks 0.52.0 pinned by SHA-256, toolchain pinned to the minimum Rust version because the tool reads rustdoc JSON; logic in scripts/check-semver.sh
+- sub-task 3: M-53 to M-56 written; DOX, ARCHITECTURE, DEVELOPMENT, TODO updated
+- sub-task 4: scope widened by the planner to release.yml: without --prerelease, v1.0.0-rc.1 would have become the Latest release
+- done
 
 ## Evidence
-- (append-only: command → observed result)
-- cargo test -p conduit-core -p conduit-openssh --locked -> 198 + 76 + 9 passed, 0 failed; npm test -> 155 passed, 0 failed
-- cargo test -p conduit-core --locked toml_io -> 32 passed; cargo test -p rusty-conduit-gui --lib --locked controller:: -> 141 passed, 0 failed (includes no_import_brings_programs_paths_or_variables_to_another_install and toml_import_takes_no_program_path_or_variable_from_the_file)
-- cargo test -p rusty-conduit-gui -p conduit-runtime --lib --locked -> 203 + 109 passed, 0 failed (with CONDUIT_IPC_FIXTURES_DIR set); npm test -> 156 passed; npm run check -> 0 errors, 0 warnings
-- every command of the Verify block, run as separate steps (independent ones in parallel; ui build first because cargo reads ui/dist): clippy, cargo doc, cargo test --workspace, secret_leak_scan (6 passed), check-pure-rust-crypto.py (PURE_RUST_CRYPTO_OK), validate-release-config.py (RELEASE_CONFIG_OK), npm run check (0 errors), npm test (156 passed), npm run build, commands::tests::every_ with fixtures (3 passed), npm run check again (0 errors) -> all exit 0. cargo doc failed once on two private intra-doc links and passed after the fix; git -C rusty-conduit-gui status --porcelain -> empty
+- all six rows of the design table are in the README; cargo metadata reports rust_version 1.100
+- scratch clone: no 1.x tag exit 0, added function exit 0, renamed method exit 100, v1.0.0 preferred over v1.0.0-rc.1; actionlint reports only the known ubuntu-26.04 labels
+- check against v0.11.0: 11 failed lints, all removals, non_exhaustive markings or the WARN level, each covered by an entry
+- cargo metadata reports 1.0.0-rc.1
+- engine-verify.sh exit 0: 414 all-features, 320 no-default, 335 default

@@ -32,10 +32,11 @@ GUI_DOCS = (
     "rusty-conduit-gui/.github/workflows/ci.yml",
     "rusty-conduit-gui/.github/workflows/release.yml",
 )
+VERSION = r"v\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?"  # v1.0.0 or v1.0.0-rc.1
 PIN = re.compile(
-    r'rusty-conduit-engine\s*=\s*\{[^}]*\b(?:tag\s*=\s*"(v\d+\.\d+\.\d+)"|rev\s*=\s*"([0-9a-f]{7,40})")'
+    r'rusty-conduit-engine\s*=\s*\{[^}]*\b(?:tag\s*=\s*"(' + VERSION + r')"|rev\s*=\s*"([0-9a-f]{7,40})")'
 )
-DOC_TAG = re.compile(r"rusty-conduit-engine.*?\b(v\d+\.\d+\.\d+)\b")
+DOC_TAG = re.compile(r"rusty-conduit-engine.*?\b(" + VERSION + r")\b")
 DOC_REV = re.compile(r"\b[0-9a-f]{7,40}\b")
 USES = re.compile(r"uses:\s*RustyConduit/rusty-conduit-engine/\.github/workflows/([\w.-]+)@(\S+)")
 SHA = re.compile(r"^[0-9a-f]{40}$")
