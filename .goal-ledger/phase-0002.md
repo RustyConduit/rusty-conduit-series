@@ -1,6 +1,6 @@
 # phase-0002 — Self-wiping Secret type
 
-- Status: todo
+- Status: ongoing
 - Owner: planner
 - Depends on: phase-0001
 - Goal: Every public password and passphrase field uses one `Secret` type.
@@ -32,6 +32,7 @@ cd rusty-conduit-engine && cargo fmt --check && cargo clippy --all-targets --loc
 
 ## Log
 - created in the approved plan
+- started
 
 ## Evidence
 - none yet

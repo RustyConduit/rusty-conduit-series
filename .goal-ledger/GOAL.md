@@ -25,7 +25,7 @@
 
 ## Phases
 - [done] phase-0001 — Hide engine internals
-- [todo] phase-0002 — Self-wiping Secret type
+- [ongoing] phase-0002 — Self-wiping Secret type
 - [todo] phase-0003 — Constructors and non_exhaustive
 - [todo] phase-0004 — WARN log level
 - [todo] phase-0005 — Versioning promise and CI gate
@@ -33,9 +33,9 @@
 - [todo] phase-0007 — Release candidate readiness
 
 ## Handoff
-- Current position: phase-0001 done
+- Current position: phase-0002 ongoing
 - Next role: planner
-- Next action: run phase-0002
+- Next action: finish phase-0002
 - Last verified evidence: engine verify script (fmt, 3 test runs, 3 clippy runs, rustdoc, crypto check) → exit 0
 - Blockers: none
 
