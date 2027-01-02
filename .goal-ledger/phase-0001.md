@@ -1,6 +1,6 @@
 # phase-0001 — Hide engine internals
 
-- Status: todo
+- Status: ongoing
 - Owner: planner
 - Depends on: none
 - Goal: Items that no app names, and that no remaining public signature needs, are no longer public.
@@ -34,6 +34,7 @@ cd rusty-conduit-engine && cargo fmt --check && cargo clippy --all-targets --loc
 
 ## Log
 - created in the approved plan
+- started
 
 ## Evidence
 - none yet

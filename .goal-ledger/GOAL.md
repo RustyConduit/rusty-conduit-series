@@ -24,7 +24,7 @@
 - Work upstream at start: none
 
 ## Phases
-- [todo] phase-0001 — Hide engine internals
+- [ongoing] phase-0001 — Hide engine internals
 - [todo] phase-0002 — Self-wiping Secret type
 - [todo] phase-0003 — Constructors and non_exhaustive
 - [todo] phase-0004 — WARN log level
@@ -33,9 +33,9 @@
 - [todo] phase-0007 — Release candidate readiness
 
 ## Handoff
-- Current position: approved; phase-0001 is next
+- Current position: phase-0001 ongoing
 - Next role: planner
-- Next action: run phase-0001
+- Next action: finish phase-0001
 - Last verified evidence: none
 - Blockers: none
 
