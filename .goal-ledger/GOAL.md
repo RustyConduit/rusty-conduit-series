@@ -6,7 +6,7 @@
 - Done when: every phase passes its checks, all four apps pass their full suites against engine 1.0.0-rc.1, and the release notes and publish plan are ready for the owner.
 - Goal status: executing
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
-- Last completed phase: phase-0005
+- Last completed phase: phase-0006
 
 ## Execution
 - Execution mode: solo
@@ -29,14 +29,14 @@
 - [done] phase-0003 — Constructors and non_exhaustive
 - [done] phase-0004 — WARN log level
 - [done] phase-0005 — Versioning promise and CI gate
-- [ongoing] phase-0006 — Port the four apps
+- [done] phase-0006 — Port the four apps
 - [todo] phase-0007 — Release candidate readiness
 
 ## Handoff
-- Current position: phase-0006 ongoing
+- Current position: phase-0006 done
 - Next role: planner
-- Next action: finish phase-0006
-- Last verified evidence: engine-verify.sh exit 0: 414 all-features, 320 no-default, 335 default
+- Next action: run phase-0007
+- Last verified evidence: all four suites exit 0 with cargo tree showing engine 1.0.0-rc.1
 - Blockers: none
 
 ## Review
@@ -54,3 +54,4 @@
 - phase-0003 done: app copies compile with the planned edits (kept as a patch for phase 6)
 - phase-0004 done: no consumer stores levels as numbers: the GUI stores the name
 - phase-0005 done: the semver job itself first runs on GitHub after a push
+- phase-0006 done: app branches build only with the local patch until the tag exists
