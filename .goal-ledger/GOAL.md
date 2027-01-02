@@ -6,7 +6,7 @@
 - Done when: every phase passes its checks, all four apps pass their full suites against engine 1.0.0-rc.1, and the release notes and publish plan are ready for the owner.
 - Goal status: executing
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
-- Last completed phase: phase-0002
+- Last completed phase: phase-0003
 
 ## Execution
 - Execution mode: solo
@@ -26,17 +26,17 @@
 ## Phases
 - [done] phase-0001 — Hide engine internals
 - [done] phase-0002 — Self-wiping Secret type
-- [ongoing] phase-0003 — Constructors and non_exhaustive
+- [done] phase-0003 — Constructors and non_exhaustive
 - [todo] phase-0004 — WARN log level
 - [todo] phase-0005 — Versioning promise and CI gate
 - [todo] phase-0006 — Port the four apps
 - [todo] phase-0007 — Release candidate readiness
 
 ## Handoff
-- Current position: phase-0003 ongoing
+- Current position: phase-0003 done
 - Next role: planner
-- Next action: finish phase-0003
-- Last verified evidence: engine-verify.sh exit 0: 409 all-features, 315 no-default, 330 default; clippy, rustdoc, crypto check clean
+- Next action: run phase-0004
+- Last verified evidence: engine-verify.sh exit 0: 414 all-features, 320 no-default, 335 default
 - Blockers: none
 
 ## Review
@@ -51,3 +51,4 @@
 - the nested repositories use the same branch name; their baselines (origin/main): rusty-conduit-engine@2ab0020 rusty-conduit@59da155 rusty-conduit-ssh@90b2a26 rusty-conduit-switch@7328c33 rusty-conduit-gui@04307cc
 - phase-0001 done: engine dc5ddb4
 - phase-0002 done: app copies need only .expose()/.into()/field-type edits (phase 6)
+- phase-0003 done: app copies compile with the planned edits (kept as a patch for phase 6)
