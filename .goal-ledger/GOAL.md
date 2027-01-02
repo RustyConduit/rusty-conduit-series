@@ -6,7 +6,7 @@
 - Done when: every phase passes its checks, all four apps pass their full suites against engine 1.0.0-rc.1, and the release notes and publish plan are ready for the owner.
 - Goal status: executing
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
-- Last completed phase: phase-0003
+- Last completed phase: phase-0004
 
 ## Execution
 - Execution mode: solo
@@ -27,15 +27,15 @@
 - [done] phase-0001 — Hide engine internals
 - [done] phase-0002 — Self-wiping Secret type
 - [done] phase-0003 — Constructors and non_exhaustive
-- [ongoing] phase-0004 — WARN log level
+- [done] phase-0004 — WARN log level
 - [todo] phase-0005 — Versioning promise and CI gate
 - [todo] phase-0006 — Port the four apps
 - [todo] phase-0007 — Release candidate readiness
 
 ## Handoff
-- Current position: phase-0004 ongoing
+- Current position: phase-0004 done
 - Next role: planner
-- Next action: finish phase-0004
+- Next action: run phase-0005
 - Last verified evidence: engine-verify.sh exit 0: 414 all-features, 320 no-default, 335 default
 - Blockers: none
 
@@ -52,3 +52,4 @@
 - phase-0001 done: engine dc5ddb4
 - phase-0002 done: app copies need only .expose()/.into()/field-type edits (phase 6)
 - phase-0003 done: app copies compile with the planned edits (kept as a patch for phase 6)
+- phase-0004 done: no consumer stores levels as numbers: the GUI stores the name

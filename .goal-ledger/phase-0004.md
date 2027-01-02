@@ -1,6 +1,6 @@
 # phase-0004 — WARN log level
 
-- Status: ongoing
+- Status: done
 - Owner: planner
 - Depends on: phase-0003
 - Goal: Warnings have their own level between ERROR and INFO.
@@ -16,8 +16,8 @@
 - Out: access-log record formats
 
 ## Sub-tasks
-1. [todo] Add `LogLevel::Warn`, `Logger::warn`, and the macro arm if the crate's log macros need one — done when: the level-order and parsing tests cover `WARN`
-2. [todo] Add `WARN` to the `--log-level` help text and its contract test — done when: `cargo test --all-features --test cli_flags` passes
+1. [done] Add `LogLevel::Warn`, `Logger::warn`, and the macro arm if the crate's log macros need one — done when: the level-order and parsing tests cover `WARN`
+2. [done] Add `WARN` to the `--log-level` help text and its contract test — done when: `cargo test --all-features --test cli_flags` passes
 
 ## Verify
 ```sh
@@ -30,6 +30,11 @@ cd rusty-conduit-engine && cargo fmt --check && cargo clippy --all-targets --loc
 ## Log
 - created in the approved plan
 - started
+- sub-task 1: LogLevel::Warn and Logger::warn added; the log macros are crate-private and nothing in the engine logs a warning, so no macro was added; ALL constants became slices
+- sub-task 2: WARN in the --log-level help
+- done
 
 ## Evidence
-- none yet
+- level order, parsing, filtering and line-shape tests cover WARN
+- cli_flags contract tests pass
+- engine-verify.sh exit 0: 414 all-features, 320 no-default, 335 default
