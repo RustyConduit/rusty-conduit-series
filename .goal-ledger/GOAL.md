@@ -6,7 +6,7 @@
 - Done when: every phase passes its checks, all four apps pass their full suites against engine 1.0.0-rc.1, and the release notes and publish plan are ready for the owner.
 - Goal status: executing
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
-- Last completed phase: none
+- Last completed phase: phase-0001
 
 ## Execution
 - Execution mode: solo
@@ -24,7 +24,7 @@
 - Work upstream at start: none
 
 ## Phases
-- [ongoing] phase-0001 — Hide engine internals
+- [done] phase-0001 — Hide engine internals
 - [todo] phase-0002 — Self-wiping Secret type
 - [todo] phase-0003 — Constructors and non_exhaustive
 - [todo] phase-0004 — WARN log level
@@ -33,10 +33,10 @@
 - [todo] phase-0007 — Release candidate readiness
 
 ## Handoff
-- Current position: phase-0001 ongoing
+- Current position: phase-0001 done
 - Next role: planner
-- Next action: finish phase-0001
-- Last verified evidence: none
+- Next action: run phase-0002
+- Last verified evidence: engine verify script (fmt, 3 test runs, 3 clippy runs, rustdoc, crypto check) → exit 0
 - Blockers: none
 
 ## Review
@@ -49,3 +49,4 @@
 - created ledger with 7 phases
 - 2027-01-02: the owner approved the plan, the branches, and the start (Gates A to C). Pushing, pull requests, tags, and releases still need separate approval. After rc.1 the owner uses the apps for a while; if stable, v1.0.0 follows
 - the nested repositories use the same branch name; their baselines (origin/main): rusty-conduit-engine@2ab0020 rusty-conduit@59da155 rusty-conduit-ssh@90b2a26 rusty-conduit-switch@7328c33 rusty-conduit-gui@04307cc
+- phase-0001 done: engine dc5ddb4
