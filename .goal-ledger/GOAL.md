@@ -30,12 +30,12 @@
 - [done] phase-0004 — WARN log level
 - [done] phase-0005 — Versioning promise and CI gate
 - [done] phase-0006 — Port the four apps
-- [todo] phase-0007 — Release candidate readiness
+- [ongoing] phase-0007 — Release candidate readiness
 
 ## Handoff
-- Current position: phase-0006 done
+- Current position: phase-0007 ongoing
 - Next role: planner
-- Next action: run phase-0007
+- Next action: finish phase-0007
 - Last verified evidence: all four suites exit 0 with cargo tree showing engine 1.0.0-rc.1
 - Blockers: none
 

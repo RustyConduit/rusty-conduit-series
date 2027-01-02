@@ -1,6 +1,6 @@
 # phase-0007 — Release candidate readiness
 
-- Status: todo
+- Status: ongoing
 - Owner: planner
 - Depends on: phase-0006
 - Goal: Everything is ready for the owner to publish v1.0.0-rc.1.
@@ -31,6 +31,7 @@ cd .. && python3 scripts/check-workspace.py
 
 ## Log
 - created in the approved plan
+- started
 
 ## Evidence
 - none yet
