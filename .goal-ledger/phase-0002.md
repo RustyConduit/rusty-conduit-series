@@ -1,6 +1,6 @@
 # phase-0002 — Self-wiping Secret type
 
-- Status: ongoing
+- Status: done
 - Owner: planner
 - Depends on: phase-0001
 - Goal: Every public password and passphrase field uses one `Secret` type.
@@ -17,10 +17,10 @@
 - Out: the four app repositories; file formats and flag names
 
 ## Sub-tasks
-1. [todo] Add `Secret` with unit tests for redaction, equality, and serde — done when: its unit tests pass
-2. [todo] Use it in `MitmOptions` and `ProfileConfig` — done when: `cargo test --all-features` passes in the engine
-3. [todo] Use it in the `cli_support::file` types and remove `Debug` code that only hid those fields — done when: the existing redaction tests still pass
-4. [todo] Add a round-trip test for a config that holds each secret — done when: the serialized text equals the text from before the change
+1. [done] Add `Secret` with unit tests for redaction, equality, and serde — done when: its unit tests pass
+2. [done] Use it in `MitmOptions` and `ProfileConfig` — done when: `cargo test --all-features` passes in the engine
+3. [done] Use it in the `cli_support::file` types and remove `Debug` code that only hid those fields — done when: the existing redaction tests still pass
+4. [done] Add a round-trip test for a config that holds each secret — done when: the serialized text equals the text from before the change
 
 ## Verify
 ```sh
@@ -33,6 +33,15 @@ cd rusty-conduit-engine && cargo fmt --check && cargo clippy --all-targets --loc
 ## Log
 - created in the approved plan
 - started
+- sub-task 1: src/secret.rs added with unit tests and a doctest
+- sub-task 2: MitmOptions, ProfileConfig, InboundAuth::new, both dialers use Secret
+- sub-task 3: file, CLI-value, settings and flag types use Secret; hand-written Debug code removed; clap parses flags into Secret through From<&str>, no new dependency
+- sub-task 4: profile_password_stays_a_plain_string added
+- done
 
 ## Evidence
-- none yet
+- secret unit tests pass (redaction, equality, serde)
+- cargo test --all-features: 409 passed
+- existing redaction tests pass
+- the same test passes on the phase-1 code and on the new code
+- engine-verify.sh exit 0: 409 all-features, 315 no-default, 330 default; clippy, rustdoc, crypto check clean
