@@ -1,6 +1,6 @@
 # phase-0004 — WARN log level
 
-- Status: todo
+- Status: ongoing
 - Owner: planner
 - Depends on: phase-0003
 - Goal: Warnings have their own level between ERROR and INFO.
@@ -29,6 +29,7 @@ cd rusty-conduit-engine && cargo fmt --check && cargo clippy --all-targets --loc
 
 ## Log
 - created in the approved plan
+- started
 
 ## Evidence
 - none yet

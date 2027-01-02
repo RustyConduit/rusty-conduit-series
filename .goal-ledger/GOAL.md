@@ -27,15 +27,15 @@
 - [done] phase-0001 — Hide engine internals
 - [done] phase-0002 — Self-wiping Secret type
 - [done] phase-0003 — Constructors and non_exhaustive
-- [todo] phase-0004 — WARN log level
+- [ongoing] phase-0004 — WARN log level
 - [todo] phase-0005 — Versioning promise and CI gate
 - [todo] phase-0006 — Port the four apps
 - [todo] phase-0007 — Release candidate readiness
 
 ## Handoff
-- Current position: phase-0003 done
+- Current position: phase-0004 ongoing
 - Next role: planner
-- Next action: run phase-0004
+- Next action: finish phase-0004
 - Last verified evidence: engine-verify.sh exit 0: 414 all-features, 320 no-default, 335 default
 - Blockers: none
 
