@@ -1,6 +1,6 @@
 # phase-0003 — Constructors and non_exhaustive
 
-- Status: todo
+- Status: ongoing
 - Owner: planner
 - Depends on: phase-0002
 - Goal: Adding a field or variant is no longer a breaking change.
@@ -31,6 +31,7 @@ cd rusty-conduit-engine && cargo fmt --check && cargo clippy --all-targets --loc
 
 ## Log
 - created in the approved plan
+- started
 
 ## Evidence
 - none yet
