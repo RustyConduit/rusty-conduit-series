@@ -29,13 +29,13 @@
 - [done] phase-0003 — Constructors and non_exhaustive
 - [done] phase-0004 — WARN log level
 - [done] phase-0005 — Versioning promise and CI gate
-- [todo] phase-0006 — Port the four apps
+- [ongoing] phase-0006 — Port the four apps
 - [todo] phase-0007 — Release candidate readiness
 
 ## Handoff
-- Current position: phase-0005 done
+- Current position: phase-0006 ongoing
 - Next role: planner
-- Next action: run phase-0006
+- Next action: finish phase-0006
 - Last verified evidence: engine-verify.sh exit 0: 414 all-features, 320 no-default, 335 default
 - Blockers: none
 

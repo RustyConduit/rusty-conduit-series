@@ -1,6 +1,6 @@
 # phase-0006 — Port the four apps
 
-- Status: todo
+- Status: ongoing
 - Owner: planner
 - Depends on: phase-0005
 - Goal: All four apps build and pass on the new API.
@@ -40,6 +40,7 @@ done
 
 ## Log
 - created in the approved plan
+- started
 
 ## Evidence
 - none yet
